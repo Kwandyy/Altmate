@@ -91,7 +91,7 @@ Your data is in `%LocalAppData%\RbxAccounts` (the first name of the app). **Neve
 
 ## Good to know
 
-- One Roblox window usually takes 1–1.5 GB of memory. With 8 GB of RAM expect about 2–4 accounts.
+- Altmate has no account limit of its own: launch as many as your computer can handle. The number depends on your memory, processor, graphics card and the game itself. **Feather mode** helps fit more accounts, even on a weaker computer.
 - Voidstrap, Bloxstrap and Fishstrap are bypassed, because they close the previous window or ask for confirmation. You can switch this in the settings.
 - Close accounts through the app: right-click, **Close and keep closed**. A window closed with its own cross counts as a crash and opens again if auto-restart is on.
 - Some games forbid macros. Use them in your own game.
