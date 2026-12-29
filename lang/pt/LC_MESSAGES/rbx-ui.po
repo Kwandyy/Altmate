@@ -1,0 +1,2887 @@
+# Altmate, Portuguese (Brazil)
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: app/src/accounts.rs
+msgid "Pick an account in the list first."
+msgstr "Primeiro escolha uma conta na lista."
+
+#: app/src/accounts.rs
+msgid "Account backup"
+msgstr "Cópia das contas"
+
+#: app/src/accounts.rs
+#: ui/slint/main.slint
+msgid "Home"
+msgstr "Início"
+
+#: app/src/accounts.rs
+msgid "Username, email, password"
+msgstr "Usuário, e-mail, senha"
+
+#: app/src/accounts.rs
+msgid "Security and sign out of other devices"
+msgstr "Segurança e saída dos outros dispositivos"
+
+#: app/src/accounts.rs
+msgid "Privacy (who can join)"
+msgstr "Privacidade (quem pode entrar)"
+
+#: app/src/accounts.rs
+msgid "Avatar"
+msgstr "Avatar"
+
+#: app/src/accounts.rs
+msgid "Friends"
+msgstr "Amigos"
+
+#: app/src/accounts.rs
+msgid "Communities"
+msgstr "Comunidades"
+
+#: app/src/accounts.rs
+msgid "Quick sign-in on another device"
+msgstr "Entrada rápida em outro dispositivo"
+
+#: app/src/accounts.rs
+msgid "Add your first account\nwith the “+ Add” button"
+msgstr "Adicione sua primeira conta\npelo botão “+ Adicionar”"
+
+#: app/src/accounts.rs
+msgid "Nothing found"
+msgstr "Nada encontrado"
+
+#: app/src/accounts.rs
+msgid "No group"
+msgstr "Sem grupo"
+
+#: app/src/accounts.rs
+#: ui/slint/state.slint
+msgid "All groups"
+msgstr "Todos os grupos"
+
+#: app/src/accounts.rs
+msgid "In game"
+msgstr "No jogo"
+
+#: app/src/accounts.rs
+msgid "In game: {}"
+msgstr "No jogo: {}"
+
+#: app/src/accounts.rs
+msgid "Window open"
+msgstr "Janela aberta"
+
+#: app/src/accounts.rs
+msgid "{}%  {} MB"
+msgstr "{}%  {} MB"
+
+#: app/src/accounts.rs
+msgid "never launched"
+msgstr "nunca aberta"
+
+#: app/src/accounts.rs
+msgid "Main · "
+msgstr "Principal · "
+
+#: app/src/accounts.rs
+#: app/src/tray.rs
+msgid "Stop launching"
+msgstr "Parar a abertura"
+
+#: app/src/accounts.rs
+msgid "Launch selected"
+msgstr "Abrir selecionadas"
+
+#: app/src/accounts.rs
+#: app/src/tray.rs
+msgid "Launch selected: {}"
+msgstr "Abrir selecionadas: {}"
+
+#: app/src/accounts.rs
+msgid "Tick the accounts on the left."
+msgstr "Marque as contas à esquerda."
+
+#: app/src/accounts.rs
+msgid "Will launch: {}"
+msgstr "Vão abrir: {}"
+
+#: app/src/accounts.rs
+msgid "Close and keep closed: {}"
+msgstr "Fechar e não reabrir: {}"
+
+#: app/src/accounts.rs
+msgid "Close and keep closed"
+msgstr "Fechar e não reabrir"
+
+#: app/src/accounts.rs
+msgid "Player profile…"
+msgstr "Perfil de um jogador…"
+
+#: app/src/accounts.rs
+#: app/src/tray.rs
+#: ui/slint/pages.slint
+msgid "Launch"
+msgstr "Abrir"
+
+#: app/src/accounts.rs
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: app/src/accounts.rs
+#: ui/slint/pages.slint
+msgid "Show window"
+msgstr "Mostrar janela"
+
+#: app/src/accounts.rs
+msgid "Open Roblox without a game"
+msgstr "Abrir o Roblox sem jogo"
+
+#: app/src/accounts.rs
+msgid "No longer the main account"
+msgstr "Não é mais a principal"
+
+#: app/src/accounts.rs
+msgid "Make it the main account"
+msgstr "Tornar a principal"
+
+#: app/src/accounts.rs
+msgid "Edit…"
+msgstr "Editar…"
+
+#: app/src/accounts.rs
+msgid "Password, email, privacy, friends…"
+msgstr "Senha, e-mail, privacidade, amigos…"
+
+#: app/src/accounts.rs
+msgid "Move to a group…"
+msgstr "Mover para um grupo…"
+
+#: app/src/accounts.rs
+msgid "Check the session"
+msgstr "Verificar a sessão"
+
+#: app/src/accounts.rs
+msgid "Sign in again"
+msgstr "Entrar de novo"
+
+#: app/src/accounts.rs
+msgid "Open on the website"
+msgstr "Abrir no site"
+
+#: app/src/accounts.rs
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Remove"
+msgstr "Remover"
+
+#: app/src/accounts.rs
+msgid "Tick all / none"
+msgstr "Marcar todas / nenhuma"
+
+#: app/src/accounts.rs
+msgid "Compare accounts"
+msgstr "Comparar contas"
+
+#: app/src/accounts.rs
+msgid "Sort by username"
+msgstr "Ordenar por usuário"
+
+#: app/src/accounts.rs
+msgid "Sort by last launch"
+msgstr "Ordenar pela última abertura"
+
+#: app/src/accounts.rs
+msgid "Save a backup…"
+msgstr "Salvar uma cópia de segurança…"
+
+#: app/src/accounts.rs
+msgid "Restore from a backup…"
+msgstr "Restaurar de uma cópia…"
+
+#: app/src/accounts.rs
+msgid "Group name (leave empty to remove)"
+msgstr "Nome do grupo (vazio para remover)"
+
+#: app/src/accounts.rs
+msgid "Remove from the app: {}?\nThe Roblox accounts themselves will stay."
+msgstr "Remover do programa: {}?\nAs contas do Roblox continuam existindo."
+
+#: app/src/accounts.rs
+msgid "Accounts removed: {}."
+msgstr "Contas removidas: {}."
+
+#: app/src/accounts.rs
+msgid "Sessions checked: {}, all of them work."
+msgstr "Sessões verificadas: {}, todas funcionam."
+
+#: app/src/accounts.rs
+msgid "Sessions checked. Need to sign in again: {}."
+msgstr "Sessões verificadas. Precisam entrar de novo: {}."
+
+#: app/src/accounts.rs
+msgid "Password for the backup (at least {} characters)"
+msgstr "Senha para a cópia (mínimo de {} caracteres)"
+
+#: app/src/accounts.rs
+msgid "The password must have at least {} characters."
+msgstr "A senha precisa ter pelo menos {} caracteres."
+
+#: app/src/accounts.rs
+msgid "Repeat the password"
+msgstr "Repita a senha"
+
+#: app/src/accounts.rs
+msgid "The passwords do not match."
+msgstr "As senhas não são iguais."
+
+#: app/src/accounts.rs
+#: app/src/macros.rs
+msgid "Could not save the file: {}"
+msgstr "Não foi possível salvar o arquivo: {}"
+
+#: app/src/accounts.rs
+msgid "Backup saved."
+msgstr "Cópia de segurança salva."
+
+#: app/src/accounts.rs
+msgid "Backup password"
+msgstr "Senha da cópia"
+
+#: app/src/accounts.rs
+msgid "Could not read the file: {}"
+msgstr "Não foi possível ler o arquivo: {}"
+
+#: app/src/accounts.rs
+msgid "Accounts restored: {}."
+msgstr "Contas restauradas: {}."
+
+#: app/src/accounts.rs
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Player username"
+msgstr "Nome de usuário do jogador"
+
+#: app/src/accounts.rs
+msgid "Player “{}” was not found."
+msgstr "O jogador “{}” não foi encontrado."
+
+#: app/src/app.rs
+msgid "Could not read the saved accounts: {}\n\nTry opening the app again."
+msgstr "Não foi possível ler as contas salvas: {}\n\nTente abrir o programa de novo."
+
+#: app/src/app.rs
+msgid "Could not open the window: {}"
+msgstr "Não foi possível abrir a janela: {}"
+
+#: app/src/app.rs
+msgid "{}: the Roblox window closed."
+msgstr "{}: a janela do Roblox fechou."
+
+#: app/src/app.rs
+msgid "Unexpected error: {}"
+msgstr "Erro inesperado: {}"
+
+#: app/src/app.rs
+msgid "App started."
+msgstr "Programa iniciado."
+
+#: app/src/app.rs
+msgid "Could not read the saved accounts. The file was kept here:\n{}"
+msgstr "Não foi possível ler as contas salvas. O arquivo foi guardado aqui:\n{}"
+
+#: app/src/app.rs
+msgid "Running {} of {}  (windows: {})"
+msgstr "Abertas {} de {}  (janelas: {})"
+
+#: app/src/app.rs
+msgid "CPU: {}%  (average {}%)"
+msgstr "CPU: {}%  (média {}%)"
+
+#: app/src/app.rs
+msgid "Memory: {} MB  (average {} MB)"
+msgstr "Memória: {} MB  (média {} MB)"
+
+#: app/src/app.rs
+msgid "off"
+msgstr "desligado"
+
+#: app/src/app.rs
+msgid "ready"
+msgstr "pronto"
+
+#: app/src/app.rs
+msgid "click to fix"
+msgstr "clique para corrigir"
+
+#: app/src/app.rs
+msgid "●  Several clients: {}"
+msgstr "●  Vários clientes: {}"
+
+#: app/src/app.rs
+msgid "Memory freed: Roblox was using {} MB."
+msgstr "Memória liberada: o Roblox usava {} MB."
+
+#: app/src/app.rs
+msgid "Closed a frozen client: {}."
+msgstr "Cliente travado fechado: {}."
+
+#: app/src/app.rs
+msgid "Closed {}: it was using {} MB."
+msgstr "{} foi fechada: usava {} MB."
+
+#: app/src/app.rs
+msgid "Anti-AFK worked in {} window."
+msgid_plural "Anti-AFK worked in {} windows."
+msgstr[0] "O anti-AFK funcionou em {} janela."
+msgstr[1] "O anti-AFK funcionou em {} janelas."
+
+#: app/src/app.rs
+msgid "Anti-AFK worked in only {} of {} windows."
+msgstr "O anti-AFK funcionou em apenas {} de {} janelas."
+
+#: app/src/app.rs
+msgid "Anti-AFK: no Roblox windows are open."
+msgstr "Anti-AFK: não há janelas do Roblox abertas."
+
+#: app/src/app.rs
+msgid "Could not send the Discord alert."
+msgstr "Não foi possível enviar o aviso ao Discord."
+
+#: app/src/app.rs
+msgid "The hotkey {} is already taken by another app."
+msgstr "O atalho {} já está em uso por outro programa."
+
+#: app/src/app.rs
+#: app/src/macros.rs
+#: app/src/pages.rs
+msgid "No Roblox windows are open."
+msgstr "Não há janelas do Roblox abertas."
+
+#: app/src/app.rs
+msgid "Windows arranged: {}."
+msgstr "Janelas organizadas: {}."
+
+#: app/src/ask.rs
+msgid "OK"
+msgstr "OK"
+
+#: app/src/ask.rs
+msgid "Yes"
+msgstr "Sim"
+
+#: app/src/ask.rs
+msgid "No"
+msgstr "Não"
+
+#: app/src/ask.rs
+#: ui/slint/main.slint
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: app/src/charts.rs
+msgid "{} GB"
+msgstr "{} GB"
+
+#: app/src/charts.rs
+#: app/src/pages.rs
+msgid "{} MB"
+msgstr "{} MB"
+
+#: app/src/charts.rs
+msgid "{} ago"
+msgstr "há {}"
+
+#: app/src/charts.rs
+#: app/src/pages.rs
+msgid "unknown"
+msgstr "desconhecida"
+
+#: app/src/charts.rs
+msgid "closed"
+msgstr "fechada"
+
+#: app/src/charts.rs
+msgid "Now"
+msgstr "Agora"
+
+#: app/src/forms.rs
+msgid "Who can join me in games"
+msgstr "Quem pode entrar no jogo comigo"
+
+#: app/src/forms.rs
+msgid "Who can chat with me in the app"
+msgstr "Quem fala comigo no aplicativo"
+
+#: app/src/forms.rs
+msgid "Who can chat with me in games"
+msgstr "Quem fala comigo nos jogos"
+
+#: app/src/forms.rs
+msgid "Who can send me messages"
+msgstr "Quem me envia mensagens"
+
+#: app/src/forms.rs
+msgid "Who can see my inventory"
+msgstr "Quem vê meu inventário"
+
+#: app/src/forms.rs
+msgid "Who can trade with me"
+msgstr "Quem pode trocar comigo"
+
+#: app/src/forms.rs
+msgid "Who can add me to private servers"
+msgstr "Quem me adiciona a servidores privados"
+
+#: app/src/forms.rs
+msgid "everyone"
+msgstr "todos"
+
+#: app/src/forms.rs
+msgid "everyone who is signed in"
+msgstr "todos que entraram na conta"
+
+#: app/src/forms.rs
+msgid "friends"
+msgstr "amigos"
+
+#: app/src/forms.rs
+msgid "no one"
+msgstr "ninguém"
+
+#: app/src/forms.rs
+msgid "friends and people I follow"
+msgstr "amigos e quem eu sigo"
+
+#: app/src/forms.rs
+msgid "friends, following and followers"
+msgstr "amigos, seguidos e seguidores"
+
+#: app/src/forms.rs
+msgid "Edit: {}"
+msgstr "Editar: {}"
+
+#: app/src/forms.rs
+msgid "Edit accounts: {}"
+msgstr "Editar contas: {}"
+
+#: app/src/forms.rs
+msgid "I can't tell which game this is. Paste a link or a Place ID."
+msgstr "Não sei que jogo é esse. Cole um link ou um Place ID."
+
+#: app/src/forms.rs
+msgid "Changed: {}."
+msgstr "Alterado: {}."
+
+#: app/src/forms.rs
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: app/src/forms.rs
+msgid "Account: {}"
+msgstr "Conta: {}"
+
+#: app/src/forms.rs
+msgid "not known"
+msgstr "não se sabe"
+
+#: app/src/forms.rs
+msgid "{} ({} days)"
+msgstr "{} ({} dias)"
+
+#: app/src/forms.rs
+msgid "Username: {}\nDisplay name: {}\nID: {}\nCreated: {}\nFriends: {}\nRobux: {}\nNow: {}"
+msgstr "Usuário: {}\nNome de exibição: {}\nID: {}\nCriada: {}\nAmigos: {}\nRobux: {}\nAgora: {}"
+
+#: app/src/forms.rs
+msgid "Enter a new name."
+msgstr "Digite o novo nome."
+
+#: app/src/forms.rs
+msgid "Name changed."
+msgstr "Nome alterado."
+
+#: app/src/forms.rs
+msgid "Enter the current password and a new one of at least 8 characters."
+msgstr "Digite a senha atual e uma nova com pelo menos 8 caracteres."
+
+#: app/src/forms.rs
+msgid "The new passwords do not match."
+msgstr "As senhas novas não são iguais."
+
+#: app/src/forms.rs
+msgid "Password changed. The app does not store it, so write it down."
+msgstr "Senha alterada. O programa não a guarda, então anote."
+
+#: app/src/forms.rs
+msgid "Enter a new email and the current password."
+msgstr "Digite o novo e-mail e a senha atual."
+
+#: app/src/forms.rs
+msgid "Roblox sent you an email. Confirm the address with the link in it."
+msgstr "O Roblox enviou um e-mail. Confirme o endereço pelo link que está nele."
+
+#: app/src/forms.rs
+msgid "The account will be signed out of Roblox on phones, in browsers and everywhere else except this app. Continue?"
+msgstr "A conta vai sair do Roblox no celular, no navegador e em todo lugar, menos neste programa. Continuar?"
+
+#: app/src/forms.rs
+#: app/src/macros.rs
+msgid "Done."
+msgstr "Pronto."
+
+#: app/src/forms.rs
+msgid "Roblox did not return these settings. Open them on the “Website” tab."
+msgstr "O Roblox não enviou essas configurações. Abra na aba “Site”."
+
+#: app/src/forms.rs
+msgid "request sent."
+msgstr "pedido enviado."
+
+#: app/src/forms.rs
+msgid "is a friend now."
+msgstr "agora é seu amigo."
+
+#: app/src/forms.rs
+msgid "blocked."
+msgstr "bloqueado."
+
+#: app/src/forms.rs
+msgid "unblocked."
+msgstr "desbloqueado."
+
+#: app/src/forms.rs
+msgid "Enter a player username."
+msgstr "Digite o nome de usuário do jogador."
+
+#: app/src/forms.rs
+msgid "Player not found."
+msgstr "Jogador não encontrado."
+
+#: app/src/forms.rs
+msgid "Add an account first."
+msgstr "Primeiro adicione uma conta."
+
+#: app/src/forms.rs
+#: core/src/states.rs
+msgid "sign in again"
+msgstr "entre de novo"
+
+#: app/src/forms.rs
+msgid "Accounts: {}   •   Robux in total: {}"
+msgstr "Contas: {}   •   Total de Robux: {}"
+
+#: app/src/games.rs
+msgid "Paste a game link or a Place ID."
+msgstr "Cole o link do jogo ou um Place ID."
+
+#: app/src/games.rs
+msgid "Pick a game in the list."
+msgstr "Escolha um jogo na lista."
+
+#: app/src/games.rs
+msgid "Your recent games will appear here"
+msgstr "Os jogos recentes vão aparecer aqui"
+
+#: app/src/games.rs
+#: ui/slint/state.slint
+msgid "Collection…"
+msgstr "Seleção…"
+
+#: app/src/games.rs
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+#: app/src/games.rs
+msgid "{}{} playing"
+msgstr "{}{} jogando"
+
+#: app/src/games.rs
+msgid "This game has no open servers right now."
+msgstr "Este jogo não tem servidores abertos agora."
+
+#: app/src/games.rs
+msgid "{} ms"
+msgstr "{} ms"
+
+#: app/src/games.rs
+msgid "Pick a server in the list."
+msgstr "Escolha um servidor na lista."
+
+#: app/src/games.rs
+msgid "Press “Show servers” first."
+msgstr "Primeiro clique em “Mostrar servidores”."
+
+#: app/src/games.rs
+msgid "Roblox did not list the places of this game."
+msgstr "O Roblox não mostrou os lugares deste jogo."
+
+#: app/src/games.rs
+msgid "Pick a place in the list."
+msgstr "Escolha um lugar na lista."
+
+#: app/src/games.rs
+msgid "This player has no saved outfits."
+msgstr "Este jogador não tem visuais salvos."
+
+#: app/src/games.rs
+msgid "Pick an outfit in the list."
+msgstr "Escolha um visual na lista."
+
+#: app/src/games.rs
+msgid "Pick an account in the list on the left first."
+msgstr "Primeiro escolha uma conta na lista à esquerda."
+
+#: app/src/games.rs
+msgid "The outfit is on."
+msgstr "Visual aplicado."
+
+#: app/src/games.rs
+msgid "The outfit is on, but the account does not own {} item."
+msgid_plural "The outfit is on, but the account does not own {} items."
+msgstr[0] "Visual aplicado, mas a conta não tem {} item."
+msgstr[1] "Visual aplicado, mas a conta não tem {} itens."
+
+#: app/src/launch.rs
+msgid "Tick the accounts you want to launch."
+msgstr "Marque as contas que você quer abrir."
+
+#: app/src/launch.rs
+msgid "Enter the username of the player to join."
+msgstr "Digite o nome do jogador a quem quer se juntar."
+
+#: app/src/launch.rs
+msgid "Paste a private server link."
+msgstr "Cole o link do servidor privado."
+
+#: app/src/launch.rs
+msgid "Pick a server or paste its Job ID."
+msgstr "Escolha um servidor ou cole o Job ID dele."
+
+#: app/src/launch.rs
+msgid "I can't tell where to go. Paste a game link or a Place ID on the “Launch” page."
+msgstr "Não sei onde entrar. Cole o link do jogo ou um Place ID na página “Abrir”."
+
+#: app/src/launch.rs
+msgid "Launching stopped."
+msgstr "Abertura interrompida."
+
+#: app/src/launch.rs
+msgid "No place to join. Pick a game on the “Launch” page."
+msgstr "Falta dizer onde entrar. Escolha um jogo na página “Abrir”."
+
+#: app/src/launch.rs
+msgid "That makes {} Roblox window, and Feather mode allows {}.\nTo change it: the “Settings” page, “Maximum windows at a time”."
+msgid_plural "That makes {} Roblox windows, and Feather mode allows {}.\nTo change it: the “Settings” page, “Maximum windows at a time”."
+msgstr[0] "Seria {} janela do Roblox, e o modo Pluma permite {}.\nPara mudar: página “Configurações”, “Máximo de janelas ao mesmo tempo”."
+msgstr[1] "Seriam {} janelas do Roblox, e o modo Pluma permite {}.\nPara mudar: página “Configurações”, “Máximo de janelas ao mesmo tempo”."
+
+#: app/src/launch.rs
+msgid "That makes {} Roblox window, and the settings allow {}.\nTo change it: the “Settings” page, “Maximum windows at a time”."
+msgid_plural "That makes {} Roblox windows, and the settings allow {}.\nTo change it: the “Settings” page, “Maximum windows at a time”."
+msgstr[0] "Seria {} janela do Roblox, e as configurações permitem {}.\nPara mudar: página “Configurações”, “Máximo de janelas ao mesmo tempo”."
+msgstr[1] "Seriam {} janelas do Roblox, e as configurações permitem {}.\nPara mudar: página “Configurações”, “Máximo de janelas ao mesmo tempo”."
+
+#: app/src/launch.rs
+msgid "{} is open: it may close extra Roblox windows. Better close it."
+msgstr "{} está aberto e pode fechar janelas extras do Roblox. É melhor fechá-lo."
+
+#: app/src/launch.rs
+msgid "Launched {} of {}."
+msgstr "Abertas {} de {}."
+
+#: app/src/launch.rs
+msgid "To launch several accounts, turn on “Allow several clients” in the settings."
+msgstr "Para abrir várias contas, ligue “Permitir vários clientes” nas configurações."
+
+#: app/src/launch.rs
+msgid "Roblox is already running (maybe in the tray by the clock) and will not let other windows open.\nClose it and continue?"
+msgstr "O Roblox já está aberto (talvez perto do relógio) e não vai deixar abrir outras janelas.\nFechar e continuar?"
+
+#: app/src/launch.rs
+msgid "Could not allow several clients. Close Roblox and other account managers and try again."
+msgstr "Não foi possível permitir vários clientes. Feche o Roblox e outros gerenciadores de contas e tente de novo."
+
+#: app/src/launch.rs
+msgid "Another launch is in progress. Wait until it ends and try again."
+msgstr "Outra abertura está em andamento. Espere terminar e tente de novo."
+
+#: app/src/launch.rs
+msgid "Restarting: {}."
+msgstr "Reiniciando: {}."
+
+#: app/src/launch.rs
+msgid "Pick a window in the table."
+msgstr "Escolha uma janela na tabela."
+
+#: app/src/launch.rs
+#: app/src/pages.rs
+#: ui/slint/pages.slint
+msgid "Roblox is not running."
+msgstr "O Roblox não está aberto."
+
+#: app/src/launch.rs
+msgid "Close all Roblox windows?"
+msgstr "Fechar todas as janelas do Roblox?"
+
+#: app/src/launch.rs
+msgid "All Roblox windows are closed."
+msgstr "Todas as janelas do Roblox foram fechadas."
+
+#: app/src/look.rs
+msgid "Glass"
+msgstr "Vidro"
+
+#: app/src/look.rs
+msgid "White glass"
+msgstr "Vidro branco"
+
+#: app/src/look.rs
+msgid "Black"
+msgstr "Preto"
+
+#: app/src/look.rs
+msgid "White"
+msgstr "Branco"
+
+#: app/src/look.rs
+msgid "Gray"
+msgstr "Cinza"
+
+#: app/src/look.rs
+msgid "Purple"
+msgstr "Roxo"
+
+#: app/src/look.rs
+msgid "Blue"
+msgstr "Azul"
+
+#: app/src/look.rs
+msgid "Green"
+msgstr "Verde"
+
+#: app/src/look.rs
+msgid "Red"
+msgstr "Vermelho"
+
+#: app/src/look.rs
+msgctxt "theme"
+msgid "Custom"
+msgstr "Próprio"
+
+#: app/src/macros.rs
+msgid "Macro"
+msgstr "Macro"
+
+#: app/src/macros.rs
+msgid "Pick a macro in the list."
+msgstr "Escolha uma macro na lista."
+
+#: app/src/macros.rs
+msgid "Open Roblox first."
+msgstr "Primeiro abra o Roblox."
+
+#: app/src/macros.rs
+msgid "Recording. Switch to the Roblox window; F8 stops it."
+msgstr "Gravando. Vá para a janela do Roblox; F8 para a gravação."
+
+#: app/src/macros.rs
+msgid "Nothing was recorded: only actions in the Roblox window count."
+msgstr "Nada foi gravado: só contam as ações na janela do Roblox."
+
+#: app/src/macros.rs
+msgid "Macro name"
+msgstr "Nome da macro"
+
+#: app/src/macros.rs
+msgid "Macro {}"
+msgstr "Macro {}"
+
+#: app/src/macros.rs
+msgid "Macro “{}” saved, steps: {}."
+msgstr "Macro “{}” salva, ações: {}."
+
+#: app/src/macros.rs
+msgid "Stopped: another window became active."
+msgstr "Parado: outra janela ficou ativa."
+
+#: app/src/macros.rs
+#: core/src/api.rs
+msgid "Stopped."
+msgstr "Parado."
+
+#: app/src/macros.rs
+msgid "Repeat {}. F8 stops it."
+msgstr "Repetição {}. F8 para."
+
+#: app/src/macros.rs
+msgid "Remove the macro “{}”?"
+msgstr "Remover a macro “{}”?"
+
+#: app/src/macros.rs
+msgid "This is not a macro file."
+msgstr "Este arquivo não é uma macro."
+
+#: app/src/macros.rs
+msgid "The separate window did not open: {}"
+msgstr "A janela separada não abriu: {}"
+
+#: app/src/main.rs
+msgid "An older version of the app is already open. Close it and try again: together they would overwrite each other's data."
+msgstr "Uma versão anterior do programa já está aberta. Feche-a e tente de novo: juntas, uma apagaria os dados da outra."
+
+#: app/src/main.rs
+msgid "Windows did not say where to keep the data."
+msgstr "O Windows não informou onde guardar os dados."
+
+#: app/src/pages.rs
+msgid "Roblox graphics: default from the next launch."
+msgstr "Gráficos do Roblox: os padrão a partir da próxima abertura."
+
+#: app/src/pages.rs
+msgid "Several clients: ready."
+msgstr "Vários clientes: pronto."
+
+#: app/src/pages.rs
+msgid "minimized"
+msgstr "minimizada"
+
+#: app/src/pages.rs
+msgid "pinned"
+msgstr "fixada"
+
+#: app/src/pages.rs
+#: app/src/presets.rs
+msgid "no"
+msgstr "não"
+
+#: app/src/pages.rs
+#: app/src/presets.rs
+msgid "yes"
+msgstr "sim"
+
+#: app/src/pages.rs
+msgid "Pick a window in the table whose account is known."
+msgstr "Escolha na tabela uma janela com conta conhecida."
+
+#: app/src/pages.rs
+msgid "Size {}×{} applied to windows: {}."
+msgstr "Tamanho {}×{} aplicado a janelas: {}."
+
+#: app/src/pages.rs
+msgid "background process"
+msgstr "processo em segundo plano"
+
+#: app/src/pages.rs
+msgid "not responding"
+msgstr "não responde"
+
+#: app/src/pages.rs
+msgid "running"
+msgstr "em execução"
+
+#: app/src/pages.rs
+msgid "no window"
+msgstr "sem janela"
+
+#: app/src/pages.rs
+msgid "Roblox memory: was {} MB, now {} MB."
+msgstr "Memória do Roblox: antes {} MB, agora {} MB."
+
+#: app/src/pages.rs
+msgid "In use: {} of {} GB ({}%). Roblox: {} MB, CPU {}%."
+msgstr "Em uso: {} de {} GB ({}%). Roblox: {} MB, CPU {}%."
+
+#: app/src/pages.rs
+msgid "lowest graphics, {} FPS, {} × {} windows, at most {} at a time"
+msgstr "gráficos mínimos, {} FPS, janelas de {} × {}, no máximo {} ao mesmo tempo"
+
+#: app/src/pages.rs
+msgid "Works for accounts you launch from now on: {}. Turn it off and everything goes back to how it was."
+msgstr "Vale para as contas que você abrir a partir de agora: {}. Desligue e tudo volta a ser como antes."
+
+#: app/src/pages.rs
+msgid "A light mode for weak computers. One button turns on everything you need: {}, and the rest of the power goes to the window you play in."
+msgstr "Um modo leve para computadores fracos. Um botão liga tudo o que é preciso: {}, e o resto da força vai para a janela em que você joga."
+
+#: app/src/pages.rs
+#: ui/slint/pages.slint
+msgid "on"
+msgstr "ligado"
+
+#: app/src/pages.rs
+msgid "off, everything is back as it was"
+msgstr "desligado, tudo voltou a ser como antes"
+
+#: app/src/pages.rs
+msgid " Open windows will change once you restart them."
+msgstr " As janelas abertas vão mudar quando você as reiniciar."
+
+#: app/src/pages.rs
+msgid "Feather mode: {}.{}"
+msgstr "Modo Pluma: {}.{}"
+
+#: app/src/pages.rs
+#: ui/slint/state.slint
+msgid "none"
+msgstr "nenhuma"
+
+#: app/src/pages.rs
+msgid "Nothing will be changed."
+msgstr "Nada será alterado."
+
+#: app/src/pages.rs
+msgid "{} controls how Roblox starts on this computer. It may close the previous window, so for several accounts keep “directly”."
+msgstr "Neste computador o Roblox abre pelo {}. Ele pode fechar a janela anterior, então para várias contas deixe “direto”."
+
+#: app/src/pages.rs
+msgid "This is about Voidstrap, Bloxstrap and Fishstrap. No such launcher is set right now."
+msgstr "Isto é sobre o Voidstrap, o Bloxstrap e o Fishstrap. Nenhum deles está definido agora."
+
+#: app/src/pages.rs
+msgid "This is not a Discord webhook address. It starts with https://discord.com/api/webhooks/"
+msgstr "Este não é o endereço de um webhook do Discord. Ele começa com https://discord.com/api/webhooks/"
+
+#: app/src/pages.rs
+msgid "Altmate: alerts work."
+msgstr "Altmate: os avisos funcionam."
+
+#: app/src/pages.rs
+msgid "Test alert sent."
+msgstr "Aviso de teste enviado."
+
+#: app/src/pages.rs
+msgid "Discord did not accept the alert. Check the address."
+msgstr "O Discord não aceitou o aviso. Confira o endereço."
+
+#: app/src/presets.rs
+msgid "nothing"
+msgstr "nada"
+
+#: app/src/presets.rs
+msgid "Pick a preset in the list."
+msgstr "Escolha um conjunto na lista."
+
+#: app/src/presets.rs
+msgid "Launch or tick the accounts that should be in the preset."
+msgstr "Abra ou marque as contas que devem entrar no conjunto."
+
+#: app/src/presets.rs
+msgid "Enter a name for the preset."
+msgstr "Digite o nome do conjunto."
+
+#: app/src/presets.rs
+msgid "Replace the preset “{}”?"
+msgstr "Substituir o conjunto “{}”?"
+
+#: app/src/presets.rs
+msgid "Preset “{}” saved: accounts {}."
+msgstr "Conjunto “{}” salvo: contas {}."
+
+#: app/src/presets.rs
+msgid "Save what is running now to the preset “{}”?"
+msgstr "Salvar no conjunto “{}” o que está aberto agora?"
+
+#: app/src/presets.rs
+msgid "Preset “{}” updated."
+msgstr "Conjunto “{}” atualizado."
+
+#: app/src/presets.rs
+msgid "New name"
+msgstr "Novo nome"
+
+#: app/src/presets.rs
+msgid "There is already a preset with this name."
+msgstr "Já existe um conjunto com esse nome."
+
+#: app/src/presets.rs
+msgid "Remove the preset “{}”?"
+msgstr "Remover o conjunto “{}”?"
+
+#: app/src/presets.rs
+msgid "private server"
+msgstr "servidor privado"
+
+#: app/src/presets.rs
+msgid "to player {}"
+msgstr "com o jogador {}"
+
+#: app/src/presets.rs
+msgid "not set"
+msgstr "não definido"
+
+#: app/src/presets.rs
+#: ui/slint/pages.slint
+msgid "do not change"
+msgstr "não mudar"
+
+#: app/src/presets.rs
+#: ui/slint/pages.slint
+msgid "as in Roblox"
+msgstr "como no Roblox"
+
+#: app/src/presets.rs
+msgid "{}\n\nAccounts: {}\nWhere: {}\nSaved servers: {} of {}\nWindow positions: {}\n\nAll on one server: {}\nAnti-AFK: {}\nRestart: {}\nFPS: {}\nWindow size: {}"
+msgstr "{}\n\nContas: {}\nDestino: {}\nServidores salvos: {} de {}\nPosições das janelas: {}\n\nTodas em um servidor: {}\nAnti-AFK: {}\nReinício: {}\nFPS: {}\nTamanho das janelas: {}"
+
+#: app/src/presets.rs
+msgid "Preset “{}”."
+msgstr "Conjunto “{}”."
+
+#: app/src/progress.rs
+msgid "{} of {}"
+msgstr "{} de {}"
+
+#: app/src/progress.rs
+msgid "Paused, {}: {} is waiting for memory. About {} GB is free, {} GB is needed. Close extra apps or accounts and launching will go on by itself."
+msgstr "Em pausa, {}: {} espera por memória. Há cerca de {} GB livres e são precisos {} GB. Feche programas ou contas que sobram e a abertura continua sozinha."
+
+#: app/src/progress.rs
+msgid "Launch anyway"
+msgstr "Abrir mesmo assim"
+
+#: app/src/progress.rs
+msgid "{} is launching"
+msgstr "{} está abrindo"
+
+#: app/src/progress.rs
+msgid "{} is loading for {}, waiting up to {}"
+msgstr "{} está carregando há {}, esperamos até {}"
+
+#: app/src/progress.rs
+msgid "Wait longer"
+msgstr "Esperar mais"
+
+#: app/src/progress.rs
+msgid "did not launch"
+msgstr "não abriu"
+
+#: app/src/progress.rs
+#: core/src/states.rs
+msgid "skipped"
+msgstr "pulada"
+
+#: app/src/progress.rs
+#: core/src/squad.rs
+#: core/src/states.rs
+msgid "launched"
+msgstr "aberta"
+
+#: app/src/progress.rs
+msgid ", the next one is coming"
+msgstr ", agora a próxima"
+
+#: app/src/report.rs
+msgid "Text file"
+msgstr "Arquivo de texto"
+
+#: app/src/report.rs
+msgid "Could not save the report: {}"
+msgstr "Não foi possível salvar o relatório: {}"
+
+#: app/src/report.rs
+msgid "Report saved: {}"
+msgstr "Relatório salvo: {}"
+
+#: app/src/report.rs
+msgid "Report saved:\n{}\n\nIt has no sessions, usernames or private links. You can send it to whoever is helping you."
+msgstr "Relatório salvo:\n{}\n\nEle não tem sessões, nomes de usuário nem links privados. Você pode enviá-lo a quem estiver ajudando."
+
+#: app/src/saver.rs
+msgid "Could not save the data to disk. Check that there is free space."
+msgstr "Não foi possível salvar os dados no disco. Veja se há espaço livre."
+
+#: app/src/site.rs
+msgid "Sign in to Roblox"
+msgstr "Entrar no Roblox"
+
+#: app/src/site.rs
+msgid "{}: another account signed in in the website window, so the saved session stays the same."
+msgstr "{}: outra conta entrou na janela do site, então a sessão salva continua a mesma."
+
+#: app/src/supervisor.rs
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Account"
+msgstr "Conta"
+
+#: app/src/supervisor.rs
+msgid "Account {}"
+msgstr "Conta {}"
+
+#: app/src/supervisor.rs
+msgid "{}: Roblox does not let the window become {}×{}, it stays {}×{}."
+msgstr "{}: o Roblox não deixa a janela ficar com {}×{}, ela continua com {}×{}."
+
+#: app/src/supervisor.rs
+msgid "Windows did not allow Efficiency mode for Roblox. Try running the app as administrator."
+msgstr "O Windows não permitiu o modo de eficiência para o Roblox. Tente abrir o programa como administrador."
+
+#: app/src/supervisor.rs
+msgid "account"
+msgstr "conta"
+
+#: app/src/supervisor.rs
+msgid "{}% of the computer's memory is in use. New windows may load slowly or crash."
+msgstr "{}% da memória do computador está em uso. Janelas novas podem demorar para carregar ou cair."
+
+#: app/src/supervisor.rs
+msgid "Launching is paused: about {} GB of memory is left, and an account needs {} GB."
+msgstr "Abertura em pausa: restam cerca de {} GB de memória e uma conta precisa de {} GB."
+
+#: app/src/tray.rs
+msgid "Running: {}"
+msgstr "Abertas: {}"
+
+#: app/src/tray.rs
+msgid "All"
+msgstr "Todas"
+
+#: app/src/tray.rs
+msgid "Open Altmate"
+msgstr "Abrir o Altmate"
+
+#: app/src/tray.rs
+msgid "Nothing to launch"
+msgstr "Nada para abrir"
+
+#: app/src/tray.rs
+#: ui/slint/main.slint
+msgid "Close"
+msgstr "Fechar"
+
+#: app/src/tray.rs
+msgid "Nothing is open"
+msgstr "Nada está aberto"
+
+#: app/src/tray.rs
+msgid "Preset"
+msgstr "Conjunto"
+
+#: app/src/tray.rs
+msgid "No presets"
+msgstr "Sem conjuntos"
+
+#: app/src/tray.rs
+#: ui/slint/pages.slint
+msgid "Arrange windows"
+msgstr "Organizar janelas"
+
+#: app/src/tray.rs
+#: ui/slint/pages.slint
+msgid "Free up memory"
+msgstr "Liberar memória"
+
+#: app/src/tray.rs
+msgid "Exit"
+msgstr "Sair"
+
+#: app/src/tray.rs
+msgid "The app keeps running. Click the icon to open it, or right-click to launch or close accounts."
+msgstr "O programa continua funcionando. Clique no ícone para abri-lo, ou com o botão direito para abrir ou fechar contas."
+
+#: app/src/updates.rs
+msgid "Updates: version {} is the newest."
+msgstr "Atualizações: a versão {} é a mais nova."
+
+#: app/src/updates.rs
+msgid "You have the newest version: {}."
+msgstr "Você tem a versão mais nova: {}."
+
+#: app/src/updates.rs
+msgid "First enter where to look for new versions: a link to a GitHub repository."
+msgstr "Primeiro informe onde procurar versões novas: um link para um repositório do GitHub."
+
+#: app/src/updates.rs
+msgid "This does not look like a GitHub repository. Example: https://github.com/owner/name"
+msgstr "Isto não parece um repositório do GitHub. Exemplo: https://github.com/dono/nome"
+
+#: app/src/updates.rs
+msgid "Could not connect to GitHub. Check your internet connection."
+msgstr "Não foi possível conectar ao GitHub. Confira a internet."
+
+#: app/src/updates.rs
+msgid "There is no such repository, or it has no releases yet."
+msgstr "Esse repositório não existe ou ainda não tem versões."
+
+#: app/src/updates.rs
+msgid "GitHub did not answer about a new version (code {}). Try later."
+msgstr "O GitHub não respondeu sobre a versão nova (código {}). Tente mais tarde."
+
+#: app/src/updates.rs
+msgid "There is a new version {}. You have {}."
+msgstr "Há uma versão nova: {}. Você tem a {}."
+
+#: app/src/win/clients.rs
+msgid "Could not start Roblox. Check that it is installed."
+msgstr "Não foi possível iniciar o Roblox. Veja se ele está instalado."
+
+#: app/src/win/clipboard.rs
+msgid "The clipboard is used by another app. Try again."
+msgstr "Outro programa está usando a área de transferência. Tente de novo."
+
+#: app/src/win/clipboard.rs
+msgid "Could not copy."
+msgstr "Não foi possível copiar."
+
+#: app/src/win/recorder.rs
+msgid "Windows did not allow recording keys."
+msgstr "O Windows não permitiu gravar as teclas."
+
+#: app/src/win/system.rs
+msgid "Windows did not say where the app is located."
+msgstr "O Windows não informou onde está o programa."
+
+#: app/src/win/system.rs
+msgid "Windows did not let the app change autostart."
+msgstr "O Windows não deixou mudar o início automático."
+
+#: app/src/win/web.rs
+msgid "Microsoft Edge WebView2 is missing. Install the “Evergreen Runtime” from the Microsoft website and try again."
+msgstr "Falta o Microsoft Edge WebView2. Instale o “Evergreen Runtime” do site da Microsoft e tente de novo."
+
+#: app/src/win/web.rs
+msgid "The Edge browser does not respond. The computer may be out of memory: close what you don't need and try again."
+msgstr "O navegador Edge não responde. Talvez falte memória: feche o que não precisa e tente de novo."
+
+#: app/src/win/web.rs
+msgid "Could not prepare the website window: Windows does not let the app write or open a temporary file."
+msgstr "Não foi possível preparar a janela do site: o Windows não deixa o programa gravar ou abrir um arquivo temporário."
+
+#: app/src/win/web.rs
+msgid "Could not open the Roblox page: {} (0x{})."
+msgstr "Não foi possível abrir a página do Roblox: {} (0x{})."
+
+#: app/src/win/web.rs
+msgid "Windows did not let the website window open. Try again."
+msgstr "O Windows não deixou abrir a janela do site. Tente de novo."
+
+#: app/src/win/web.rs
+msgid "Opening the Roblox website…"
+msgstr "Abrindo o site do Roblox…"
+
+#: core/src/api.rs
+#: core/src/states.rs
+msgid "in game"
+msgstr "no jogo"
+
+#: core/src/api.rs
+msgid "on the website"
+msgstr "no site"
+
+#: core/src/api.rs
+msgid "in Studio"
+msgstr "no Studio"
+
+#: core/src/api.rs
+msgid "offline"
+msgstr "offline"
+
+#: core/src/api.rs
+msgid "Roblox sent an unexpected answer."
+msgstr "O Roblox enviou uma resposta inesperada."
+
+#: core/src/api.rs
+msgid "Roblox did not give permission to launch. Try again in a minute."
+msgstr "O Roblox não deu permissão para abrir. Tente de novo em um minuto."
+
+#: core/src/api.rs
+msgid "Game not found."
+msgstr "Jogo não encontrado."
+
+#: core/src/api.rs
+msgid "The private server link is wrong or no longer works."
+msgstr "O link do servidor privado é inválido ou não funciona mais."
+
+#: core/src/api.rs
+msgid "Requests are allowed only to roblox.com."
+msgstr "Só são permitidos pedidos ao roblox.com."
+
+#: core/src/api.rs
+msgid "No connection to Roblox. Check your internet."
+msgstr "Sem conexão com o Roblox. Confira a internet."
+
+#: core/src/api.rs
+msgid "Roblox did not answer in time."
+msgstr "O Roblox não respondeu a tempo."
+
+#: core/src/api.rs
+msgid "Roblox asks for an extra confirmation (a code or a check). Do this on the website: “Open the website”."
+msgstr "O Roblox pede uma confirmação extra (um código ou uma verificação). Faça isso no site: “Abrir o site”."
+
+#: core/src/api.rs
+msgid "Too many requests. Wait a few minutes or make the pause between launches longer."
+msgstr "Pedidos demais. Espere alguns minutos ou aumente a pausa entre as aberturas."
+
+#: core/src/api.rs
+msgid "Roblox refused the request{} (code {})."
+msgstr "O Roblox recusou o pedido{} (código {})."
+
+#: core/src/backup.rs
+msgid "Could not create the backup."
+msgstr "Não foi possível criar a cópia."
+
+#: core/src/backup.rs
+msgid "This is not a backup made by this app."
+msgstr "Esta não é uma cópia feita por este programa."
+
+#: core/src/backup.rs
+msgid "Wrong password or a damaged file."
+msgstr "Senha errada ou arquivo danificado."
+
+#: core/src/graphics.rs
+#: ui/slint/pages.slint
+msgid "Roblox default"
+msgstr "Padrão do Roblox"
+
+#: core/src/graphics.rs
+#: ui/slint/pages.slint
+msgid "Economical"
+msgstr "Econômico"
+
+#: core/src/graphics.rs
+#: ui/slint/pages.slint
+msgid "Lowest"
+msgstr "Mínimo"
+
+#: core/src/memory.rs
+msgid "About {} GB of memory is free, one account takes about {} GB:"
+msgstr "Há cerca de {} GB de memória livres e uma conta usa cerca de {} GB:"
+
+#: core/src/memory.rs
+msgid "{} there is no room for one more."
+msgstr "{} não cabe mais nenhuma."
+
+#: core/src/memory.rs
+msgid "{} {} more will fit, but the computer will slow down."
+msgstr "{} cabem mais {}, mas o computador vai ficar lento."
+
+#: core/src/memory.rs
+msgid "{} {} more will fit."
+msgstr "{} cabem mais {}."
+
+#: core/src/memory.rs
+msgid "{} {} more will fit without slowdowns, {} at most."
+msgstr "{} cabem mais {} sem travar, no máximo {}."
+
+#: core/src/squad.rs
+msgid "Could not find out which server {} is on, so the rest were not launched. Use a private server link or turn off “All on one server”."
+msgstr "Não foi possível saber em qual servidor {} está, então as outras não foram abertas. Use um link de servidor privado ou desligue “Todas em um servidor”."
+
+#: core/src/states.rs
+msgid "queued"
+msgstr "na fila"
+
+#: core/src/states.rs
+msgid "launching"
+msgstr "abrindo"
+
+#: core/src/states.rs
+msgid "loading"
+msgstr "carregando"
+
+#: core/src/states.rs
+msgid "launched without a game"
+msgstr "aberta sem jogo"
+
+#: core/src/states.rs
+msgid "left to the menu"
+msgstr "saiu para o menu"
+
+#: core/src/states.rs
+msgid "window closed"
+msgstr "janela fechada"
+
+#: core/src/states.rs
+msgid "closed by you"
+msgstr "fechada por você"
+
+#: core/src/states.rs
+msgid "crashed, restarting"
+msgstr "caiu, reiniciando"
+
+#: core/src/states.rs
+msgid "crashed, restarting did not help"
+msgstr "caiu, reiniciar não ajudou"
+
+#: core/src/states.rs
+msgid "added"
+msgstr "adicionada"
+
+#: core/src/states.rs
+msgid "session updated"
+msgstr "sessão atualizada"
+
+#: core/src/states.rs
+msgid "session works"
+msgstr "a sessão funciona"
+
+#: core/src/states.rs
+msgid "The session has ended, sign in to the account again."
+msgstr "A sessão acabou, entre na conta de novo."
+
+#: core/src/text.rs
+msgid "{} s"
+msgstr "{} s"
+
+#: core/src/text.rs
+msgid "{} min"
+msgstr "{} min"
+
+#: core/src/text.rs
+msgid "{} min {} s"
+msgstr "{} min {} s"
+
+#: core/src/text.rs
+msgid "just now"
+msgstr "agora mesmo"
+
+#: core/src/text.rs
+msgid "{} min ago"
+msgstr "há {} min"
+
+#: core/src/text.rs
+msgid "{} h ago"
+msgstr "há {} h"
+
+#: core/src/text.rs
+msgid "{} days ago"
+msgstr "há {} dias"
+
+#: ui/slint/kit.slint
+msgctxt "decimal separator"
+msgid "."
+msgstr ","
+
+#: ui/slint/kit.slint
+msgid "Cut"
+msgstr "Recortar"
+
+#: ui/slint/kit.slint
+msgid "Copy"
+msgstr "Copiar"
+
+#: ui/slint/kit.slint
+msgid "Paste"
+msgstr "Colar"
+
+#: ui/slint/kit.slint
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+#: ui/slint/main.slint
+msgid "+ Add"
+msgstr "+ Adicionar"
+
+#: ui/slint/main.slint
+msgid "Edit"
+msgstr "Editar"
+
+#: ui/slint/main.slint
+msgid "Check"
+msgstr "Verificar"
+
+#: ui/slint/main.slint
+msgid "More"
+msgstr "Mais"
+
+#: ui/slint/main.slint
+msgid "Search: username, alias, group"
+msgstr "Buscar: usuário, apelido, grupo"
+
+#: ui/slint/main.slint
+msgid "Cards"
+msgstr "Cartões"
+
+#: ui/slint/main.slint
+msgid "List"
+msgstr "Lista"
+
+#: ui/slint/main.slint
+msgid "Skip"
+msgstr "Pular"
+
+#: ui/slint/main.slint
+msgid "Launch all"
+msgstr "Abrir todas"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Close all"
+msgstr "Fechar todas"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Up"
+msgstr "Subir"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Down"
+msgstr "Descer"
+
+#: ui/slint/main.slint
+msgctxt "page"
+msgid "Launch"
+msgstr "Abrir"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Servers"
+msgstr "Servidores"
+
+#: ui/slint/main.slint
+msgid "Layout"
+msgstr "Janelas"
+
+#: ui/slint/main.slint
+msgid "Monitor"
+msgstr "Monitor"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Presets"
+msgstr "Conjuntos"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Performance"
+msgstr "Desempenho"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Macros"
+msgstr "Macros"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Settings"
+msgstr "Configurações"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Help"
+msgstr "Ajuda"
+
+#: ui/slint/main.slint
+msgid "Activity log"
+msgstr "Registro de ações"
+
+#: ui/slint/main.slint
+msgid "Alias"
+msgstr "Apelido"
+
+#: ui/slint/main.slint
+msgid "For example: Player 1"
+msgstr "Por exemplo: Jogador 1"
+
+#: ui/slint/main.slint
+msgid "Description"
+msgstr "Descrição"
+
+#: ui/slint/main.slint
+msgid "Group"
+msgstr "Grupo"
+
+#: ui/slint/main.slint
+msgid "Existing groups"
+msgstr "Grupos existentes"
+
+#: ui/slint/main.slint
+msgid "Own game"
+msgstr "Jogo próprio"
+
+#: ui/slint/main.slint
+msgid "Empty: the game from the “Launch” page"
+msgstr "Vazio: o jogo da página “Abrir”"
+
+#: ui/slint/main.slint
+msgid "Job ID, if you need a specific server"
+msgstr "Job ID, se precisar de um servidor específico"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Restart if it crashes"
+msgstr "Reiniciar se cair"
+
+#: ui/slint/main.slint
+msgid "Save"
+msgstr "Salvar"
+
+#: ui/slint/main.slint
+msgid "Profile"
+msgstr "Perfil"
+
+#: ui/slint/main.slint
+msgid "Security"
+msgstr "Segurança"
+
+#: ui/slint/main.slint
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: ui/slint/main.slint
+msgid "Friends and blocking"
+msgstr "Amigos e bloqueios"
+
+#: ui/slint/main.slint
+msgid "Website"
+msgstr "Site"
+
+#: ui/slint/main.slint
+msgid "New display name"
+msgstr "Novo nome de exibição"
+
+#: ui/slint/main.slint
+msgid "Change the name"
+msgstr "Mudar o nome"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Update"
+msgstr "Atualizar"
+
+#: ui/slint/main.slint
+msgid "Copy the ID"
+msgstr "Copiar o ID"
+
+#: ui/slint/main.slint
+msgid "Change the password"
+msgstr "Mudança de senha"
+
+#: ui/slint/main.slint
+msgid "Current password"
+msgstr "Senha atual"
+
+#: ui/slint/main.slint
+msgid "New password"
+msgstr "Nova senha"
+
+#: ui/slint/main.slint
+msgid "New password again"
+msgstr "Nova senha de novo"
+
+#: ui/slint/main.slint
+msgid "Change password"
+msgstr "Mudar a senha"
+
+#: ui/slint/main.slint
+msgid "Change the email"
+msgstr "Mudança de e-mail"
+
+#: ui/slint/main.slint
+msgid "New email"
+msgstr "Novo e-mail"
+
+#: ui/slint/main.slint
+msgid "Change email"
+msgstr "Mudar o e-mail"
+
+#: ui/slint/main.slint
+msgid "Other devices"
+msgstr "Outros dispositivos"
+
+#: ui/slint/main.slint
+msgid "Sign out of all other devices"
+msgstr "Sair de todos os outros dispositivos"
+
+#: ui/slint/main.slint
+msgid "Show the settings"
+msgstr "Mostrar as configurações"
+
+#: ui/slint/main.slint
+msgid "Add friend"
+msgstr "Adicionar amigo"
+
+#: ui/slint/main.slint
+msgid "Accept request"
+msgstr "Aceitar pedido"
+
+#: ui/slint/main.slint
+msgid "Block"
+msgstr "Bloquear"
+
+#: ui/slint/main.slint
+msgid "Unblock"
+msgstr "Desbloquear"
+
+#: ui/slint/main.slint
+msgid "For “Join a player” to work, your accounts must be friends with each other."
+msgstr "Para entrar “com um jogador”, suas contas precisam ser amigas entre si."
+
+#: ui/slint/main.slint
+msgid "Open a Roblox page as this account:"
+msgstr "Abrir uma página do Roblox com esta conta:"
+
+#: ui/slint/main.slint
+msgid "Account comparison"
+msgstr "Comparação de contas"
+
+#: ui/slint/main.slint
+#: ui/slint/pages.slint
+msgid "Status"
+msgstr "Estado"
+
+#: ui/slint/main.slint
+msgid "Created"
+msgstr "Criada"
+
+#: ui/slint/main.slint
+msgid "Age, days"
+msgstr "Idade, dias"
+
+#: ui/slint/main.slint
+msgctxt "count"
+msgid "Friends"
+msgstr "Amigos"
+
+#: ui/slint/main.slint
+msgid "Colors"
+msgstr "Cores"
+
+#: ui/slint/main.slint
+msgid "Background"
+msgstr "Fundo"
+
+#: ui/slint/main.slint
+msgid "Fields and lists"
+msgstr "Campos e listas"
+
+#: ui/slint/main.slint
+msgid "Buttons"
+msgstr "Botões"
+
+#: ui/slint/main.slint
+msgid "Text"
+msgstr "Texto"
+
+#: ui/slint/main.slint
+msgid "Main button"
+msgstr "Botão principal"
+
+#: ui/slint/pages.slint
+msgid "custom size"
+msgstr "tamanho próprio"
+
+#: ui/slint/pages.slint
+msgid "Feather mode"
+msgstr "Modo Pluma"
+
+#: ui/slint/pages.slint
+msgid "Turn off"
+msgstr "Desligar"
+
+#: ui/slint/pages.slint
+msgid "Turn on"
+msgstr "Ligar"
+
+#: ui/slint/pages.slint
+msgid "Open the page"
+msgstr "Abrir a página"
+
+#: ui/slint/pages.slint
+msgid "Several Roblox accounts at the same time"
+msgstr "Várias contas do Roblox ao mesmo tempo"
+
+#: ui/slint/pages.slint
+msgid "Three steps, and all your accounts are in one game."
+msgstr "Três passos e todas as suas contas estão no mesmo jogo."
+
+#: ui/slint/pages.slint
+msgid "1. Add accounts"
+msgstr "1. Adicione contas"
+
+#: ui/slint/pages.slint
+msgid "Sign in to each account on the Roblox website. The app does not see or store your password."
+msgstr "Entre em cada conta no site do Roblox. O programa não vê nem guarda a senha."
+
+#: ui/slint/pages.slint
+msgid "+ Add an account"
+msgstr "+ Adicionar uma conta"
+
+#: ui/slint/pages.slint
+msgid "2. Pick a game"
+msgstr "2. Escolha um jogo"
+
+#: ui/slint/pages.slint
+msgid "Paste a link to your game or find it with search."
+msgstr "Cole o link do seu jogo ou procure por ele."
+
+#: ui/slint/pages.slint
+msgid "Find a game"
+msgstr "Procurar um jogo"
+
+#: ui/slint/pages.slint
+msgid "3. Launch"
+msgstr "3. Abra"
+
+#: ui/slint/pages.slint
+msgid "Tick accounts on the left and press “Launch”. All of them will join one server."
+msgstr "Marque as contas à esquerda e clique em “Abrir”. Todas vão entrar no mesmo servidor."
+
+#: ui/slint/pages.slint
+msgid "Go to launch"
+msgstr "Ir para a abertura"
+
+#: ui/slint/pages.slint
+msgid "Quick actions"
+msgstr "Ações rápidas"
+
+#: ui/slint/pages.slint
+msgid "How it works"
+msgstr "Como funciona"
+
+#: ui/slint/pages.slint
+msgid "Where to join"
+msgstr "Onde entrar"
+
+#: ui/slint/pages.slint
+msgid "Game"
+msgstr "Jogo"
+
+#: ui/slint/pages.slint
+msgid "Game link or Place ID"
+msgstr "Link do jogo ou Place ID"
+
+#: ui/slint/pages.slint
+msgid "Recent"
+msgstr "Recentes"
+
+#: ui/slint/pages.slint
+msgid "Find a game…"
+msgstr "Procurar um jogo…"
+
+#: ui/slint/pages.slint
+msgid "A specific server of the game"
+msgstr "Um servidor específico do jogo"
+
+#: ui/slint/pages.slint
+msgid "The game is taken from the field above."
+msgstr "O jogo é o do campo acima."
+
+#: ui/slint/pages.slint
+msgid "Pick a server…"
+msgstr "Escolher um servidor…"
+
+#: ui/slint/pages.slint
+msgid "Private server"
+msgstr "Servidor privado"
+
+#: ui/slint/pages.slint
+msgid "Private server link"
+msgstr "Link do servidor privado"
+
+#: ui/slint/pages.slint
+msgid "Join a player"
+msgstr "Com um jogador"
+
+#: ui/slint/pages.slint
+msgid "Works if the player's settings let you join them."
+msgstr "Funciona se as configurações do jogador permitem entrar com ele."
+
+#: ui/slint/pages.slint
+msgid "Roblox windows"
+msgstr "Janelas do Roblox"
+
+#: ui/slint/pages.slint
+msgid "The size of the game itself, without the frame. The smaller the window, the lighter it is for the computer."
+msgstr "O tamanho do próprio jogo, sem a moldura. Quanto menor a janela, menos ela pesa no computador."
+
+#: ui/slint/pages.slint
+msgid "Window size at launch:"
+msgstr "Tamanho da janela ao abrir:"
+
+#: ui/slint/pages.slint
+msgid "Apply to open windows"
+msgstr "Aplicar às abertas"
+
+#: ui/slint/pages.slint
+msgid "Windows will stand side by side instead of on top of each other. The grid is set on the “Layout” page."
+msgstr "As janelas ficam lado a lado, e não uma sobre a outra. A grade é definida na página “Janelas”."
+
+#: ui/slint/pages.slint
+msgid "Arrange windows after launching"
+msgstr "Organizar as janelas depois de abrir"
+
+#: ui/slint/pages.slint
+msgid "How to launch"
+msgstr "Como abrir"
+
+#: ui/slint/pages.slint
+msgid "The first account joins the game, the rest join the same server."
+msgstr "A primeira conta entra no jogo e as outras no mesmo servidor."
+
+#: ui/slint/pages.slint
+msgid "All on one server"
+msgstr "Todas em um servidor"
+
+#: ui/slint/pages.slint
+msgid "Which server to pick:"
+msgstr "Qual servidor escolher:"
+
+#: ui/slint/pages.slint
+msgid "let Roblox decide"
+msgstr "o Roblox decide"
+
+#: ui/slint/pages.slint
+msgid "with the fewest people"
+msgstr "com menos pessoas"
+
+#: ui/slint/pages.slint
+msgid "random"
+msgstr "aleatório"
+
+#: ui/slint/pages.slint
+msgid "The next account starts when the previous one is in the game, plus this pause."
+msgstr "A próxima conta começa quando a anterior já está no jogo e passa esta pausa."
+
+#: ui/slint/pages.slint
+msgid "Pause between accounts, seconds:"
+msgstr "Pausa entre contas, segundos:"
+
+#: ui/slint/pages.slint
+msgid "When there is no room for the next account, launching waits instead of freezing the computer. As soon as memory is free, it goes on by itself."
+msgstr "Quando não há espaço para a próxima conta, a abertura espera em vez de travar o computador. Assim que a memória é liberada, ela continua sozinha."
+
+#: ui/slint/pages.slint
+msgid "Pause launching when memory runs low"
+msgstr "Pausar a abertura quando faltar memória"
+
+#: ui/slint/pages.slint
+msgid "An account gets its own game with the “Edit” button above the account list."
+msgstr "O jogo próprio é definido no botão “Editar” acima da lista de contas."
+
+#: ui/slint/pages.slint
+msgid "Use the account's own game if it has one"
+msgstr "Usar o jogo próprio da conta, se houver"
+
+#: ui/slint/pages.slint
+msgid "Anti-AFK"
+msgstr "Anti-AFK"
+
+#: ui/slint/pages.slint
+msgid "Efficiency mode"
+msgstr "Modo de eficiência"
+
+#: ui/slint/pages.slint
+msgid "Game name"
+msgstr "Nome do jogo"
+
+#: ui/slint/pages.slint
+msgid "Search"
+msgstr "Buscar"
+
+#: ui/slint/pages.slint
+msgid "Pick this game"
+msgstr "Escolher o jogo"
+
+#: ui/slint/pages.slint
+msgid "To favorites"
+msgstr "Aos favoritos"
+
+#: ui/slint/pages.slint
+msgid "Show more"
+msgstr "Mostrar mais"
+
+#: ui/slint/pages.slint
+msgid "Link or Place ID"
+msgstr "Link ou Place ID"
+
+#: ui/slint/pages.slint
+msgid "Show servers"
+msgstr "Mostrar servidores"
+
+#: ui/slint/pages.slint
+msgid "fewest players first"
+msgstr "menos jogadores primeiro"
+
+#: ui/slint/pages.slint
+msgid "most players first"
+msgstr "mais jogadores primeiro"
+
+#: ui/slint/pages.slint
+msgid "lowest ping first"
+msgstr "menor ping primeiro"
+
+#: ui/slint/pages.slint
+msgid "highest FPS first"
+msgstr "maior FPS primeiro"
+
+#: ui/slint/pages.slint
+msgid "Players"
+msgstr "Jogadores"
+
+#: ui/slint/pages.slint
+msgid "Ping"
+msgstr "Ping"
+
+#: ui/slint/pages.slint
+msgid "Pick the server"
+msgstr "Escolher o servidor"
+
+#: ui/slint/pages.slint
+msgid "Emptiest"
+msgstr "O mais vazio"
+
+#: ui/slint/pages.slint
+msgid "Random"
+msgstr "Aleatório"
+
+#: ui/slint/pages.slint
+msgid "Add"
+msgstr "Adicionar"
+
+#: ui/slint/pages.slint
+msgid "Games you add to favorites will be here."
+msgstr "Aqui ficarão os jogos que você adicionar aos favoritos."
+
+#: ui/slint/pages.slint
+msgctxt "favorites"
+msgid "Remove"
+msgstr "Tirar"
+
+#: ui/slint/pages.slint
+msgid "Show places"
+msgstr "Mostrar lugares"
+
+#: ui/slint/pages.slint
+msgid "Place"
+msgstr "Lugar"
+
+#: ui/slint/pages.slint
+msgid "Pick the place"
+msgstr "Escolher o lugar"
+
+#: ui/slint/pages.slint
+msgid "Show outfits"
+msgstr "Mostrar visuais"
+
+#: ui/slint/pages.slint
+msgid "Wear on the selected account"
+msgstr "Usar na conta escolhida"
+
+#: ui/slint/pages.slint
+msgid "Games"
+msgstr "Jogos"
+
+#: ui/slint/pages.slint
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: ui/slint/pages.slint
+msgid "Game places"
+msgstr "Lugares do jogo"
+
+#: ui/slint/pages.slint
+msgid "Outfits"
+msgstr "Visuais"
+
+#: ui/slint/pages.slint
+msgid "Tick accounts to see the layout"
+msgstr "Marque contas para ver a disposição"
+
+#: ui/slint/pages.slint
+msgid "Columns:"
+msgstr "Colunas:"
+
+#: ui/slint/pages.slint
+msgid "Rows:"
+msgstr "Linhas:"
+
+#: ui/slint/pages.slint
+msgid "Gap:"
+msgstr "Espaço:"
+
+#: ui/slint/pages.slint
+msgid "Screen:"
+msgstr "Tela:"
+
+#: ui/slint/pages.slint
+msgid "No frames"
+msgstr "Sem molduras"
+
+#: ui/slint/pages.slint
+msgid "Always on top"
+msgstr "Sempre no topo"
+
+#: ui/slint/pages.slint
+msgid "Window size:"
+msgstr "Tamanho da janela:"
+
+#: ui/slint/pages.slint
+msgid "by the grid"
+msgstr "pela grade"
+
+#: ui/slint/pages.slint
+msgid "0 columns and rows: the grid is picked automatically."
+msgstr "0 colunas e linhas: a grade é escolhida sozinha."
+
+#: ui/slint/pages.slint
+msgid "Arrange after launching, in seconds:"
+msgstr "Organizar depois de abrir, em segundos:"
+
+#: ui/slint/pages.slint
+msgid "Remember window positions"
+msgstr "Lembrar a posição das janelas"
+
+#: ui/slint/pages.slint
+msgid "Hotkeys"
+msgstr "Atalhos"
+
+#: ui/slint/pages.slint
+msgid "Ctrl+Alt+F9: arrange. Ctrl+Alt+F10 and F11: previous and next window."
+msgstr "Ctrl+Alt+F9: organizar. Ctrl+Alt+F10 e F11: janela anterior e próxima."
+
+#: ui/slint/pages.slint
+msgid "Position and size"
+msgstr "Posição e tamanho"
+
+#: ui/slint/pages.slint
+msgid "In the grid"
+msgstr "Na grade"
+
+#: ui/slint/pages.slint
+msgid "Open Roblox windows will be here."
+msgstr "Aqui ficarão as janelas do Roblox abertas."
+
+#: ui/slint/pages.slint
+msgid "Arrange now"
+msgstr "Organizar agora"
+
+#: ui/slint/pages.slint
+msgid "In the grid / out"
+msgstr "Na grade / não"
+
+#: ui/slint/pages.slint
+msgid "Pin position"
+msgstr "Fixar posição"
+
+#: ui/slint/pages.slint
+msgid "Unpin"
+msgstr "Soltar"
+
+#: ui/slint/pages.slint
+msgid "Show"
+msgstr "Mostrar"
+
+#: ui/slint/pages.slint
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: ui/slint/pages.slint
+msgid "Restore frames"
+msgstr "Devolver as molduras"
+
+#: ui/slint/pages.slint
+msgid "Close selected"
+msgstr "Fechar selecionadas"
+
+#: ui/slint/pages.slint
+msgid "now"
+msgstr "agora"
+
+#: ui/slint/pages.slint
+msgid "Memory"
+msgstr "Memória"
+
+#: ui/slint/pages.slint
+msgid "CPU"
+msgstr "CPU"
+
+#: ui/slint/pages.slint
+msgid "A client the app closed itself comes back if restarting is on. The ones you closed stay closed."
+msgstr "Um cliente que o próprio programa fechou volta se o reinício estiver ligado. Os que você fechou não voltam."
+
+#: ui/slint/pages.slint
+msgid "Close frozen clients"
+msgstr "Fechar os travados"
+
+#: ui/slint/pages.slint
+msgid "Close if memory is over, MB (0: no):"
+msgstr "Fechar se a memória passar de, MB (0: não):"
+
+#: ui/slint/pages.slint
+msgid "Uptime"
+msgstr "Aberta há"
+
+#: ui/slint/pages.slint
+msgid "When Roblox has been running for at least a minute, graphs of memory and CPU for the last hour will appear here."
+msgstr "Quando o Roblox estiver aberto há pelo menos um minuto, aqui aparecerão os gráficos de memória e CPU da última hora."
+
+#: ui/slint/pages.slint
+msgid "Minimize all"
+msgstr "Minimizar todas"
+
+#: ui/slint/pages.slint
+msgid "Saves who is running, in which game, where the windows are and with which settings. Later everything comes back with one button."
+msgstr "Salva quem está aberto, em qual jogo, onde estão as janelas e com quais configurações. Depois tudo volta com um botão."
+
+#: ui/slint/pages.slint
+msgid "Preset name"
+msgstr "Nome do conjunto"
+
+#: ui/slint/pages.slint
+msgid "Save what is running now"
+msgstr "Salvar o que está aberto"
+
+#: ui/slint/pages.slint
+msgid "Works while those servers still exist. Otherwise turn it off and join the game the usual way."
+msgstr "Funciona enquanto esses servidores existirem. Senão, desligue e entre no jogo do jeito normal."
+
+#: ui/slint/pages.slint
+msgid "Return to the same servers"
+msgstr "Voltar aos mesmos servidores"
+
+#: ui/slint/pages.slint
+msgid "Launch when the app starts:"
+msgstr "Abrir junto com o programa:"
+
+#: ui/slint/pages.slint
+msgid "Name"
+msgstr "Nome"
+
+#: ui/slint/pages.slint
+msgid "Accounts"
+msgstr "Contas"
+
+#: ui/slint/pages.slint
+msgid "Saved"
+msgstr "Salvo"
+
+#: ui/slint/pages.slint
+msgid "Who, in launch order"
+msgstr "Quem, na ordem de abertura"
+
+#: ui/slint/pages.slint
+msgid "Saved presets will be here."
+msgstr "Aqui ficarão os conjuntos salvos."
+
+#: ui/slint/pages.slint
+msgid "Rename"
+msgstr "Renomear"
+
+#: ui/slint/pages.slint
+msgid "Details"
+msgstr "Detalhes"
+
+#: ui/slint/pages.slint
+msgid "Main account and the rest"
+msgstr "A conta principal e as outras"
+
+#: ui/slint/pages.slint
+msgid "The window you play in can run smoothly while the rest use a low FPS to spare the computer. Roblox reads the limit only at launch, so changes work from the next launch of an account. The limit for the main one is set below, in “FPS limit”."
+msgstr "A janela em que você joga pode rodar suave e as outras com poucos FPS para não pesar no computador. O Roblox lê o limite só ao abrir, então as mudanças valem a partir da próxima abertura da conta. O limite da principal fica abaixo, em “Limite de FPS”."
+
+#: ui/slint/pages.slint
+msgid "Main account:"
+msgstr "Principal:"
+
+#: ui/slint/pages.slint
+msgid "FPS of the rest:"
+msgstr "FPS das outras:"
+
+#: ui/slint/pages.slint
+msgid "the same"
+msgstr "igual"
+
+#: ui/slint/pages.slint
+msgid "Asks Windows to take back the memory Roblox is not using right now. The game does not close."
+msgstr "Pede ao Windows para pegar de volta a memória que o Roblox não está usando agora. O jogo não fecha."
+
+#: ui/slint/pages.slint
+msgid "Free up now"
+msgstr "Liberar agora"
+
+#: ui/slint/pages.slint
+msgid "Free up when usage is over, % (0: no):"
+msgstr "Liberar quando o uso passar de, % (0: não):"
+
+#: ui/slint/pages.slint
+msgid "or every, min (0: no):"
+msgstr "ou a cada, min (0: não):"
+
+#: ui/slint/pages.slint
+msgid "The green leaf next to Roblox in the Windows 11 Task Manager. It turns on as soon as the game has loaded. Windows load the computer less, but the game may run slower."
+msgstr "A folhinha verde ao lado do Roblox no Gerenciador de Tarefas do Windows 11. Liga assim que o jogo carrega. As janelas pesam menos no computador, mas o jogo pode ficar mais lento."
+
+#: ui/slint/pages.slint
+msgid "Run Roblox in Efficiency mode"
+msgstr "Abrir o Roblox no modo de eficiência"
+
+#: ui/slint/pages.slint
+msgid "More accounts at the same time"
+msgstr "Mais contas ao mesmo tempo"
+
+#: ui/slint/pages.slint
+msgid "The window you play in runs at full power, even in Efficiency mode. The rest give the CPU up to it."
+msgstr "A janela em que você joga roda com força total, mesmo no modo de eficiência. As outras cedem a CPU para ela."
+
+#: ui/slint/pages.slint
+msgid "Slow down background windows"
+msgstr "Desacelerar as de fundo"
+
+#: ui/slint/pages.slint
+msgid "Free up their memory every minute"
+msgstr "Liberar a memória delas a cada minuto"
+
+#: ui/slint/pages.slint
+msgid "Minimize background windows"
+msgstr "Minimizar as de fundo"
+
+#: ui/slint/pages.slint
+msgid "Roblox graphics"
+msgstr "Gráficos do Roblox"
+
+#: ui/slint/pages.slint
+msgid "Works for all accounts from the next launch. Roblox itself decides which of these settings to accept, so some may have no effect."
+msgstr "Vale para todas as contas a partir da próxima abertura. O próprio Roblox decide quais dessas configurações aceita, então algumas podem não ter efeito."
+
+#: ui/slint/pages.slint
+msgid "Ready-made choice:"
+msgstr "Opção pronta:"
+
+#: ui/slint/pages.slint
+msgctxt "one"
+msgid "Custom"
+msgstr "Próprio"
+
+#: ui/slint/pages.slint
+msgid "FPS limit:"
+msgstr "Limite de FPS:"
+
+#: ui/slint/pages.slint
+msgid "Volume, % (-1: do not change):"
+msgstr "Volume, % (-1: não mudar):"
+
+#: ui/slint/pages.slint
+msgid "Quality:"
+msgstr "Qualidade:"
+
+#: ui/slint/pages.slint
+msgctxt "quality"
+msgid "default"
+msgstr "padrão"
+
+#: ui/slint/pages.slint
+msgid "Textures:"
+msgstr "Texturas:"
+
+#: ui/slint/pages.slint
+msgctxt "textures"
+msgid "default"
+msgstr "padrão"
+
+#: ui/slint/pages.slint
+msgid "lowest"
+msgstr "mínimas"
+
+#: ui/slint/pages.slint
+msgid "low"
+msgstr "baixas"
+
+#: ui/slint/pages.slint
+msgid "medium"
+msgstr "médias"
+
+#: ui/slint/pages.slint
+msgid "high"
+msgstr "altas"
+
+#: ui/slint/pages.slint
+msgid "Anti-aliasing:"
+msgstr "Suavização:"
+
+#: ui/slint/pages.slint
+msgctxt "smoothing"
+msgid "default"
+msgstr "padrão"
+
+#: ui/slint/pages.slint
+msgctxt "smoothing"
+msgid "off"
+msgstr "desligada"
+
+#: ui/slint/pages.slint
+msgid "No grass"
+msgstr "Sem grama"
+
+#: ui/slint/pages.slint
+msgid "Simple distant details"
+msgstr "Detalhes distantes simples"
+
+#: ui/slint/pages.slint
+msgid "Do not update light"
+msgstr "Não atualizar a luz"
+
+#: ui/slint/pages.slint
+msgid "Gray sky"
+msgstr "Céu cinza"
+
+#: ui/slint/pages.slint
+msgid "Graphics system:"
+msgstr "Sistema gráfico:"
+
+#: ui/slint/pages.slint
+msgid "Roblox decides"
+msgstr "o Roblox escolhe"
+
+#: ui/slint/pages.slint
+msgid "Back to Roblox default"
+msgstr "Voltar ao padrão do Roblox"
+
+#: ui/slint/pages.slint
+msgid "What will be written:"
+msgstr "O que será gravado:"
+
+#: ui/slint/pages.slint
+msgid "Macros are open in a separate window."
+msgstr "As macros estão abertas em uma janela separada."
+
+#: ui/slint/pages.slint
+msgid "Bring back here"
+msgstr "Trazer para cá"
+
+#: ui/slint/pages.slint
+msgid "Stop recording"
+msgstr "Parar gravação"
+
+#: ui/slint/pages.slint
+msgid "Record"
+msgstr "Gravar"
+
+#: ui/slint/pages.slint
+msgid "Stop (F8)"
+msgstr "Parar (F8)"
+
+#: ui/slint/pages.slint
+msgid "Play"
+msgstr "Reproduzir"
+
+#: ui/slint/pages.slint
+msgid "Bring back"
+msgstr "Trazer de volta"
+
+#: ui/slint/pages.slint
+msgid "Separate window"
+msgstr "Janela separada"
+
+#: ui/slint/pages.slint
+msgid "Steps"
+msgstr "Ações"
+
+#: ui/slint/pages.slint
+msgid "Duration"
+msgstr "Duração"
+
+#: ui/slint/pages.slint
+msgid "Recorded macros will be here."
+msgstr "Aqui ficarão as macros gravadas."
+
+#: ui/slint/pages.slint
+msgid "Speed:"
+msgstr "Velocidade:"
+
+#: ui/slint/pages.slint
+msgid "Repeats (0: endless):"
+msgstr "Repetições (0: sem fim):"
+
+#: ui/slint/pages.slint
+msgid "Pause between them, ms:"
+msgstr "Pausa entre elas, ms:"
+
+#: ui/slint/pages.slint
+msgid "In all windows in turn"
+msgstr "Em todas as janelas, uma por vez"
+
+#: ui/slint/pages.slint
+msgid "Record mouse movement"
+msgstr "Gravar movimentos do mouse"
+
+#: ui/slint/pages.slint
+msgid "Minimize the app while recording and playing"
+msgstr "Minimizar o programa ao gravar e reproduzir"
+
+#: ui/slint/pages.slint
+msgid "Ctrl+Shift+Alt+R: record. Ctrl+Shift+Alt+P: play. F8: stop. Camera turns are repeated only approximately."
+msgstr "Ctrl+Shift+Alt+R: gravar. Ctrl+Shift+Alt+P: reproduzir. F8: parar. O giro da câmera se repete de forma aproximada."
+
+#: ui/slint/pages.slint
+msgid "Open a file…"
+msgstr "Abrir um arquivo…"
+
+#: ui/slint/pages.slint
+msgid "Save to a file…"
+msgstr "Salvar em um arquivo…"
+
+#: ui/slint/pages.slint
+msgid "Changes are saved right away."
+msgstr "As mudanças são salvas na hora."
+
+#: ui/slint/pages.slint
+msgid "Language:"
+msgstr "Idioma (Language):"
+
+#: ui/slint/pages.slint
+msgid "Theme: {}"
+msgstr "Tema: {}"
+
+#: ui/slint/pages.slint
+msgid "Custom colors…"
+msgstr "Cores próprias…"
+
+#: ui/slint/pages.slint
+msgid "Several clients"
+msgstr "Vários clientes"
+
+#: ui/slint/pages.slint
+msgid "Without this Roblox allows only one window."
+msgstr "Sem isso o Roblox permite só uma janela."
+
+#: ui/slint/pages.slint
+msgid "Allow several clients"
+msgstr "Permitir vários clientes"
+
+#: ui/slint/pages.slint
+msgid "Close all Roblox processes"
+msgstr "Fechar todos os processos do Roblox"
+
+#: ui/slint/pages.slint
+msgid "Start Roblox:"
+msgstr "Abrir o Roblox:"
+
+#: ui/slint/pages.slint
+msgid "directly (recommended)"
+msgstr "direto (recomendado)"
+
+#: ui/slint/pages.slint
+msgid "through a launcher"
+msgstr "por um launcher"
+
+#: ui/slint/pages.slint
+msgid "0: no limit."
+msgstr "0: sem limite."
+
+#: ui/slint/pages.slint
+msgid "Maximum windows at a time:"
+msgstr "Máximo de janelas ao mesmo tempo:"
+
+#: ui/slint/pages.slint
+msgctxt "title"
+msgid "Accounts"
+msgstr "Contas"
+
+#: ui/slint/pages.slint
+msgid "Update statuses every, seconds:"
+msgstr "Atualizar estados a cada, segundos:"
+
+#: ui/slint/pages.slint
+msgid "Check sessions when the app starts"
+msgstr "Verificar as sessões ao abrir o programa"
+
+#: ui/slint/pages.slint
+msgid "Handy for recording videos: “Account 1”, “Account 2” instead of usernames."
+msgstr "Útil para gravar vídeos: “Conta 1”, “Conta 2” em vez dos nomes de usuário."
+
+#: ui/slint/pages.slint
+msgid "Hide usernames"
+msgstr "Esconder os nomes de usuário"
+
+#: ui/slint/pages.slint
+msgid "Auto-restart"
+msgstr "Reinício automático"
+
+#: ui/slint/pages.slint
+msgid "Launch again after a crash"
+msgstr "Abrir de novo se cair"
+
+#: ui/slint/pages.slint
+msgid "Also if kicked from the game while the window stays"
+msgstr "Também se for expulsa do jogo e a janela continuar"
+
+#: ui/slint/pages.slint
+msgid "The app sees in the Roblox log whether you left yourself or were kicked. If kicked, the account returns to the game."
+msgstr "O programa vê no registro do Roblox se você saiu ou se foi expulso. Se foi expulso, a conta volta ao jogo."
+
+#: ui/slint/pages.slint
+msgid "Leave the window alone if I went to the Roblox menu myself"
+msgstr "Não mexer na janela se eu mesmo saí para o menu do Roblox"
+
+#: ui/slint/pages.slint
+msgid "Check every, seconds:"
+msgstr "Verificar a cada, segundos:"
+
+#: ui/slint/pages.slint
+msgid "Give up after this many attempts:"
+msgstr "Desistir após tentativas:"
+
+#: ui/slint/pages.slint
+msgid "Keep Roblox from kicking idle accounts"
+msgstr "Não deixar o Roblox expulsar por inatividade"
+
+#: ui/slint/pages.slint
+msgid "Every, min:"
+msgstr "A cada, min:"
+
+#: ui/slint/pages.slint
+msgid "Windows become active for a moment. While you move the mouse or type, the app waits."
+msgstr "As janelas ficam ativas por um instante. Enquanto você mexe o mouse ou digita, o programa espera."
+
+#: ui/slint/pages.slint
+msgid "Action:"
+msgstr "Ação:"
+
+#: ui/slint/pages.slint
+msgid "jump (space)"
+msgstr "pulo (espaço)"
+
+#: ui/slint/pages.slint
+msgid "mouse movement"
+msgstr "mover o mouse"
+
+#: ui/slint/pages.slint
+msgid "Check now"
+msgstr "Verificar agora"
+
+#: ui/slint/pages.slint
+msgid "Discord alerts"
+msgstr "Avisos no Discord"
+
+#: ui/slint/pages.slint
+msgid "Writes to your channel when an account crashed, a window closed or restarting did not help. The address: Discord channel settings, “Integrations”, “Webhooks”."
+msgstr "Escreve no seu canal quando uma conta caiu, uma janela fechou ou o reinício não ajudou. O endereço: configurações do canal do Discord, “Integrações”, “Webhooks”."
+
+#: ui/slint/pages.slint
+msgid "Send"
+msgstr "Enviar"
+
+#: ui/slint/pages.slint
+msgid "Send a test"
+msgstr "Enviar um teste"
+
+#: ui/slint/pages.slint
+msgid "Icon by the clock"
+msgstr "Ícone perto do relógio"
+
+#: ui/slint/pages.slint
+msgid "Click the icon to open the app, or right-click to launch or close accounts. If you can't see the icon, it is behind the arrow by the clock."
+msgstr "Clique no ícone para abrir o programa, ou com o botão direito para abrir ou fechar contas. Se não vê o ícone, ele está atrás da setinha perto do relógio."
+
+#: ui/slint/pages.slint
+msgid "Icon:"
+msgstr "Ícone:"
+
+#: ui/slint/pages.slint
+msgid "do not show"
+msgstr "não mostrar"
+
+#: ui/slint/pages.slint
+msgid "show"
+msgstr "mostrar"
+
+#: ui/slint/pages.slint
+msgid "hide the app there when I minimize it"
+msgstr "esconder o programa ali ao minimizar"
+
+#: ui/slint/pages.slint
+msgid "hide the app there when I close it"
+msgstr "esconder o programa ali ao fechar"
+
+#: ui/slint/pages.slint
+msgid "Updates"
+msgstr "Atualizações"
+
+#: ui/slint/pages.slint
+msgid "Once a day the app looks for a newer version there and tells you about it. It downloads nothing itself. Empty: do not check."
+msgstr "Uma vez por dia o programa olha se há uma versão nova ali e avisa. Ele não baixa nada sozinho. Vazio: não verificar."
+
+#: ui/slint/pages.slint
+msgid "https://github.com/owner/name"
+msgstr "https://github.com/dono/nome"
+
+#: ui/slint/pages.slint
+msgid "App"
+msgstr "Programa"
+
+#: ui/slint/pages.slint
+msgid "100: the window is solid. Less: you can see what is behind it."
+msgstr "100: a janela é opaca. Menos: dá para ver o que está atrás."
+
+#: ui/slint/pages.slint
+msgid "Window opacity, %:"
+msgstr "Opacidade da janela, %:"
+
+#: ui/slint/pages.slint
+msgid "Start together with Windows"
+msgstr "Iniciar junto com o Windows"
+
+#: ui/slint/pages.slint
+msgid "Open the log file"
+msgstr "Abrir o registro"
+
+#: ui/slint/pages.slint
+msgid "One file with the log, the settings and details about the computer. It has no sessions, usernames or private links."
+msgstr "Um arquivo com o registro, as configurações e dados do computador. Ele não tem sessões, nomes de usuário nem links privados."
+
+#: ui/slint/pages.slint
+msgid "Collect a report…"
+msgstr "Criar um relatório…"
+
+#: ui/slint/pages.slint
+msgid "How to launch 4 accounts on one server"
+msgstr "Como abrir 4 contas em um só servidor"
+
+#: ui/slint/pages.slint
+msgid "Add the accounts with the “+ Add” button. On the “Launch” page paste a game link. Tick four accounts and press “Launch selected”. The first one joins, the app finds out its server, and the rest join the same one."
+msgstr "Adicione as contas pelo botão “+ Adicionar”. Na página “Abrir” cole o link do jogo. Marque quatro contas e clique em “Abrir selecionadas”. A primeira entra, o programa descobre o servidor dela e as outras entram no mesmo."
+
+#: ui/slint/pages.slint
+msgid "Several clients: click to fix"
+msgstr "Vários clientes: clique para corrigir"
+
+#: ui/slint/pages.slint
+msgid "Roblox was opened before the app or stayed in the tray by the clock. Click this label at the top: the app will offer to close Roblox and will turn on several clients. From then on start the app first."
+msgstr "O Roblox foi aberto antes do programa ou ficou perto do relógio. Clique nesse texto lá em cima: o programa vai propor fechar o Roblox e ligar vários clientes. Daqui em diante, abra o programa primeiro."
+
+#: ui/slint/pages.slint
+msgid "Small Roblox windows"
+msgstr "Janelas pequenas do Roblox"
+
+#: ui/slint/pages.slint
+msgid "The “Launch” page, “Window size at launch”: pick a ready size or your own, from 200 × 150. The size works from the next launch, and “Apply to open windows” gives it to the windows that are already open. Roblox itself does not let a window be smaller than 800 × 600, the app works around that. If it fails, it writes about it in the activity log. To make one window bigger, drag its corner or maximize it. To always open it like that, press “Pin position” for it on the “Layout” page."
+msgstr "Página “Abrir”, “Tamanho da janela ao abrir”: escolha um tamanho pronto ou o seu, a partir de 200 × 150. Vale a partir da próxima abertura, e “Aplicar às abertas” dá o tamanho às janelas que já estão abertas. O Roblox não deixa a janela ser menor que 800 × 600, o programa contorna isso. Se não der certo, ele escreve no registro de ações. Para aumentar uma janela, arraste o canto ou maximize. Para ela sempre abrir assim, clique em “Fixar posição” na página “Janelas”."
+
+#: ui/slint/pages.slint
+msgid "The app starts Roblox directly, past them, because they ask for confirmation or close the previous window. Their add-ons do not work in such windows. Close the launcher itself before launching. If Roblox asks to be updated, start it once through the launcher, close it and try again."
+msgstr "O programa abre o Roblox direto, sem passar por eles, porque eles pedem confirmação ou fecham a janela anterior. Os complementos deles não funcionam nessas janelas. Feche o launcher antes de abrir. Se o Roblox pedir atualização, abra uma vez pelo launcher, feche e tente de novo."
+
+#: ui/slint/pages.slint
+msgid "Left to the Roblox menu or kicked from the game"
+msgstr "Saiu para o menu do Roblox ou foi expulsa do jogo"
+
+#: ui/slint/pages.slint
+msgid "If you left to the menu yourself, the window stays and you can pick another game there. If you were kicked or the connection broke, auto-restart returns the account to the game it was in. If you close the window from the menu, the app will not open it again. This is controlled by “Leave the window alone if I went to the Roblox menu myself” in the settings."
+msgstr "Se você mesmo saiu para o menu, a janela continua e ali dá para escolher outro jogo. Se foi expulso ou a conexão caiu, o reinício automático devolve a conta ao jogo em que ela estava. Se você fechar a janela já no menu, o programa não vai abri-la de novo. Isso é controlado por “Não mexer na janela se eu mesmo saí para o menu do Roblox” nas configurações."
+
+#: ui/slint/pages.slint
+msgid "How to close one account so that it does not open again"
+msgstr "Como fechar uma conta para ela não abrir de novo"
+
+#: ui/slint/pages.slint
+msgid "Right-click the account and pick “Close and keep closed”. The rest keep playing. This does not count as a crash, so the account opens only when you launch it. You can also close an account that is still loading, queued or waiting to come back after a crash. The cross on the Roblox window itself will not do: the app treats it as a crash."
+msgstr "Clique com o botão direito na conta e escolha “Fechar e não reabrir”. As outras continuam jogando. Isso não conta como queda, então a conta só abre quando você a abrir. Também dá para fechar uma conta que ainda carrega, está na fila ou espera voltar depois de cair. O X da própria janela do Roblox não serve: o programa entende como queda."
+
+#: ui/slint/pages.slint
+msgid "The game froze on one account"
+msgstr "O jogo travou em uma conta"
+
+#: ui/slint/pages.slint
+msgid "Right-click the account and pick “Restart”. Only its window closes, and it returns to the same server. The other accounts keep playing."
+msgstr "Clique com o botão direito na conta e escolha “Reiniciar”. Só a janela dela fecha, e ela volta ao mesmo servidor. As outras contas continuam jogando."
+
+#: ui/slint/pages.slint
+msgid "The account says “sign in again”"
+msgstr "A conta diz “entre de novo”"
+
+#: ui/slint/pages.slint
+msgid "Roblox ended the session: this happens after changing the password or signing out of all devices. Press “+ Add” and sign in to the same account, the data will be updated."
+msgstr "O Roblox encerrou a sessão: isso acontece depois de mudar a senha ou sair de todos os dispositivos. Clique em “+ Adicionar” e entre na mesma conta, os dados serão atualizados."
+
+#: ui/slint/pages.slint
+msgid "Accounts joined different servers"
+msgstr "As contas entraram em servidores diferentes"
+
+#: ui/slint/pages.slint
+msgid "Turn on “All on one server”. If the server has run out of places, pick a server with the fewest people. The most reliable way is a private server link."
+msgstr "Ligue “Todas em um servidor”. Se o servidor lotou, escolha um com menos pessoas. O mais garantido: um link de servidor privado."
+
+#: ui/slint/pages.slint
+msgid "The green leaf in Task Manager"
+msgstr "A folhinha verde no Gerenciador de Tarefas"
+
+#: ui/slint/pages.slint
+msgid "This is Efficiency mode: Windows gives such a window the CPU last and spends less power on it. The app turns it on for every Roblox window right after launch. Windows 11 shows the leaf. Windows 10 does not, but the mode works. If the window you play in is slow, turn on “More accounts at the same time” on the “Performance” page: it will run at full power and the rest will save it. The mode can be turned off there too."
+msgstr "É o modo de eficiência: o Windows dá a CPU para essa janela por último e gasta menos energia com ela. O programa o liga em cada janela do Roblox logo depois de abrir. O Windows 11 mostra a folhinha. O Windows 10 não, mas o modo funciona. Se a janela em que você joga está lenta, ligue “Mais contas ao mesmo tempo” na página “Desempenho”: ela vai rodar com força total e as outras economizam. Ali também dá para desligar o modo."
+
+#: ui/slint/pages.slint
+msgid "The computer is slow"
+msgstr "O computador está lento"
+
+#: ui/slint/pages.slint
+msgid "Turn on Feather mode on the “Home” page and restart the accounts. It sets the lowest graphics, a low FPS, small windows and limits their number. All of this is also available separately on the “Performance” and “Launch” pages. The graphs on the “Monitor” page show who takes the memory or CPU."
+msgstr "Ligue o modo Pluma na página “Início” e reinicie as contas. Ele põe os gráficos no mínimo, poucos FPS, janelas pequenas e limita a quantidade delas. Tudo isso também está separado nas páginas “Desempenho” e “Abrir”. Os gráficos da página “Monitor” mostram quem consome a memória ou a CPU."
+
+#: ui/slint/pages.slint
+msgid "Launching is paused"
+msgstr "A abertura está em pausa"
+
+#: ui/slint/pages.slint
+msgid "There is not enough memory for the next account, so the app waits to keep the computer from freezing. Close extra apps or one of the accounts and launching will go on by itself. Don't want to wait: press “Launch anyway” or “Skip” above the launch button. The pause can be turned off on the “Launch” page."
+msgstr "Falta memória para a próxima conta, então o programa espera para o computador não travar. Feche programas que sobram ou uma das contas e a abertura continua sozinha. Não quer esperar: clique em “Abrir mesmo assim” ou “Pular” acima do botão de abrir. A pausa pode ser desligada na página “Abrir”."
+
+#: ui/slint/pages.slint
+msgid "An account takes long to load"
+msgstr "Uma conta demora para carregar"
+
+#: ui/slint/pages.slint
+msgid "Above the launch button you can see how long it has been loading. “Wait longer” gives it more time, “Skip” launches the next one, and this one will finish loading by itself."
+msgstr "Acima do botão de abrir dá para ver há quanto tempo ela carrega. “Esperar mais” dá mais tempo, “Pular” abre a próxima, e esta termina de carregar sozinha."
+
+#: ui/slint/pages.slint
+msgid "Where the app went when I minimized it"
+msgstr "Para onde foi o programa quando eu o minimizei"
+
+#: ui/slint/pages.slint
+msgid "It is by the clock, sometimes behind the arrow next to it. Click its icon. With a right-click there you can launch or close accounts without opening the window. This is changed in the settings, “Icon by the clock”."
+msgstr "Ele está perto do relógio, às vezes atrás da setinha ao lado. Clique no ícone. Com o botão direito dá para abrir ou fechar contas sem abrir a janela. Isso muda nas configurações, “Ícone perto do relógio”."
+
+#: ui/slint/pages.slint
+msgid "Something does not work, how to show it to someone"
+msgstr "Algo não funciona, como mostrar a alguém"
+
+#: ui/slint/pages.slint
+msgid "Settings, “Collect a report…”. You get one file with the log and details about the computer, without sessions, usernames or private links."
+msgstr "Configurações, “Criar um relatório…”. Sai um arquivo com o registro e dados do computador, sem sessões, nomes de usuário nem links privados."
+
+#: ui/slint/pages.slint
+msgid "Anti-AFK switches windows"
+msgstr "O anti-AFK troca de janela"
+
+#: ui/slint/pages.slint
+msgid "Windows sends key presses only to the active window, so the app opens each one for a moment. It waits until you leave the mouse and keyboard alone."
+msgstr "O Windows envia as teclas só para a janela ativa, por isso o programa abre cada uma por um instante. Ele espera você não mexer no mouse nem no teclado."
+
+#: ui/slint/pages.slint
+msgid "Press “Record”, switch to the Roblox window and play the actions you need. F8 stops. Only actions in the Roblox window are recorded. Some games forbid macros, so use them in your own game."
+msgstr "Clique em “Gravar”, vá para a janela do Roblox e faça as ações de que precisa. F8 para. Só são gravadas as ações na janela do Roblox. Alguns jogos proíbem macros, então use-as no seu próprio jogo."
+
+#: ui/slint/pages.slint
+msgid "Where the accounts are stored"
+msgstr "Onde as contas ficam guardadas"
+
+#: ui/slint/pages.slint
+msgid "On this computer, in an encrypted file that opens only under your Windows user. Passwords are not stored. To move to another computer use “More”, “Save a backup”."
+msgstr "Neste computador, em um arquivo criptografado que só abre com o seu usuário do Windows. As senhas não são guardadas. Para levar a outro computador há “Mais”, “Salvar uma cópia de segurança”."
+
+#: ui/slint/pages.slint
+msgid "Click a question."
+msgstr "Clique em uma pergunta."
+
+#: ui/slint/pages.slint
+msgid "About the app"
+msgstr "Sobre o programa"
+
+#: ui/slint/pages.slint
+msgid "Version {}, written in Rust. The window is drawn by the Slint library."
+msgstr "Versão {}, escrita em Rust. A janela é desenhada pela biblioteca Slint."
+
+#: ui/slint/pages.slint
+msgid "Developer: Kwandy"
+msgstr "Desenvolvimento: Kwandy"
+
+#: ui/slint/pages.slint
+msgid "An unofficial app. It is not affiliated with Roblox Corporation."
+msgstr "Programa não oficial. Não é afiliado à Roblox Corporation."

@@ -1,0 +1,320 @@
+// Те, чим вікно обмінюється з програмою: налаштування, стан, команди.
+
+import { MenuItem, TableRow, Tile, Swatch } from "kit.slint";
+
+export enum Tone { text, muted, good, warn, accent }
+
+export struct AccountRow {
+    name: string,
+    detail: string,
+    group: string,
+    status: string,
+    usage: string,
+    letter: string,
+    face: image,
+    has-face: bool,
+    checked: bool,
+    on: bool,
+    tone: Tone,
+    dot: Tone,
+}
+
+/// Місце вікна на зразку розкладки, у частках екрана.
+export struct Spot { x: float, y: float, w: float, h: float, text: string }
+
+/// Лінія на графіку. `slot`: номер кольору або -1, якщо кольорів не вистачило. `now`: що було в мить, на яку показує миша.
+export struct Series { id: string, slot: int, name: string, now: string }
+
+export struct PrivacyRow { title: string, options: [string], index: int }
+
+/// Списки, у яких можна щось вибрати.
+export enum Rows { accounts, windows, monitor, presets, macros, servers, places, games, favorites, outfits }
+
+/// Команди без подробиць: решту програма дізнається з налаштувань і вибраних рядків.
+export enum Do {
+    // Акаунти.
+    add, edit, remove, check, more, view, launch, launch-all, close-all, up, down, fix-multi, filter,
+    // Запуск.
+    recent, resize-all, pick-server, queue-skip, queue-go,
+    // Ігри та сервери.
+    games-open, games-search, games-more, games-section, game-pick, game-keep,
+    servers-show, servers-more, servers-sort, server-pick, server-smallest, server-random,
+    favorite-add, favorite-pick, favorite-remove, places-show, place-pick, outfits-show, outfit-wear,
+    // Вікна Roblox.
+    arrange, window-up, window-down, window-grid, window-pin, window-unpin, window-show, window-minimize, window-frames, window-close,
+    monitor-show, monitor-close, minimize-all, clean-memory,
+    // Набори.
+    preset-save, preset-run, preset-update, preset-rename, preset-details, preset-delete, preset-startup,
+    // Швидкодія.
+    feather, main-account, graphics-ready, graphics-reset, theme-pick,
+    // Макроси.
+    record, play, detach, macro-open, macro-save, macro-rename, macro-delete,
+    // Програма.
+    startup, afk-now, alert-test, theme, open-log, report, update-check, update-open,
+}
+
+export global Act {
+    callback run(Do);
+    callback press(rows: Rows, row: int, control: bool, shift: bool);
+    callback open(rows: Rows, row: int);
+    /// Стрілки. Повертає рядок, який треба показати, або -1.
+    callback step(rows: Rows, step: int) -> int;
+    callback check(row: int);
+    callback check-chosen();
+    callback menu(row: int);
+    callback menu-chosen(item: int);
+    callback submenu(item: int);
+    callback submenu-chosen(item: int);
+    /// Стрілки в меню: наступний пункт, який можна вибрати.
+    callback menu-step(from: int, step: int, side: bool) -> int;
+    /// Де в меню починається пункт.
+    callback menu-top(item: int) -> length;
+    callback page-changed();
+    /// Миша над графіком: частка ширини, а коли мишу прибрали, -1.
+    callback point-at-chart(part: float);
+}
+
+/// Налаштування. Кожна зміна одразу потрапляє в програму через edited().
+export global Cfg {
+    callback edited();
+
+    in-out property <int> launch-mode;
+    in-out property <string> last-place;
+    in-out property <string> last-job;
+    in-out property <string> last-private;
+    in-out property <string> last-follow;
+    in-out property <int> launch-delay;
+    in-out property <bool> same-server;
+    in-out property <int> server;
+    in-out property <bool> use-own-game;
+    in-out property <bool> multi-client;
+    in-out property <int> use-launcher;
+    in-out property <int> max-clients;
+    in-out property <bool> pause-when-full;
+
+    in-out property <bool> anti-afk;
+    in-out property <int> anti-afk-minutes;
+    in-out property <int> afk-action;
+    in-out property <bool> auto-relaunch;
+    in-out property <bool> relaunch-when-left;
+    in-out property <bool> keep-menu;
+    in-out property <int> watch-seconds;
+    in-out property <int> give-up-after;
+    in-out property <bool> close-hung;
+    in-out property <int> max-memory;
+
+    // Вікна. Розмір: номер зі списку, останній пункт означає «свій розмір».
+    in-out property <int> size;
+    in-out property <int> width;
+    in-out property <int> height;
+    in-out property <int> columns;
+    in-out property <int> grid-rows;
+    in-out property <int> gap;
+    in-out property <int> screen;
+    in-out property <bool> borderless;
+    in-out property <bool> topmost;
+    in-out property <bool> arrange-after;
+    in-out property <int> arrange-delay;
+    in-out property <bool> remember-windows;
+    in-out property <bool> hotkeys;
+
+    in-out property <bool> economy;
+    in-out property <bool> max-alts;
+    in-out property <bool> slow-background;
+    in-out property <bool> trim-background;
+    in-out property <bool> minimize-background;
+    in-out property <int> clean-at;
+    in-out property <int> trim-every;
+    in-out property <int> fps;
+    in-out property <int> background-fps;
+    in-out property <int> volume;
+    in-out property <int> quality;
+    in-out property <int> textures;
+    in-out property <int> smoothing;
+    in-out property <int> graphics-api;
+    in-out property <bool> no-grass;
+    in-out property <bool> simple-shapes;
+    in-out property <bool> pause-light;
+    in-out property <bool> gray-sky;
+
+    /// Помножена на десять.
+    in-out property <int> macro-speed;
+    in-out property <int> macro-pause;
+    in-out property <bool> macro-mouse;
+    in-out property <bool> hide-while-macro;
+
+    in-out property <bool> rejoin-servers;
+    in-out property <int> status-seconds;
+    in-out property <bool> check-on-start;
+    in-out property <bool> hide-usernames;
+    in-out property <bool> alerts;
+    in-out property <string> alert-url;
+    in-out property <int> opacity;
+    in-out property <int> tray;
+    in-out property <string> update-from;
+    in-out property <int> language;
+}
+
+/// Те, що показує вікно просто зараз.
+export global Live {
+    in-out property <int> tab;
+    in-out property <int> games-tab;
+    in property <[string]> languages;
+    in property <[Swatch]> themes;
+    in-out property <int> theme;
+
+    in property <[AccountRow]> accounts;
+    in property <string> accounts-empty;
+    in property <bool> compact;
+    in-out property <string> filter;
+    in property <[string]> groups: [@tr("All groups")];
+    in-out property <int> group;
+
+    in property <string> running;
+    in property <string> cpu;
+    in property <string> memory;
+    in property <string> multi;
+    in property <Tone> multi-tone;
+    in property <string> launch-text;
+    in property <string> who;
+    in property <string> log;
+
+    /// Хід запуску й написи на його кнопках.
+    in property <string> progress;
+    in property <bool> progress-skip;
+    in property <string> progress-go;
+    /// Скільки ще акаунтів витримає комп'ютер.
+    in property <string> room;
+    /// Повідомлення про новішу версію.
+    in property <string> update;
+
+    in property <bool> feather;
+    in property <string> feather-hint;
+    in property <[string]> main-names: [@tr("none")];
+    in-out property <int> main-index;
+
+    in property <bool> chart-ready;
+    in property <[Series]> series;
+    in property <float> chart-at: -1;
+    in property <string> chart-when;
+    in property <string> chart-from;
+    in property <string> chart-memory;
+    in property <string> chart-cpu;
+    /// Змінюється з кожною новою точкою, щоб лінії перемалювалися.
+    in property <int> chart-version;
+    pure callback chart-line(id: string, cpu: bool, width: float, height: float, version: int) -> string;
+
+    in property <bool> has-size;
+    in property <string> launcher;
+    in-out property <bool> startup-on;
+    in property <[string]> screens;
+
+    in property <[TableRow]> windows;
+    in property <[TableRow]> monitor;
+    in property <[TableRow]> presets;
+    in property <[TableRow]> macros;
+    in property <[Spot]> spots;
+    in property <float> aspect: 1.78;
+
+    in-out property <string> preset-name;
+    in property <[string]> preset-names;
+    in-out property <int> preset-startup;
+
+    in property <string> total-memory;
+    in property <string> flags;
+    in-out property <int> graphics-ready;
+
+    in property <string> macro-status;
+    in property <bool> recording;
+    in property <bool> playing;
+    /// Макроси винесено в окреме вікно.
+    in property <bool> detached;
+    in-out property <int> repeats: 1;
+    in-out property <bool> all-windows: true;
+
+    in-out property <string> game-query;
+    in property <[string]> sections: [@tr("Collection…")];
+    in-out property <int> section;
+    in property <[Tile]> games;
+    in property <bool> games-more;
+    in-out property <string> servers-place;
+    in-out property <int> servers-sort;
+    in property <[TableRow]> servers;
+    in property <bool> servers-more;
+    in-out property <string> favorite-place;
+    in property <[Tile]> favorites;
+    in-out property <string> places-place;
+    in property <[TableRow]> places;
+    in-out property <string> outfits-player;
+    in property <[Tile]> outfits;
+
+    in-out property <bool> menu-open;
+    in-out property <length> menu-x;
+    in-out property <length> menu-y;
+    in property <[MenuItem]> menu;
+    in property <[MenuItem]> submenu;
+}
+
+/// Коротке питання або повідомлення поверх усього.
+export global Ask {
+    in property <bool> open;
+    /// Змінюється з кожним питанням, щоб наступне вікно було новим, а не залишком попереднього.
+    in property <bool> odd;
+    in property <string> title;
+    in property <string> text;
+    in property <bool> input;
+    in property <bool> secret;
+    in property <string> yes;
+    in property <string> no;
+    in-out property <string> value;
+    callback answer(bool);
+}
+
+export enum Form { none, edit, account, compare, theme }
+
+export enum AccountDo { refresh, rename, copy-id, password, email, sign-out, privacy, friend, accept, block, unblock }
+
+/// Більші вікна поверх програми: зміна акаунта, його профіль, порівняння, кольори.
+export global Forms {
+    in property <Form> open;
+    in property <string> title;
+    callback close();
+
+    // Зміна акаунтів.
+    in property <bool> one;
+    in-out property <string> alias;
+    in-out property <string> about;
+    in-out property <string> group;
+    in property <[string]> groups;
+    in-out property <string> place;
+    in-out property <string> job;
+    in-out property <bool> watch;
+    in-out property <bool> watch-partial;
+    callback save();
+
+    // Один акаунт.
+    in-out property <int> tab;
+    in property <string> facts;
+    in property <image> face;
+    in property <bool> busy;
+    in-out property <string> new-name;
+    in-out property <string> password;
+    in-out property <string> next-password;
+    in-out property <string> again;
+    in-out property <string> email;
+    in-out property <string> email-password;
+    in-out property <string> player;
+    in property <[PrivacyRow]> privacy;
+    in property <[string]> sites;
+    callback act(AccountDo);
+    callback set-privacy(row: int, option: int);
+    callback site(int);
+
+    // Порівняння.
+    in property <[TableRow]> rows;
+    in property <string> total;
+
+    // Кольори.
+    in property <[color]> colors;
+    callback pick-color(int);
+}

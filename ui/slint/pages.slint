@@ -1,0 +1,847 @@
+// Сторінки головного вікна.
+
+import { AboutSlint } from "std-widgets.slint";
+import { Look, Kind, GlassButton, CheckBox, Radio, TextField, NumberBox, ComboBox, Swatches, Scroll, TextBox, Table, Tiles, Line, Setting, Card, Title, Section, Hint, Label } from "kit.slint";
+import { Act, Cfg, Do, Live, Rows } from "state.slint";
+
+// ---------- Елементи, прив'язані до налаштувань ----------
+
+component Check inherits CheckBox { toggled => { Cfg.edited(); } }
+component Number inherits NumberBox { edited => { Cfg.edited(); } }
+component Pick inherits ComboBox { picked => { Cfg.edited(); } }
+component Link inherits TextField {
+    width: 400px;
+    edited => { Cfg.edited(); }
+}
+component Button inherits GlassButton {
+    in property <Do> do;
+    clicked => { Act.run(self.do); }
+}
+
+component SizePicker inherits HorizontalLayout {
+    in property <string> none;
+    spacing: 7px;
+    Pick {
+        least: 132px;
+        items: [root.none, "1280 × 720", "960 × 540", "800 × 600", "640 × 480", "640 × 360", "480 × 320", "400 × 300", "320 × 240", "240 × 180", "200 × 150", @tr("custom size")];
+        index <=> Cfg.size;
+    }
+    if Cfg.size == 11: Number { minimum: 200; maximum: 7680; step: 10; value <=> Cfg.width; }
+    if Cfg.size == 11: Label { text: "×"; }
+    if Cfg.size == 11: Number { minimum: 150; maximum: 4320; step: 10; value <=> Cfg.height; }
+}
+
+// ---------- Головна ----------
+
+component StepCard inherits Card {
+    in property <string> title;
+    in property <string> text;
+    in property <string> button;
+    callback clicked();
+    horizontal-stretch: 1;
+    min-width: 150px;
+    max-width: 280px;
+    min-height: 165px;
+    VerticalLayout {
+        padding: 13px;
+        spacing: 6px;
+        Text { text: root.title; color: Look.text; font-size: 16px; font-weight: 600; }
+        Hint { text: root.text; vertical-stretch: 1; }
+        HorizontalLayout {
+            alignment: start;
+            GlassButton { text: root.button; kind: Kind.accent; clicked => { root.clicked(); } }
+        }
+    }
+}
+
+component FeatherCard inherits Card {
+    border-color: Live.feather ? Look.good.with-alpha(0.55) : Look.rim;
+    HorizontalLayout {
+        padding: 13px;
+        spacing: 16px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 4px;
+            HorizontalLayout {
+                alignment: start;
+                spacing: 9px;
+                Text { text: @tr("Feather mode"); color: Look.text; font-size: 16px; font-weight: 600; }
+                if Live.feather: Label { text: @tr("on"); color: Look.good; }
+            }
+            Hint { text: Live.feather-hint; }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            Button { text: Live.feather ? @tr("Turn off") : @tr("Turn on"); kind: Live.feather ? Kind.plain : Kind.accent; do: Do.feather; }
+        }
+    }
+}
+
+export component HomePage inherits Scroll {
+    if Live.update != "": Line {
+        Label { text: Live.update; color: Look.good; }
+        Button { text: @tr("Open the page"); do: Do.update-open; }
+    }
+    Title { text: @tr("Several Roblox accounts at the same time"); }
+    Hint { text: @tr("Three steps, and all your accounts are in one game."); }
+    HorizontalLayout {
+        spacing: 12px;
+        padding-top: 6px;
+        padding-bottom: 8px;
+        StepCard {
+            title: @tr("1. Add accounts");
+            text: @tr("Sign in to each account on the Roblox website. The app does not see or store your password.");
+            button: @tr("+ Add an account");
+            clicked => { Act.run(Do.add); }
+        }
+        StepCard {
+            title: @tr("2. Pick a game");
+            text: @tr("Paste a link to your game or find it with search.");
+            button: @tr("Find a game");
+            clicked => { Live.games-tab = 0; Live.tab = 2; Act.page-changed(); }
+        }
+        StepCard {
+            title: @tr("3. Launch");
+            text: @tr("Tick accounts on the left and press “Launch”. All of them will join one server.");
+            button: @tr("Go to launch");
+            clicked => { Live.tab = 1; Act.page-changed(); }
+        }
+    }
+    FeatherCard { }
+    Section { text: @tr("Quick actions"); }
+    Line {
+        Button { text: @tr("Arrange windows"); do: Do.arrange; }
+        Button { text: @tr("Free up memory"); do: Do.clean-memory; }
+        GlassButton { text: @tr("Presets"); clicked => { Live.tab = 5; Act.page-changed(); } }
+        GlassButton { text: @tr("How it works"); clicked => { Live.tab = 9; Act.page-changed(); } }
+    }
+}
+
+// ---------- Запуск ----------
+
+component Mode inherits Radio {
+    in property <int> mode;
+    checked: Cfg.launch-mode == mode;
+    clicked => {
+        Cfg.launch-mode = self.mode;
+        Cfg.edited();
+    }
+}
+
+export component LaunchPage inherits Scroll {
+    Title { text: @tr("Where to join"); }
+    Hint { text: Live.who; color: Look.text; }
+    HorizontalLayout {
+        alignment: start;
+        Button { text: Live.launch-text; kind: Kind.accent; pad: 26px; height: 34px; do: Do.launch; }
+    }
+    Hint { text: Live.room; }
+
+    Mode { text: @tr("Game"); mode: 0; }
+    Line {
+        Link { placeholder: @tr("Game link or Place ID"); text <=> Cfg.last-place; }
+        recent := Button {
+            text: @tr("Recent");
+            clicked => {
+                Live.menu-x = recent.absolute-position.x;
+                Live.menu-y = recent.absolute-position.y + recent.height + 3px;
+                Act.run(Do.recent);
+            }
+        }
+        GlassButton { text: @tr("Find a game…"); clicked => { Live.games-tab = 0; Live.tab = 2; Act.page-changed(); } }
+    }
+    Mode { text: @tr("A specific server of the game"); mode: 1; }
+    Setting {
+        hint: @tr("The game is taken from the field above.");
+        Link { placeholder: "Job ID"; text <=> Cfg.last-job; }
+        Button { text: @tr("Pick a server…"); do: Do.pick-server; }
+    }
+    Mode { text: @tr("Private server"); mode: 2; }
+    Line { Link { placeholder: @tr("Private server link"); text <=> Cfg.last-private; } }
+    Mode { text: @tr("Join a player"); mode: 3; }
+    Setting {
+        hint: @tr("Works if the player's settings let you join them.");
+        Link { placeholder: @tr("Player username"); text <=> Cfg.last-follow; }
+    }
+
+    Section { text: @tr("Roblox windows"); }
+    Setting {
+        hint: @tr("The size of the game itself, without the frame. The smaller the window, the lighter it is for the computer.");
+        Label { text: @tr("Window size at launch:"); }
+        SizePicker { none: @tr("as in Roblox"); }
+        Button { text: @tr("Apply to open windows"); enabled: Live.has-size; do: Do.resize-all; }
+    }
+    Setting {
+        hint: @tr("Windows will stand side by side instead of on top of each other. The grid is set on the “Layout” page.");
+        Check { text: @tr("Arrange windows after launching"); checked <=> Cfg.arrange-after; }
+    }
+
+    Section { text: @tr("How to launch"); }
+    Setting {
+        hint: @tr("The first account joins the game, the rest join the same server.");
+        Check { text: @tr("All on one server"); checked <=> Cfg.same-server; }
+    }
+    Line {
+        Label { text: @tr("Which server to pick:"); }
+        Pick { least: 230px; items: [@tr("let Roblox decide"), @tr("with the fewest people"), @tr("random")]; index <=> Cfg.server; }
+    }
+    Setting {
+        hint: @tr("The next account starts when the previous one is in the game, plus this pause.");
+        Label { text: @tr("Pause between accounts, seconds:"); }
+        Number { minimum: 3; maximum: 120; value <=> Cfg.launch-delay; }
+    }
+    Setting {
+        hint: @tr("When there is no room for the next account, launching waits instead of freezing the computer. As soon as memory is free, it goes on by itself.");
+        Check { text: @tr("Pause launching when memory runs low"); checked <=> Cfg.pause-when-full; }
+    }
+    Setting {
+        hint: @tr("An account gets its own game with the “Edit” button above the account list.");
+        Check { text: @tr("Use the account's own game if it has one"); checked <=> Cfg.use-own-game; }
+    }
+    Line {
+        Check { text: @tr("Anti-AFK"); checked <=> Cfg.anti-afk; }
+        Check { text: @tr("Restart if it crashes"); checked <=> Cfg.auto-relaunch; }
+        Check { text: @tr("Efficiency mode"); checked <=> Cfg.economy; }
+    }
+}
+
+// ---------- Ігри та сервери ----------
+
+component GamesTab inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        TextField { width: 260px; placeholder: @tr("Game name"); text <=> Live.game-query; accepted => { Act.run(Do.games-search); } }
+        Button { text: @tr("Search"); do: Do.games-search; }
+        ComboBox { width: 230px; items: Live.sections; index <=> Live.section; picked => { Act.run(Do.games-section); } }
+    }
+    Tiles {
+        tiles: Live.games;
+        pressed(i) => { Act.press(Rows.games, i, false, false); }
+        opened(i) => { Act.open(Rows.games, i); }
+    }
+    Line {
+        Button { text: @tr("Pick this game"); kind: Kind.accent; do: Do.game-pick; }
+        Button { text: @tr("To favorites"); do: Do.game-keep; }
+        Button { text: @tr("Show more"); enabled: Live.games-more; do: Do.games-more; }
+    }
+}
+
+component ServersTab inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        TextField { width: 230px; placeholder: @tr("Link or Place ID"); text <=> Live.servers-place; accepted => { Act.run(Do.servers-show); } }
+        Button { text: @tr("Show servers"); do: Do.servers-show; }
+        ComboBox {
+            least: 210px;
+            items: [@tr("fewest players first"), @tr("most players first"), @tr("lowest ping first"), @tr("highest FPS first")];
+            index <=> Live.servers-sort;
+            picked => { Act.run(Do.servers-sort); }
+        }
+    }
+    Table {
+        columns: [{ title: @tr("Players"), width: 90px }, { title: @tr("Ping"), width: 80px }, { title: "FPS", width: 70px }, { title: "Job ID", width: 300px }];
+        rows: Live.servers;
+        pressed(i, control, shift) => { Act.press(Rows.servers, i, false, false); }
+        opened(i) => { Act.open(Rows.servers, i); }
+        moved(step) => { Act.step(Rows.servers, step) }
+    }
+    Line {
+        Button { text: @tr("Pick the server"); kind: Kind.accent; do: Do.server-pick; }
+        Button { text: @tr("Emptiest"); do: Do.server-smallest; }
+        Button { text: @tr("Random"); do: Do.server-random; }
+        Button { text: @tr("Show more"); enabled: Live.servers-more; do: Do.servers-more; }
+    }
+}
+
+component FavoritesTab inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        TextField { width: 260px; placeholder: @tr("Link or Place ID"); text <=> Live.favorite-place; accepted => { Act.run(Do.favorite-add); } }
+        Button { text: @tr("Add"); do: Do.favorite-add; }
+    }
+    Tiles {
+        tiles: Live.favorites;
+        empty: @tr("Games you add to favorites will be here.");
+        pressed(i) => { Act.press(Rows.favorites, i, false, false); }
+        opened(i) => { Act.open(Rows.favorites, i); }
+    }
+    Line {
+        Button { text: @tr("Pick this game"); kind: Kind.accent; do: Do.favorite-pick; }
+        Button { text: @tr("favorites" => "Remove"); do: Do.favorite-remove; }
+    }
+}
+
+component PlacesTab inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        TextField { width: 260px; placeholder: @tr("Link or Place ID"); text <=> Live.places-place; accepted => { Act.run(Do.places-show); } }
+        Button { text: @tr("Show places"); do: Do.places-show; }
+    }
+    Table {
+        columns: [{ title: @tr("Place"), width: 380px }, { title: "Place ID", width: 160px }];
+        rows: Live.places;
+        pressed(i, control, shift) => { Act.press(Rows.places, i, false, false); }
+        opened(i) => { Act.open(Rows.places, i); }
+        moved(step) => { Act.step(Rows.places, step) }
+    }
+    Line { Button { text: @tr("Pick the place"); kind: Kind.accent; do: Do.place-pick; } }
+}
+
+component OutfitsTab inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        TextField { width: 260px; placeholder: @tr("Player username"); text <=> Live.outfits-player; accepted => { Act.run(Do.outfits-show); } }
+        Button { text: @tr("Show outfits"); do: Do.outfits-show; }
+    }
+    Tiles {
+        tiles: Live.outfits;
+        pressed(i) => { Act.press(Rows.outfits, i, false, false); }
+        opened(i) => { Act.open(Rows.outfits, i); }
+    }
+    Line { Button { text: @tr("Wear on the selected account"); kind: Kind.accent; do: Do.outfit-wear; } }
+}
+
+export component ServersPage inherits VerticalLayout {
+    spacing: 7px;
+    init => { Act.run(Do.games-open); }
+    Line {
+        spacing: 3px;
+        for name[i] in [@tr("Games"), @tr("Servers"), @tr("Favorites"), @tr("Game places"), @tr("Outfits")]: GlassButton {
+            text: name;
+            kind: Live.games-tab == i ? Kind.tab-on : Kind.tab;
+            clicked => { Live.games-tab = i; }
+        }
+    }
+    if Live.games-tab == 0: GamesTab { }
+    if Live.games-tab == 1: ServersTab { }
+    if Live.games-tab == 2: FavoritesTab { }
+    if Live.games-tab == 3: PlacesTab { }
+    if Live.games-tab == 4: OutfitsTab { }
+}
+
+// ---------- Розкладка ----------
+
+component Preview inherits Rectangle {
+    min-height: 90px;
+    vertical-stretch: 0.8;
+    screen := Rectangle {
+        width: min(root.width - 6px, (root.height - 6px) * Live.aspect);
+        height: self.width / Live.aspect;
+        background: Look.header;
+        border-width: 1px;
+        border-color: Look.muted;
+        border-radius: 4px;
+        for spot in Live.spots: Rectangle {
+            x: spot.x * screen.width + 2px;
+            y: spot.y * screen.height + 2px;
+            width: max(4px, spot.w * screen.width - 4px);
+            height: max(4px, spot.h * screen.height - 4px);
+            background: Look.text.with-alpha(0.18);
+            border-width: 1px;
+            border-color: Look.accent;
+            border-radius: 3px;
+            clip: true;
+            Text {
+                width: parent.width - 4px;
+                height: 100%;
+                text: spot.text;
+                color: Look.text;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+        if Live.spots.length == 0: Text {
+            width: 100%;
+            height: 100%;
+            text: @tr("Tick accounts to see the layout");
+            color: Look.muted;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}
+
+export component LayoutPage inherits VerticalLayout {
+    spacing: 7px;
+    Line {
+        Label { text: @tr("Columns:"); }
+        Number { width: 60px; maximum: 12; value <=> Cfg.columns; }
+        Label { text: @tr("Rows:"); }
+        Number { width: 60px; maximum: 12; value <=> Cfg.grid-rows; }
+        Label { text: @tr("Gap:"); }
+        Number { width: 60px; maximum: 60; value <=> Cfg.gap; }
+        Label { text: @tr("Screen:"); }
+        Pick { width: 130px; items: Live.screens; index <=> Cfg.screen; }
+        Check { text: @tr("No frames"); checked <=> Cfg.borderless; }
+        Check { text: @tr("Always on top"); checked <=> Cfg.topmost; }
+    }
+    Line {
+        Label { text: @tr("Window size:"); }
+        SizePicker { none: @tr("by the grid"); }
+        Hint { text: @tr("0 columns and rows: the grid is picked automatically."); wrap: no-wrap; }
+    }
+    Line {
+        Check { text: @tr("Arrange after launching, in seconds:"); checked <=> Cfg.arrange-after; }
+        Number { width: 60px; maximum: 60; value <=> Cfg.arrange-delay; }
+        Check { text: @tr("Remember window positions"); checked <=> Cfg.remember-windows; }
+        Check { text: @tr("Hotkeys"); checked <=> Cfg.hotkeys; }
+    }
+    Hint { text: @tr("Ctrl+Alt+F9: arrange. Ctrl+Alt+F10 and F11: previous and next window."); }
+    Preview { }
+    Table {
+        columns: [{ title: "#", width: 40px }, { title: @tr("Account"), width: 170px }, { title: "PID", width: 70px }, { title: @tr("Position and size"), width: 170px }, { title: @tr("In the grid"), width: 100px }];
+        rows: Live.windows;
+        empty: @tr("Open Roblox windows will be here.");
+        pressed(i, control, shift) => { Act.press(Rows.windows, i, control, shift); }
+        opened(i) => { Act.open(Rows.windows, i); }
+        moved(step) => { Act.step(Rows.windows, step) }
+    }
+    Line {
+        Button { text: @tr("Arrange now"); kind: Kind.accent; do: Do.arrange; }
+        Button { text: @tr("Up"); do: Do.window-up; }
+        Button { text: @tr("Down"); do: Do.window-down; }
+        Button { text: @tr("In the grid / out"); do: Do.window-grid; }
+        Button { text: @tr("Pin position"); do: Do.window-pin; }
+        Button { text: @tr("Unpin"); do: Do.window-unpin; }
+        Button { text: @tr("Show"); do: Do.window-show; }
+        Button { text: @tr("Minimize"); do: Do.window-minimize; }
+        Button { text: @tr("Restore frames"); do: Do.window-frames; }
+        Button { text: @tr("Close selected"); kind: Kind.danger; do: Do.window-close; }
+        Button { text: @tr("Close all"); kind: Kind.danger; do: Do.close-all; }
+    }
+}
+
+// ---------- Монітор ----------
+
+component Chart inherits Rectangle {
+    in property <string> title;
+    in property <string> top;
+    in property <bool> cpu;
+    horizontal-stretch: 1;
+    min-width: 220px;
+    height: 138px;
+    Text { text: root.title; color: Look.text; x: 0px; y: 0px; }
+    Text { text: root.top; color: Look.muted; x: parent.width - self.width; y: 0px; }
+    plot := Rectangle {
+        y: 21px;
+        width: 100%;
+        height: parent.height - 21px - 19px;
+        for i in 3: Rectangle { y: i * (parent.height - 1px) / 2; width: 100%; height: 1px; background: Look.soft-rim; }
+        for line in Live.series: Path {
+            width: 100%;
+            height: 100%;
+            // Slint лишає по краях місце для товщини лінії. Коли його враховано, точка графіка дорівнює точці екрана.
+            viewbox-width: (plot.width - self.stroke-width) / 1px;
+            viewbox-height: (plot.height - self.stroke-width) / 1px;
+            commands: Live.chart-line(line.id, root.cpu, self.viewbox-width, self.viewbox-height, Live.chart-version);
+            stroke: Look.series(line.slot);
+            stroke-width: 2px;
+            fill: transparent;
+        }
+        if Live.chart-at >= 0: Rectangle { x: 0.5px + Live.chart-at * (parent.width - 2px); width: 1px; height: 100%; background: Look.muted; }
+        touch := TouchArea {
+            pointer-event(event) => {
+                if (event.kind == PointerEventKind.move) { Act.point-at-chart(max(0, min(1, self.mouse-x / self.width))); }
+            }
+            changed has-hover => {
+                if (!self.has-hover) { Act.point-at-chart(-1); }
+            }
+        }
+    }
+    Text { text: Live.chart-from; color: Look.muted; x: 0px; y: parent.height - self.height; }
+    Text { text: @tr("now"); color: Look.muted; x: parent.width - self.width; y: parent.height - self.height; }
+}
+
+component Charts inherits VerticalLayout {
+    spacing: 7px;
+    vertical-stretch: 0;
+    HorizontalLayout {
+        spacing: 22px;
+        Chart { title: @tr("Memory"); top: Live.chart-memory; }
+        Chart { title: @tr("CPU"); top: Live.chart-cpu; cpu: true; }
+    }
+    Line {
+        spacing: 14px;
+        Label { text: Live.chart-when + ":"; color: Look.muted; }
+        for line in Live.series: HorizontalLayout {
+            spacing: 6px;
+            VerticalLayout {
+                alignment: center;
+                Rectangle { width: 12px; height: 3px; border-radius: 1.5px; background: Look.series(line.slot); }
+            }
+            Label { text: line.name; }
+            Label { text: line.now; color: Look.muted; }
+        }
+    }
+}
+
+export component MonitorPage inherits VerticalLayout {
+    spacing: 7px;
+    Setting {
+        hint: @tr("A client the app closed itself comes back if restarting is on. The ones you closed stay closed.");
+        Check { text: @tr("Close frozen clients"); checked <=> Cfg.close-hung; }
+        Label { text: @tr("Close if memory is over, MB (0: no):"); }
+        Number { maximum: 65536; step: 100; value <=> Cfg.max-memory; }
+    }
+    Table {
+        columns: [{ title: @tr("Account"), width: 170px }, { title: @tr("Status"), width: 110px }, { title: "PID", width: 70px }, { title: @tr("CPU"), width: 80px }, { title: @tr("Memory"), width: 90px }, { title: @tr("Uptime"), width: 90px }];
+        rows: Live.monitor;
+        empty: @tr("Roblox is not running.");
+        pressed(i, control, shift) => { Act.press(Rows.monitor, i, control, shift); }
+        opened(i) => { Act.open(Rows.monitor, i); }
+        moved(step) => { Act.step(Rows.monitor, step) }
+    }
+    if Live.chart-ready: Charts { }
+    if !Live.chart-ready: Hint { text: @tr("When Roblox has been running for at least a minute, graphs of memory and CPU for the last hour will appear here."); }
+    Line {
+        Button { text: @tr("Show window"); kind: Kind.accent; do: Do.monitor-show; }
+        Button { text: @tr("Free up memory"); do: Do.clean-memory; }
+        Button { text: @tr("Minimize all"); do: Do.minimize-all; }
+        Button { text: @tr("Close selected"); kind: Kind.danger; do: Do.monitor-close; }
+        Button { text: @tr("Close all"); kind: Kind.danger; do: Do.close-all; }
+    }
+}
+
+// ---------- Набори ----------
+
+export component PresetsPage inherits VerticalLayout {
+    spacing: 7px;
+    Title { text: @tr("Presets"); }
+    Hint { text: @tr("Saves who is running, in which game, where the windows are and with which settings. Later everything comes back with one button."); }
+    Line {
+        TextField { width: 260px; placeholder: @tr("Preset name"); text <=> Live.preset-name; accepted => { Act.run(Do.preset-save); } }
+        Button { text: @tr("Save what is running now"); kind: Kind.accent; do: Do.preset-save; }
+    }
+    Setting {
+        hint: @tr("Works while those servers still exist. Otherwise turn it off and join the game the usual way.");
+        Check { text: @tr("Return to the same servers"); checked <=> Cfg.rejoin-servers; }
+    }
+    Line {
+        Label { text: @tr("Launch when the app starts:"); }
+        ComboBox { width: 220px; items: Live.preset-names; index <=> Live.preset-startup; picked => { Act.run(Do.preset-startup); } }
+    }
+    Table {
+        columns: [{ title: @tr("Name"), width: 200px }, { title: @tr("Accounts"), width: 80px }, { title: @tr("Saved"), width: 130px }, { title: @tr("Who, in launch order"), width: 200px }];
+        rows: Live.presets;
+        empty: @tr("Saved presets will be here.");
+        pressed(i, control, shift) => { Act.press(Rows.presets, i, false, false); }
+        opened(i) => { Act.open(Rows.presets, i); }
+        moved(step) => { Act.step(Rows.presets, step) }
+    }
+    Line {
+        Button { text: @tr("Launch"); kind: Kind.accent; do: Do.preset-run; }
+        Button { text: @tr("Update"); do: Do.preset-update; }
+        Button { text: @tr("Rename"); do: Do.preset-rename; }
+        Button { text: @tr("Details"); do: Do.preset-details; }
+        Button { text: @tr("Remove"); kind: Kind.danger; do: Do.preset-delete; }
+    }
+}
+
+// ---------- Швидкодія ----------
+
+export component PerformancePage inherits Scroll {
+    Title { text: @tr("Performance"); }
+    Hint { text: Live.total-memory; color: Look.text; }
+    Hint { text: Live.room; }
+    HorizontalLayout { padding-top: 4px; padding-right: 14px; FeatherCard { } }
+
+    Section { text: @tr("Main account and the rest"); }
+    Setting {
+        hint: @tr("The window you play in can run smoothly while the rest use a low FPS to spare the computer. Roblox reads the limit only at launch, so changes work from the next launch of an account. The limit for the main one is set below, in “FPS limit”.");
+        Label { text: @tr("Main account:"); }
+        ComboBox { width: 180px; items: Live.main-names; index <=> Live.main-index; picked => { Act.run(Do.main-account); } }
+        Label { text: @tr("FPS of the rest:"); }
+        Pick { least: 130px; items: [@tr("the same"), "10", "15", "20", "30", "60"]; index <=> Cfg.background-fps; }
+    }
+
+    Section { text: @tr("Memory"); }
+    Setting {
+        hint: @tr("Asks Windows to take back the memory Roblox is not using right now. The game does not close.");
+        Button { text: @tr("Free up now"); kind: Kind.accent; do: Do.clean-memory; }
+    }
+    Line {
+        Label { text: @tr("Free up when usage is over, % (0: no):"); }
+        Number { maximum: 95; value <=> Cfg.clean-at; }
+        Label { text: @tr("or every, min (0: no):"); }
+        Number { maximum: 240; value <=> Cfg.trim-every; }
+    }
+
+    Section { text: @tr("Efficiency mode"); }
+    Setting {
+        hint: @tr("The green leaf next to Roblox in the Windows 11 Task Manager. It turns on as soon as the game has loaded. Windows load the computer less, but the game may run slower.");
+        Check { text: @tr("Run Roblox in Efficiency mode"); checked <=> Cfg.economy; }
+    }
+
+    Section { text: @tr("More accounts at the same time"); }
+    Setting {
+        hint: @tr("The window you play in runs at full power, even in Efficiency mode. The rest give the CPU up to it.");
+        Check { text: @tr("Turn on"); checked <=> Cfg.max-alts; }
+    }
+    Line {
+        Check { text: @tr("Slow down background windows"); checked <=> Cfg.slow-background; }
+        Check { text: @tr("Free up their memory every minute"); checked <=> Cfg.trim-background; }
+        Check { text: @tr("Minimize background windows"); checked <=> Cfg.minimize-background; }
+    }
+
+    Section { text: @tr("Roblox graphics"); }
+    Hint { text: @tr("Works for all accounts from the next launch. Roblox itself decides which of these settings to accept, so some may have no effect."); }
+    Line {
+        Label { text: @tr("Ready-made choice:"); }
+        ComboBox { least: 200px; items: [@tr("Roblox default"), @tr("Economical"), @tr("Lowest"), @tr("one" => "Custom")]; index <=> Live.graphics-ready; picked => { Act.run(Do.graphics-ready); } }
+    }
+    Line {
+        Label { text: @tr("FPS limit:"); }
+        Pick { least: 130px; items: [@tr("do not change"), "15", "20", "30", "60", "120", "240"]; index <=> Cfg.fps; }
+        Label { text: @tr("Volume, % (-1: do not change):"); }
+        Number { minimum: -1; maximum: 100; value <=> Cfg.volume; }
+    }
+    Line {
+        Label { text: @tr("Quality:"); }
+        Pick { least: 130px; items: [@tr("quality" => "default"), "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]; index <=> Cfg.quality; }
+        Label { text: @tr("Textures:"); }
+        Pick { least: 130px; items: [@tr("textures" => "default"), @tr("lowest"), @tr("low"), @tr("medium"), @tr("high")]; index <=> Cfg.textures; }
+        Label { text: @tr("Anti-aliasing:"); }
+        Pick { least: 130px; items: [@tr("smoothing" => "default"), @tr("smoothing" => "off"), "2×", "4×"]; index <=> Cfg.smoothing; }
+    }
+    Line {
+        Check { text: @tr("No grass"); checked <=> Cfg.no-grass; }
+        Check { text: @tr("Simple distant details"); checked <=> Cfg.simple-shapes; }
+        Check { text: @tr("Do not update light"); checked <=> Cfg.pause-light; }
+        Check { text: @tr("Gray sky"); checked <=> Cfg.gray-sky; }
+    }
+    Line {
+        Label { text: @tr("Graphics system:"); }
+        Pick { least: 160px; items: [@tr("Roblox decides"), "Direct3D 11", "Vulkan", "OpenGL"]; index <=> Cfg.graphics-api; }
+        Button { text: @tr("Back to Roblox default"); do: Do.graphics-reset; }
+    }
+    Label { text: @tr("What will be written:"); }
+    HorizontalLayout {
+        alignment: start;
+        TextBox { width: 560px; height: 130px; text: Live.flags; }
+    }
+}
+
+// ---------- Макроси ----------
+
+export component MacrosPage inherits VerticalLayout {
+    /// Маленьке вікно поверх гри: лише найпотрібніше.
+    in property <bool> small;
+    spacing: 7px;
+    if Live.detached && !small: VerticalLayout {
+        alignment: center;
+        spacing: 10px;
+        Hint { text: @tr("Macros are open in a separate window."); horizontal-alignment: center; }
+        HorizontalLayout { alignment: center; Button { text: @tr("Bring back here"); do: Do.detach; } }
+    }
+    if !(Live.detached && !small): VerticalLayout {
+        spacing: 7px;
+        Line {
+            Button { text: Live.recording ? @tr("Stop recording") : @tr("Record"); kind: Kind.accent; do: Do.record; }
+            Button { text: Live.playing ? @tr("Stop (F8)") : @tr("Play"); do: Do.play; }
+            Button { text: root.small ? @tr("Bring back") : @tr("Separate window"); do: Do.detach; }
+        }
+        if Live.macro-status != "": Hint { text: Live.macro-status; color: Look.text; }
+        Table {
+            columns: [{ title: @tr("Name"), width: root.small ? 170px : 260px }, { title: @tr("Steps"), width: 70px }, { title: @tr("Duration"), width: 90px }];
+            rows: Live.macros;
+            empty: @tr("Recorded macros will be here.");
+            pressed(i, control, shift) => { Act.press(Rows.macros, i, false, false); }
+            opened(i) => { Act.open(Rows.macros, i); }
+            moved(step) => { Act.step(Rows.macros, step) }
+        }
+        if !root.small: VerticalLayout {
+            spacing: 7px;
+            Line {
+                Label { text: @tr("Speed:"); }
+                Number { minimum: 1; maximum: 100; scale: 10; value <=> Cfg.macro-speed; }
+                Label { text: @tr("Repeats (0: endless):"); }
+                NumberBox { maximum: 9999; value <=> Live.repeats; }
+                Label { text: @tr("Pause between them, ms:"); }
+                Number { maximum: 600000; step: 100; value <=> Cfg.macro-pause; }
+            }
+            Line {
+                CheckBox { text: @tr("In all windows in turn"); checked <=> Live.all-windows; }
+                Check { text: @tr("Record mouse movement"); checked <=> Cfg.macro-mouse; }
+                Check { text: @tr("Minimize the app while recording and playing"); checked <=> Cfg.hide-while-macro; }
+            }
+            Hint { text: @tr("Ctrl+Shift+Alt+R: record. Ctrl+Shift+Alt+P: play. F8: stop. Camera turns are repeated only approximately."); }
+            Line {
+                Button { text: @tr("Open a file…"); do: Do.macro-open; }
+                Button { text: @tr("Save to a file…"); do: Do.macro-save; }
+                Button { text: @tr("Rename"); do: Do.macro-rename; }
+                Button { text: @tr("Remove"); kind: Kind.danger; do: Do.macro-delete; }
+            }
+        }
+    }
+}
+
+// ---------- Налаштування ----------
+
+export component SettingsPage inherits Scroll {
+    Title { text: @tr("Settings"); }
+    Hint { text: @tr("Changes are saved right away."); }
+    Line {
+        Label { text: @tr("Language:"); }
+        Pick { least: 210px; items: Live.languages; index <=> Cfg.language; }
+    }
+    Swatches {
+        title: @tr("Theme: {}", self.name);
+        items: Live.themes;
+        index <=> Live.theme;
+        picked => { Act.run(Do.theme-pick); }
+        Button { text: @tr("Custom colors…"); do: Do.theme; }
+    }
+
+    Section { text: @tr("Several clients"); }
+    Setting {
+        hint: @tr("Without this Roblox allows only one window.");
+        Check { text: @tr("Allow several clients"); checked <=> Cfg.multi-client; }
+        Button { text: @tr("Close all Roblox processes"); kind: Kind.danger; do: Do.close-all; }
+    }
+    Setting {
+        hint: Live.launcher;
+        Label { text: @tr("Start Roblox:"); }
+        Pick { least: 210px; items: [@tr("directly (recommended)"), @tr("through a launcher")]; index <=> Cfg.use-launcher; }
+    }
+    Setting {
+        hint: @tr("0: no limit.");
+        Label { text: @tr("Maximum windows at a time:"); }
+        Number { maximum: 100; value <=> Cfg.max-clients; }
+    }
+
+    Section { text: @tr("title" => "Accounts"); }
+    Line {
+        Label { text: @tr("Update statuses every, seconds:"); }
+        Number { minimum: 20; maximum: 600; value <=> Cfg.status-seconds; }
+        Check { text: @tr("Check sessions when the app starts"); checked <=> Cfg.check-on-start; }
+    }
+    Setting {
+        hint: @tr("Handy for recording videos: “Account 1”, “Account 2” instead of usernames.");
+        Check { text: @tr("Hide usernames"); checked <=> Cfg.hide-usernames; }
+    }
+
+    Section { text: @tr("Auto-restart"); }
+    Line {
+        Check { text: @tr("Launch again after a crash"); checked <=> Cfg.auto-relaunch; }
+        Check { text: @tr("Also if kicked from the game while the window stays"); checked <=> Cfg.relaunch-when-left; }
+    }
+    Setting {
+        hint: @tr("The app sees in the Roblox log whether you left yourself or were kicked. If kicked, the account returns to the game.");
+        Check { text: @tr("Leave the window alone if I went to the Roblox menu myself"); checked <=> Cfg.keep-menu; }
+    }
+    Line {
+        Label { text: @tr("Check every, seconds:"); }
+        Number { minimum: 20; maximum: 600; value <=> Cfg.watch-seconds; }
+        Label { text: @tr("Give up after this many attempts:"); }
+        Number { minimum: 1; maximum: 20; value <=> Cfg.give-up-after; }
+    }
+
+    Section { text: @tr("Anti-AFK"); }
+    Line {
+        Check { text: @tr("Keep Roblox from kicking idle accounts"); checked <=> Cfg.anti-afk; }
+        Label { text: @tr("Every, min:"); }
+        Number { minimum: 5; maximum: 18; value <=> Cfg.anti-afk-minutes; }
+    }
+    Setting {
+        hint: @tr("Windows become active for a moment. While you move the mouse or type, the app waits.");
+        Label { text: @tr("Action:"); }
+        Pick { least: 180px; items: [@tr("jump (space)"), @tr("mouse movement")]; index <=> Cfg.afk-action; }
+        Button { text: @tr("Check now"); do: Do.afk-now; }
+    }
+
+    Section { text: @tr("Discord alerts"); }
+    Setting {
+        hint: @tr("Writes to your channel when an account crashed, a window closed or restarting did not help. The address: Discord channel settings, “Integrations”, “Webhooks”.");
+        Check { text: @tr("Send"); checked <=> Cfg.alerts; }
+        // Хто знає адресу, той може писати в канал, тому її не видно.
+        Link { placeholder: "https://discord.com/api/webhooks/…"; secret: true; text <=> Cfg.alert-url; }
+        Button { text: @tr("Send a test"); do: Do.alert-test; }
+    }
+
+    Section { text: @tr("Icon by the clock"); }
+    Setting {
+        hint: @tr("Click the icon to open the app, or right-click to launch or close accounts. If you can't see the icon, it is behind the arrow by the clock.");
+        Label { text: @tr("Icon:"); }
+        Pick { least: 330px; items: [@tr("do not show"), @tr("show"), @tr("hide the app there when I minimize it"), @tr("hide the app there when I close it")]; index <=> Cfg.tray; }
+    }
+
+    Section { text: @tr("Updates"); }
+    Setting {
+        hint: Live.update != "" ? Live.update : @tr("Once a day the app looks for a newer version there and tells you about it. It downloads nothing itself. Empty: do not check.");
+        Link { width: 330px; placeholder: @tr("https://github.com/owner/name"); text <=> Cfg.update-from; }
+        Button { text: @tr("Check now"); do: Do.update-check; }
+        if Live.update != "": Button { text: @tr("Open the page"); kind: Kind.accent; do: Do.update-open; }
+    }
+
+    Section { text: @tr("App"); }
+    Setting {
+        hint: @tr("100: the window is solid. Less: you can see what is behind it.");
+        Label { text: @tr("Window opacity, %:"); }
+        Number { minimum: 60; maximum: 100; value <=> Cfg.opacity; }
+    }
+    Line {
+        CheckBox { text: @tr("Start together with Windows"); checked <=> Live.startup-on; toggled => { Act.run(Do.startup); } }
+        Button { text: @tr("Open the log file"); do: Do.open-log; }
+    }
+    Setting {
+        hint: @tr("One file with the log, the settings and details about the computer. It has no sessions, usernames or private links.");
+        Button { text: @tr("Collect a report…"); do: Do.report; }
+    }
+}
+
+// ---------- Довідка ----------
+
+struct Topic { title: string, text: string }
+
+component HelpTopic inherits VerticalLayout {
+    in property <Topic> topic;
+    property <bool> open;
+    spacing: 6px;
+    HorizontalLayout {
+        alignment: start;
+        GlassButton { text: root.topic.title; clicked => { root.open = !root.open; } }
+    }
+    if root.open: HorizontalLayout {
+        padding-left: 12px;
+        padding-bottom: 6px;
+        Hint { text: root.topic.text; }
+    }
+}
+
+export component HelpPage inherits Scroll {
+    property <[Topic]> topics: [
+        { title: @tr("How to launch 4 accounts on one server"), text: @tr("Add the accounts with the “+ Add” button. On the “Launch” page paste a game link. Tick four accounts and press “Launch selected”. The first one joins, the app finds out its server, and the rest join the same one.") },
+        { title: @tr("Several clients: click to fix"), text: @tr("Roblox was opened before the app or stayed in the tray by the clock. Click this label at the top: the app will offer to close Roblox and will turn on several clients. From then on start the app first.") },
+        { title: @tr("Small Roblox windows"), text: @tr("The “Launch” page, “Window size at launch”: pick a ready size or your own, from 200 × 150. The size works from the next launch, and “Apply to open windows” gives it to the windows that are already open. Roblox itself does not let a window be smaller than 800 × 600, the app works around that. If it fails, it writes about it in the activity log. To make one window bigger, drag its corner or maximize it. To always open it like that, press “Pin position” for it on the “Layout” page.") },
+        { title: "Voidstrap, Bloxstrap, Fishstrap", text: @tr("The app starts Roblox directly, past them, because they ask for confirmation or close the previous window. Their add-ons do not work in such windows. Close the launcher itself before launching. If Roblox asks to be updated, start it once through the launcher, close it and try again.") },
+        { title: @tr("Left to the Roblox menu or kicked from the game"), text: @tr("If you left to the menu yourself, the window stays and you can pick another game there. If you were kicked or the connection broke, auto-restart returns the account to the game it was in. If you close the window from the menu, the app will not open it again. This is controlled by “Leave the window alone if I went to the Roblox menu myself” in the settings.") },
+        { title: @tr("How to close one account so that it does not open again"), text: @tr("Right-click the account and pick “Close and keep closed”. The rest keep playing. This does not count as a crash, so the account opens only when you launch it. You can also close an account that is still loading, queued or waiting to come back after a crash. The cross on the Roblox window itself will not do: the app treats it as a crash.") },
+        { title: @tr("The game froze on one account"), text: @tr("Right-click the account and pick “Restart”. Only its window closes, and it returns to the same server. The other accounts keep playing.") },
+        { title: @tr("The account says “sign in again”"), text: @tr("Roblox ended the session: this happens after changing the password or signing out of all devices. Press “+ Add” and sign in to the same account, the data will be updated.") },
+        { title: @tr("Accounts joined different servers"), text: @tr("Turn on “All on one server”. If the server has run out of places, pick a server with the fewest people. The most reliable way is a private server link.") },
+        { title: @tr("The green leaf in Task Manager"), text: @tr("This is Efficiency mode: Windows gives such a window the CPU last and spends less power on it. The app turns it on for every Roblox window right after launch. Windows 11 shows the leaf. Windows 10 does not, but the mode works. If the window you play in is slow, turn on “More accounts at the same time” on the “Performance” page: it will run at full power and the rest will save it. The mode can be turned off there too.") },
+        { title: @tr("The computer is slow"), text: @tr("Turn on Feather mode on the “Home” page and restart the accounts. It sets the lowest graphics, a low FPS, small windows and limits their number. All of this is also available separately on the “Performance” and “Launch” pages. The graphs on the “Monitor” page show who takes the memory or CPU.") },
+        { title: @tr("Launching is paused"), text: @tr("There is not enough memory for the next account, so the app waits to keep the computer from freezing. Close extra apps or one of the accounts and launching will go on by itself. Don't want to wait: press “Launch anyway” or “Skip” above the launch button. The pause can be turned off on the “Launch” page.") },
+        { title: @tr("An account takes long to load"), text: @tr("Above the launch button you can see how long it has been loading. “Wait longer” gives it more time, “Skip” launches the next one, and this one will finish loading by itself.") },
+        { title: @tr("Where the app went when I minimized it"), text: @tr("It is by the clock, sometimes behind the arrow next to it. Click its icon. With a right-click there you can launch or close accounts without opening the window. This is changed in the settings, “Icon by the clock”.") },
+        { title: @tr("Something does not work, how to show it to someone"), text: @tr("Settings, “Collect a report…”. You get one file with the log and details about the computer, without sessions, usernames or private links.") },
+        { title: @tr("Anti-AFK switches windows"), text: @tr("Windows sends key presses only to the active window, so the app opens each one for a moment. It waits until you leave the mouse and keyboard alone.") },
+        { title: @tr("Macros"), text: @tr("Press “Record”, switch to the Roblox window and play the actions you need. F8 stops. Only actions in the Roblox window are recorded. Some games forbid macros, so use them in your own game.") },
+        { title: @tr("Where the accounts are stored"), text: @tr("On this computer, in an encrypted file that opens only under your Windows user. Passwords are not stored. To move to another computer use “More”, “Save a backup”.") },
+    ];
+    Title { text: @tr("Help"); }
+    Hint { text: @tr("Click a question."); }
+    for topic in root.topics: HelpTopic { topic: topic; }
+    Section { text: @tr("About the app"); }
+    Hint { text: @tr("Version {}, written in Rust. The window is drawn by the Slint library.", Look.version); }
+    Hint { text: @tr("Developer: Kwandy"); }
+    Hint { text: @tr("An unofficial app. It is not affiliated with Roblox Corporation."); }
+    HorizontalLayout {
+        alignment: start;
+        AboutSlint { width: 260px; height: 110px; }
+    }
+}

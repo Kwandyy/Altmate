@@ -1,0 +1,32 @@
+# Push a tag such as v1.0.0: the program is built, packed and published by itself.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y mingw-w64
+      - run: rustup target add x86_64-pc-windows-gnu
+      - name: The tag must match the version of the program
+        run: grep -q "^version = \"${GITHUB_REF_NAME#v}\"$" Cargo.toml
+      - run: cargo test --locked -p rbx-core
+      - run: cargo build --locked --release --target x86_64-pc-windows-gnu -p altmate
+      - name: Pack
+        run: |
+          mkdir out
+          cp target/x86_64-pc-windows-gnu/release/Altmate.exe docs/README.txt LICENSE LICENSES.txt out/
+          (cd out && zip -9 ../Altmate.zip *)
+          sha256sum Altmate.zip > Altmate.zip.sha256
+          # The part of CHANGELOG.md about this version becomes the release notes.
+          awk -v v="## ${GITHUB_REF_NAME#v}" '/^## /{on=($0==v)} on && !/^## /' CHANGELOG.md > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" Altmate.zip Altmate.zip.sha256 --title "Altmate ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

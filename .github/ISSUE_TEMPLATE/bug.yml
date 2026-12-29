@@ -1,0 +1,27 @@
+name: Something does not work
+description: Tell what happened and attach the report
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never post `accounts.dat`, cookies or passwords here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: In the app open Settings, press “Collect a report…” and drag the file here. It has no sessions, usernames or private links.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "1.0.0, see Help, About the app"
+    validations:
+      required: true

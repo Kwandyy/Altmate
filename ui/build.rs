@@ -1,0 +1,8 @@
+fn main() {
+    // Ті самі файли перекладу читає й решта програми: rbx_core::lang.
+    println!("cargo:rerun-if-changed=../lang");
+    let config = slint_build::CompilerConfiguration::new()
+        .with_bundled_translations("../lang")
+        .with_default_translation_context(slint_build::DefaultTranslationContext::None);
+    slint_build::compile_with_config("slint/main.slint", config).expect("інтерфейс не зібрався");
+}

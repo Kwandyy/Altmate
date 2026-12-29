@@ -1,0 +1,164 @@
+{
+  "LaunchDelaySeconds": 8,
+  "MultiClient": true,
+  "SameServer": true,
+  "HideUsernames": false,
+  "AntiAfk": false,
+  "AntiAfkMinutes": 15,
+  "AutoRelaunch": false,
+  "RememberWindows": true,
+  "FpsCap": 0,
+  "Graphics": {
+    "Quality": 3,
+    "Textures": -1,
+    "Smoothing": -1,
+    "NoGrass": true,
+    "SimpleShapes": false,
+    "PauseLight": false,
+    "GraySky": false,
+    "Api": 2
+  },
+  "GraphicsWritten": false,
+  "Volume": -1,
+  "Economy": true,
+  "MaxAlts": false,
+  "SlowBackground": true,
+  "TrimBackground": true,
+  "MinimizeBackground": false,
+  "CleanAtPercent": 0,
+  "AfkAction": 1,
+  "WatchSeconds": 45,
+  "GiveUpAfter": 3,
+  "RelaunchWhenLeft": true,
+  "KeepMenu": true,
+  "UseOwnGame": true,
+  "StatusSeconds": 60,
+  "CheckOnStart": true,
+  "Hotkeys": true,
+  "UseLauncher": false,
+  "CompactList": false,
+  "ArrangeDelaySeconds": 3,
+  "HideWhileMacro": false,
+  "Alerts": false,
+  "AlertUrl": "",
+  "StartupPreset": "",
+  "RejoinServers": false,
+  "LaunchMode": 0,
+  "LastPrivate": "",
+  "LastFollow": "",
+  "MacroSpeed": 1.5,
+  "MacroPauseMs": 0,
+  "MacroMouse": true,
+  "TrimEveryMinutes": 0,
+  "MaxMemoryMb": 0,
+  "CloseHung": false,
+  "MaxClients": 0,
+  "Server": 2,
+  "Layout": {
+    "Width": 480,
+    "Height": 320,
+    "Columns": 2,
+    "Rows": 0,
+    "Gap": 5,
+    "Monitor": 1,
+    "Borderless": true,
+    "TopMost": true
+  },
+  "ArrangeAfterLaunch": false,
+  "RobloxWindow": {
+    "Fullscreen": "true"
+  },
+  "Presets": [
+    {
+      "Name": "\u041D\u0430\u0431\u0456\u0440",
+      "Saved": "2026-12-26T12:00:00.1234567+02:00",
+      "Accounts": [
+        7000000001,
+        7000000002
+      ],
+      "Place": "5",
+      "Job": "",
+      "Windows": {
+        "7000000001": {
+          "X": 1,
+          "Y": 2,
+          "Width": 3,
+          "Height": 4
+        }
+      },
+      "Mode": 0,
+      "PrivateLink": "",
+      "Follow": "",
+      "Servers": {
+        "7000000002": {
+          "PlaceId": 5,
+          "JobId": "J"
+        }
+      },
+      "SameServer": true,
+      "AntiAfk": false,
+      "AutoRelaunch": false,
+      "Server": 2,
+      "FpsCap": 0,
+      "Volume": -1,
+      "Layout": {
+        "Width": 480,
+        "Height": 320,
+        "Columns": 2,
+        "Rows": 0,
+        "Gap": 5,
+        "Monitor": 1,
+        "Borderless": true,
+        "TopMost": true
+      },
+      "Graphics": {
+        "Quality": 3,
+        "Textures": -1,
+        "Smoothing": -1,
+        "NoGrass": true,
+        "SimpleShapes": false,
+        "PauseLight": false,
+        "GraySky": false,
+        "Api": 2
+      },
+      "MaxAlts": false
+    }
+  ],
+  "Macros": [
+    {
+      "Name": "\u0420\u0443\u0445",
+      "Steps": [
+        {
+          "DelayMs": 10,
+          "Kind": 0,
+          "Code": 87,
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "DelayMs": 5,
+          "Kind": 5,
+          "Code": 0,
+          "X": 0.25,
+          "Y": 0.5
+        }
+      ]
+    }
+  ],
+  "LastPlace": "",
+  "LastJob": "",
+  "Recent": [
+    {
+      "PlaceId": 5,
+      "Name": "\u0411\u0456\u0439 \u00AB\u0410\u0440\u0435\u043D\u0430\u00BB"
+    }
+  ],
+  "Favorites": [],
+  "BackColor": "#0A0A0B",
+  "FieldColor": "#161618",
+  "ButtonColor": "#4C4C52",
+  "TextColor": "#F4F4F5",
+  "AccentColor": "#F4F4F5",
+  "WindowOpacity": 95,
+  "Look": 4
+}

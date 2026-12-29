@@ -1,0 +1,27 @@
+[workspace]
+members = ["core", "ui", "app"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["Kwandy"]
+license = "MIT"
+
+[profile.dev]
+opt-level = 0
+debug = "line-tables-only"
+
+# Шифрування без оптимізації триває секунди навіть у тестах.
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.pbkdf2]
+opt-level = 3
+[profile.dev.package.aes]
+opt-level = 3
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true

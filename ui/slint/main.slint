@@ -1,0 +1,713 @@
+import { Look, Kit, Kind, GlassButton, CheckBox, TextField, ComboBox, ListView, Scroll, ScrollBar, TextBox, Table, Line, Setting, Sheet, Title, Section, Hint, Label, Card, MenuPanel, MenuItem, TableRow, Tile, Swatch } from "kit.slint";
+import { Tone, AccountRow, Spot, Series, PrivacyRow, Rows, Do, Act, Cfg, Live, Ask, Form, AccountDo, Forms } from "state.slint";
+import { HomePage, LaunchPage, ServersPage, LayoutPage, MonitorPage, PresetsPage, PerformancePage, MacrosPage, SettingsPage, HelpPage } from "pages.slint";
+
+export { Look, Kit, MenuItem, TableRow, Tile, Swatch, Tone, AccountRow, Spot, Series, PrivacyRow, Rows, Do, Act, Cfg, Live, Ask, Form, AccountDo, Forms }
+
+component Button inherits GlassButton {
+    in property <Do> do;
+    clicked => { Act.run(self.do); }
+}
+
+global Tones {
+    public pure function of(tone: Tone) -> color {
+        return tone == Tone.good ? Look.good : tone == Tone.warn ? Look.warn : tone == Tone.muted ? Look.muted : tone == Tone.accent ? Look.accent : Look.text;
+    }
+}
+
+// ---------- Список акаунтів ----------
+
+component AccountCard inherits Rectangle {
+    in property <AccountRow> account;
+    in property <int> index;
+    property <bool> small: Live.compact;
+    property <length> side: small ? 22px : 36px;
+    property <length> left: 36px + side + 10px;
+    property <length> middle: left + (plate.width - 10px - left) * 0.46;
+    callback focused();
+
+    height: small ? 34px : 54px;
+
+    plate := Rectangle {
+        x: 0px;
+        y: 2px;
+        width: parent.width - 3px;
+        height: parent.height - 5px;
+        border-radius: 9px;
+        border-width: 1px;
+        border-color: root.account.on ? Look.text.with-alpha(0.40) : Look.text.with-alpha(0.13);
+        background: Look.light ? Colors.white.with-alpha(root.account.on ? 0.78 : 0.43)
+            : root.account.on ? Look.accent.with-alpha(0.23) : Look.text.with-alpha(touch.has-hover ? 0.11 : 0.08);
+
+        Rectangle {
+            x: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border-width: 1px;
+            border-color: root.account.checked ? Look.accent : Look.muted;
+            background: root.account.checked ? Look.accent : Look.back.with-alpha(0.24);
+            if root.account.checked: Path {
+                viewbox-width: 16;
+                viewbox-height: 16;
+                stroke: Look.on-accent;
+                stroke-width: 2px;
+                fill: transparent;
+                MoveTo { x: 4; y: 8.3; }
+                LineTo { x: 7; y: 11.2; }
+                LineTo { x: 12; y: 5.2; }
+            }
+        }
+
+        face := Rectangle {
+            x: 36px;
+            width: root.side;
+            height: root.side;
+            border-radius: self.width / 2;
+            background: Look.back.mix(Look.text, 0.75);
+            if !root.account.has-face: Text { text: root.account.letter; color: Look.text; }
+            if root.account.has-face: Image { width: 100%; height: 100%; source: root.account.face; image-rendering: smooth; }
+            Rectangle {
+                x: parent.width - 11px;
+                y: parent.height - 11px;
+                width: 13px;
+                height: 13px;
+                border-radius: 6.5px;
+                border-width: 2px;
+                border-color: Look.back;
+                background: Tones.of(root.account.dot);
+            }
+        }
+
+        Text {
+            x: root.left;
+            y: root.small ? 0px : 4px;
+            width: root.middle - root.left;
+            height: root.small ? parent.height : parent.height / 2 - 4px;
+            text: root.account.name;
+            color: Look.text;
+            font-weight: 700;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        Text {
+            x: root.middle;
+            y: root.small ? 0px : 4px;
+            width: parent.width - 10px - root.middle;
+            height: root.small ? parent.height : parent.height / 2 - 4px;
+            text: root.small && root.account.usage != "" ? root.account.usage : root.account.status;
+            color: Tones.of(root.account.tone);
+            horizontal-alignment: right;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if !root.small: HorizontalLayout {
+            x: root.left;
+            y: parent.height / 2;
+            width: parent.width - 10px - root.left;
+            height: parent.height / 2 - 4px;
+            spacing: 6px;
+            if root.account.group != "": Rectangle {
+                width: min(90px, tag.preferred-width + 12px);
+                border-radius: 5px;
+                background: Look.text.with-alpha(0.18);
+                tag := Text {
+                    width: parent.width - 8px;
+                    height: 100%;
+                    text: root.account.group;
+                    color: Look.text;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+            }
+            Text {
+                horizontal-stretch: 1;
+                min-width: 0px;
+                text: root.account.detail;
+                color: Look.muted;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            if root.account.usage != "": Text {
+                horizontal-stretch: 0;
+                text: root.account.usage;
+                color: Look.text;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    touch := TouchArea {
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                root.focused();
+                if (event.button == PointerEventButton.right) {
+                    if (!root.account.on) { Act.press(Rows.accounts, root.index, false, false); }
+                } else if (event.button == PointerEventButton.left) {
+                    Act.press(Rows.accounts, root.index, event.modifiers.control, event.modifiers.shift);
+                    if (self.mouse-x < 34px) { Act.check(root.index); }
+                }
+            } else if (event.kind == PointerEventKind.up && event.button == PointerEventButton.right) {
+                Live.menu-x = self.absolute-position.x + self.mouse-x;
+                Live.menu-y = self.absolute-position.y + self.mouse-y;
+                Act.menu(root.index);
+            }
+        }
+        double-clicked => {
+            if (self.mouse-x >= 34px) { Act.open(Rows.accounts, root.index); }
+        }
+    }
+}
+
+component AccountList inherits Rectangle {
+    public function take-focus() { keys.focus(); }
+    vertical-stretch: 1;
+    min-height: 120px;
+    keys := FocusScope {
+        property <length> tall: Live.compact ? 34px : 54px;
+        function show(row: int) {
+            if (row >= 0) { list.show-row(row * self.tall, self.tall); }
+        }
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) { show(Act.step(Rows.accounts, -1)); return accept; }
+            if (event.text == Key.DownArrow) { show(Act.step(Rows.accounts, 1)); return accept; }
+            if (event.text == "a" && event.modifiers.control) { Act.step(Rows.accounts, 0); return accept; }
+            if (event.text == " ") { Act.check-chosen(); return accept; }
+            if (event.text == Key.Delete) { Act.run(Do.remove); return accept; }
+            if (event.text == Key.Menu || (event.text == Key.F10 && event.modifiers.shift)) {
+                Live.menu-x = self.absolute-position.x + 40px;
+                Live.menu-y = self.absolute-position.y + 20px;
+                Act.menu(-1);
+                return accept;
+            }
+            reject
+        }
+        list := ListView {
+            for account[i] in Live.accounts: AccountCard {
+                account: account;
+                index: i;
+                focused => { keys.focus(); }
+            }
+        }
+    }
+    if Live.accounts.length == 0: Text {
+        text: Live.accounts-empty;
+        color: Look.muted;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component Left inherits VerticalLayout {
+    public function take-focus() { accounts.take-focus(); }
+    spacing: 7px;
+    HorizontalLayout {
+        spacing: 7px;
+        alignment: start;
+        Button { text: @tr("+ Add"); do: Do.add; }
+        Button { text: @tr("Edit"); do: Do.edit; }
+        Button { text: @tr("Remove"); kind: Kind.danger; do: Do.remove; }
+        Button { text: @tr("Check"); do: Do.check; }
+        more := Button {
+            text: @tr("More");
+            clicked => {
+                Live.menu-x = more.absolute-position.x;
+                Live.menu-y = more.absolute-position.y + more.height + 3px;
+                Act.run(Do.more);
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: 7px;
+        TextField { horizontal-stretch: 1; height: 30px; placeholder: @tr("Search: username, alias, group"); text <=> Live.filter; edited => { Act.run(Do.filter); } }
+        ComboBox { width: 124px; height: 30px; items: Live.groups; index <=> Live.group; picked => { Act.run(Do.filter); } }
+        Button { text: Live.compact ? @tr("Cards") : @tr("List"); do: Do.view; }
+    }
+    accounts := AccountList { }
+    if Live.progress != "": Card {
+        VerticalLayout {
+            padding: 9px;
+            spacing: 7px;
+            Hint { text: Live.progress; color: Look.text; }
+            if Live.progress-skip || Live.progress-go != "": HorizontalLayout {
+                spacing: 7px;
+                alignment: start;
+                if Live.progress-go != "": Button { text: Live.progress-go; do: Do.queue-go; }
+                if Live.progress-skip: Button { text: @tr("Skip"); do: Do.queue-skip; }
+            }
+        }
+    }
+    Button { text: Live.launch-text; kind: Kind.accent; height: 36px; do: Do.launch; }
+    HorizontalLayout {
+        spacing: 7px;
+        alignment: start;
+        Button { text: @tr("Launch all"); do: Do.launch-all; }
+        Button { text: @tr("Close all"); kind: Kind.danger; do: Do.close-all; }
+        Button { text: @tr("Up"); do: Do.up; }
+        Button { text: @tr("Down"); do: Do.down; }
+    }
+}
+
+component Right inherits VerticalLayout {
+    spacing: 4px;
+    Sheet {
+        vertical-stretch: 1;
+        VerticalLayout {
+            padding: 9px;
+            spacing: 9px;
+            Line {
+                spacing: 3px;
+                for name[i] in [@tr("Home"), @tr("page" => "Launch"), @tr("Servers"), @tr("Layout"), @tr("Monitor"), @tr("Presets"), @tr("Performance"), @tr("Macros"), @tr("Settings"), @tr("Help")]: GlassButton {
+                    text: name;
+                    pad: 10px;
+                    kind: Live.tab == i ? Kind.tab-on : Kind.tab;
+                    clicked => {
+                        Live.tab = i;
+                        Act.page-changed();
+                    }
+                }
+            }
+            // Сторінка росте разом із вікном, а коли місця замало, прокручується.
+            page := Rectangle {
+                property <int> tab: Live.tab;
+                changed tab => { flick.content-y = 0px; }
+                vertical-stretch: 1;
+                horizontal-stretch: 1;
+                min-width: 300px;
+                min-height: 200px;
+                clip: true;
+                flick := Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    mouse-drag-pan-enabled: false;
+                    content-width: self.width;
+                    content-height: max(self.height, body.min-height);
+                    body := VerticalLayout {
+                        width: flick.width - (Kit.room < 640px ? 14px : 0px);
+                        height: flick.content-height;
+                        if Live.tab == 0: HomePage { }
+                        if Live.tab == 1: LaunchPage { }
+                        if Live.tab == 2: ServersPage { }
+                        if Live.tab == 3: LayoutPage { }
+                        if Live.tab == 4: MonitorPage { }
+                        if Live.tab == 5: PresetsPage { }
+                        if Live.tab == 6: PerformancePage { }
+                        if Live.tab == 7: MacrosPage { }
+                        if Live.tab == 8: SettingsPage { }
+                        if Live.tab == 9: HelpPage { }
+                    }
+                }
+                ScrollBar {
+                    x: parent.width - self.width;
+                    height: parent.height;
+                    maximum: flick.content-height - flick.height;
+                    page: flick.height;
+                    value <=> flick.content-y;
+                }
+            }
+        }
+    }
+    Section { text: @tr("Activity log"); padding-top: 4px; }
+    TextBox { height: max(62px, min(110px, Kit.room - 590px)); text: Live.log; follow: true; }
+}
+
+component Header inherits HorizontalLayout {
+    height: 26px;
+    spacing: 22px;
+    padding-left: 3px;
+    padding-right: 3px;
+    Text { text: Live.running; color: Look.text; vertical-alignment: center; horizontal-stretch: 0; }
+    Text { text: Live.cpu; color: Look.text; vertical-alignment: center; horizontal-stretch: 0; }
+    Text { text: Live.memory; color: Look.text; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+    Text {
+        text: Live.multi;
+        color: Tones.of(Live.multi-tone);
+        vertical-alignment: center;
+        horizontal-stretch: 0;
+        TouchArea { mouse-cursor: MouseCursor.pointer; clicked => { Act.run(Do.fix-multi); } }
+    }
+}
+
+// ---------- Меню ----------
+
+component MenuLayer inherits FocusScope {
+    /// Пункт, чиє друге меню відкрите.
+    property <int> sub: -1;
+    property <length> sub-y;
+    /// Пункти, вибрані клавіатурою.
+    property <int> at: -1;
+    property <int> side-at: -1;
+
+    function open-side(i: int, y: length) {
+        Act.submenu(i);
+        root.sub-y = y;
+        root.sub = i;
+    }
+    function close-side() {
+        root.side-at = -1;
+        root.sub = -1;
+    }
+    function step(by: int) {
+        if (root.side-at >= 0) {
+            root.side-at = Act.menu-step(root.side-at, by, true);
+        } else {
+            root.sub = -1;
+            root.at = Act.menu-step(root.at, by, false);
+        }
+    }
+    function enter() {
+        if (root.side-at >= 0) {
+            Live.menu-open = false;
+            Act.submenu-chosen(root.side-at);
+        } else if (root.at >= 0 && Live.menu[root.at].more) {
+            open-side(root.at, Act.menu-top(root.at));
+            root.side-at = Act.menu-step(-1, 1, true);
+        } else if (root.at >= 0) {
+            Live.menu-open = false;
+            Act.menu-chosen(root.at);
+        }
+    }
+
+    init => { self.focus(); }
+    key-pressed(event) => {
+        if (event.text == Key.UpArrow) { step(-1); }
+        if (event.text == Key.DownArrow) { step(1); }
+        if (event.text == Key.RightArrow && root.side-at < 0 && root.at >= 0 && Live.menu[root.at].more) { enter(); }
+        if (event.text == Key.LeftArrow) { close-side(); }
+        if (event.text == Key.Return || event.text == " ") { enter(); }
+        if (event.text == Key.Escape) {
+            if (root.side-at >= 0) { close-side(); } else { Live.menu-open = false; }
+        }
+        accept
+    }
+    TouchArea { pointer-event(event) => { if (event.kind == PointerEventKind.down) { Live.menu-open = false; } } }
+    panel := MenuPanel {
+        x: max(4px, min(Live.menu-x, root.width - self.width - 4px));
+        y: max(4px, min(Live.menu-y, root.height - self.height - 4px));
+        items: Live.menu;
+        current: root.sub >= 0 ? root.sub : root.at;
+        chosen(i) => {
+            if (!Live.menu[i].more) {
+                Live.menu-open = false;
+                Act.menu-chosen(i);
+            }
+        }
+        entered(i, y) => {
+            root.at = -1;
+            close-side();
+            if (Live.menu[i].more) { open-side(i, y); }
+        }
+    }
+    if root.sub >= 0: side := MenuPanel {
+        x: panel.x + panel.width - 2px + self.width > root.width ? panel.x - self.width + 2px : panel.x + panel.width - 2px;
+        y: max(4px, min(panel.y + root.sub-y - 5px, root.height - self.height - 4px));
+        items: Live.submenu;
+        current: root.side-at;
+        entered(i, y) => { root.side-at = -1; }
+        chosen(i) => {
+            Live.menu-open = false;
+            Act.submenu-chosen(i);
+        }
+    }
+}
+
+// ---------- Вікна поверх програми ----------
+
+component Modal inherits FocusScope {
+    in property <length> wide: 480px;
+    in property <length> tall: body.preferred-height;
+    callback cancel();
+    callback enter() -> bool;
+    init => { self.focus(); }
+    key-pressed(event) => {
+        if (event.text == Key.Escape) { root.cancel(); }
+        if (event.text == Key.Return) { root.enter(); }
+        // Tab ходить полями цього вікна й не виходить до того, що під ним.
+        if (event.text == Key.Backtab || (event.text == Key.Tab && event.modifiers.shift)) {
+            if (root.has-focus) { return accept; }
+            return reject;
+        }
+        if (event.text == Key.Tab) { return reject; }
+        accept
+    }
+    Rectangle { background: Look.back.with-alpha(0.55); }
+    // Поки відкрите питання, решта програми не натискається.
+    TouchArea { pointer-event(event) => { if (event.kind == PointerEventKind.down) { root.focus(); } } scroll-event(event) => { accept } }
+    panel := Rectangle {
+        width: min(root.wide, root.width - 40px);
+        height: min(root.tall, root.height - 40px);
+        background: Look.top;
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: Look.rim;
+        clip: true;
+        body := VerticalLayout {
+            padding: 18px;
+            spacing: 9px;
+            @children
+        }
+    }
+    FocusScope {
+        focus-on-click: false;
+        changed has-focus => { if (self.has-focus) { root.focus(); } }
+    }
+}
+
+component AskLayer inherits Modal {
+    wide: 430px;
+    cancel => { Ask.answer(false); }
+    enter => { Ask.answer(true); true }
+    if Ask.title != "": Text { text: Ask.title; color: Look.text; font-size: 15px; font-weight: 600; wrap: word-wrap; }
+    if Ask.text != "": Text { text: Ask.text; color: Look.text; wrap: word-wrap; }
+    if Ask.input: TextField {
+        height: 30px;
+        secret: Ask.secret;
+        text <=> Ask.value;
+        init => { self.take-focus(); }
+        accepted => { Ask.answer(true); }
+    }
+    HorizontalLayout {
+        padding-top: 6px;
+        spacing: 8px;
+        alignment: end;
+        GlassButton { text: Ask.yes; kind: Kind.accent; pad: 20px; clicked => { Ask.answer(true); } }
+        if Ask.no != "": GlassButton { text: Ask.no; pad: 16px; clicked => { Ask.answer(false); } }
+    }
+}
+
+component Field inherits VerticalLayout {
+    in property <string> title;
+    in property <string> hint;
+    in-out property <string> text <=> input.text;
+    in property <bool> tall;
+    callback accepted <=> input.accepted;
+    spacing: 3px;
+    if title != "": Label { text: root.title; }
+    public function take-focus() { input.take-focus(); }
+    input := TextField { placeholder: root.hint; multi-line: root.tall; height: root.tall ? 74px : 28px; }
+}
+
+component EditForm inherits Modal {
+    wide: 480px;
+    cancel => { Forms.close(); }
+    enter => { Forms.save(); true }
+    init => { if (!Forms.one) { group.take-focus(); } }
+    Title { text: Forms.title; font-size: 16px; overflow: elide; }
+    if Forms.one: Field { title: @tr("Alias"); hint: @tr("For example: Player 1"); text <=> Forms.alias; init => { self.take-focus(); } accepted => { Forms.save(); } }
+    if Forms.one: Field { title: @tr("Description"); tall: true; text <=> Forms.about; }
+    Label { text: @tr("Group"); }
+    HorizontalLayout {
+        spacing: 7px;
+        group := TextField { horizontal-stretch: 1; text <=> Forms.group; accepted => { Forms.save(); } }
+        if Forms.groups.length > 0: ComboBox {
+            width: 150px;
+            items: Forms.groups;
+            index: -1;
+            placeholder: @tr("Existing groups");
+            picked => { Forms.group = Forms.groups[self.index]; }
+        }
+    }
+    Field { title: @tr("Own game"); hint: @tr("Empty: the game from the “Launch” page"); text <=> Forms.place; accepted => { Forms.save(); } }
+    Field { hint: @tr("Job ID, if you need a specific server"); text <=> Forms.job; accepted => { Forms.save(); } }
+    CheckBox { text: @tr("Restart if it crashes"); checked <=> Forms.watch; partial <=> Forms.watch-partial; }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        GlassButton { text: @tr("Save"); kind: Kind.accent; pad: 18px; clicked => { Forms.save(); } }
+        GlassButton { text: @tr("Cancel"); clicked => { Forms.close(); } }
+    }
+}
+
+component Entry inherits TextField { width: 280px; }
+
+component Act2 inherits GlassButton {
+    in property <AccountDo> do;
+    enabled: !Forms.busy;
+    clicked => { Forms.act(self.do); }
+}
+
+component AccountForm inherits Modal {
+    wide: 660px;
+    tall: 520px;
+    cancel => { Forms.close(); }
+    HorizontalLayout {
+        Title { text: Forms.title; font-size: 16px; overflow: elide; horizontal-stretch: 1; }
+        GlassButton { text: @tr("Close"); clicked => { Forms.close(); } }
+    }
+    HorizontalLayout {
+        spacing: 3px;
+        alignment: start;
+        for name[i] in [@tr("Profile"), @tr("Security"), @tr("Privacy"), @tr("Friends and blocking"), @tr("Website")]: GlassButton {
+            text: name;
+            kind: Forms.tab == i ? Kind.tab-on : Kind.tab;
+            clicked => { Forms.tab = i; }
+        }
+    }
+    if Forms.tab == 0: Scroll {
+        HorizontalLayout {
+            spacing: 14px;
+            alignment: start;
+            Rectangle {
+                width: 120px;
+                height: 120px;
+                border-radius: 10px;
+                background: Look.text.with-alpha(0.07);
+                clip: true;
+                Image { width: 100%; height: 100%; source: Forms.face; image-fit: contain; }
+            }
+            Text { text: Forms.facts; color: Look.text; vertical-alignment: center; }
+        }
+        Line {
+            Entry { placeholder: @tr("New display name"); text <=> Forms.new-name; }
+            Act2 { text: @tr("Change the name"); do: AccountDo.rename; }
+        }
+        Line {
+            Act2 { text: @tr("Update"); do: AccountDo.refresh; }
+            Act2 { text: @tr("Copy the ID"); do: AccountDo.copy-id; }
+        }
+    }
+    if Forms.tab == 1: Scroll {
+        Label { text: @tr("Change the password"); }
+        Line { Entry { placeholder: @tr("Current password"); secret: true; text <=> Forms.password; } }
+        Line { Entry { placeholder: @tr("New password"); secret: true; text <=> Forms.next-password; } }
+        Line { Entry { placeholder: @tr("New password again"); secret: true; text <=> Forms.again; } }
+        Line { Act2 { text: @tr("Change password"); kind: Kind.accent; do: AccountDo.password; } }
+        Section { text: @tr("Change the email"); }
+        Line { Entry { placeholder: @tr("New email"); text <=> Forms.email; } }
+        Line { Entry { placeholder: @tr("Current password"); secret: true; text <=> Forms.email-password; } }
+        Line { Act2 { text: @tr("Change email"); do: AccountDo.email; } }
+        Section { text: @tr("Other devices"); }
+        Line { Act2 { text: @tr("Sign out of all other devices"); do: AccountDo.sign-out; } }
+    }
+    if Forms.tab == 2: Scroll {
+        Line { Act2 { text: @tr("Show the settings"); do: AccountDo.privacy; } }
+        for row[r] in Forms.privacy: Line {
+            Label { width: 270px; text: row.title; overflow: elide; }
+            ComboBox { least: 260px; items: row.options; index: row.index; picked => { Forms.set-privacy(r, self.index); } }
+        }
+    }
+    if Forms.tab == 3: Scroll {
+        Line { Entry { placeholder: @tr("Player username"); text <=> Forms.player; } }
+        Line {
+            Act2 { text: @tr("Add friend"); kind: Kind.accent; do: AccountDo.friend; }
+            Act2 { text: @tr("Accept request"); do: AccountDo.accept; }
+        }
+        Line {
+            Act2 { text: @tr("Block"); do: AccountDo.block; }
+            Act2 { text: @tr("Unblock"); do: AccountDo.unblock; }
+        }
+        Hint { text: @tr("For “Join a player” to work, your accounts must be friends with each other."); }
+    }
+    if Forms.tab == 4: Scroll {
+        Label { text: @tr("Open a Roblox page as this account:"); }
+        for name[i] in Forms.sites: Line { GlassButton { text: name; clicked => { Forms.site(i); } } }
+    }
+}
+
+component CompareForm inherits Modal {
+    wide: 740px;
+    tall: 440px;
+    cancel => { Forms.close(); }
+    enter => { Forms.close(); true }
+    HorizontalLayout {
+        Title { text: @tr("Account comparison"); font-size: 16px; horizontal-stretch: 1; }
+        GlassButton { text: @tr("Close"); clicked => { Forms.close(); } }
+    }
+    Table {
+        columns: [{ title: @tr("Account"), width: 170px }, { title: @tr("Status"), width: 130px }, { title: @tr("Created"), width: 100px }, { title: @tr("Age, days"), width: 90px }, { title: @tr("count" => "Friends"), width: 80px }, { title: "Robux", width: 90px }];
+        rows: Forms.rows;
+    }
+    Label { text: Forms.total; }
+}
+
+component ThemeForm inherits Modal {
+    wide: 560px;
+    cancel => { Forms.close(); }
+    enter => { Forms.save(); true }
+    Title { text: @tr("Colors"); font-size: 16px; }
+    for name[i] in [@tr("Background"), @tr("Fields and lists"), @tr("Buttons"), @tr("Text"), @tr("Main button")]: HorizontalLayout {
+        spacing: 12px;
+        alignment: start;
+        Rectangle {
+            width: 60px;
+            height: 26px;
+            border-radius: 6px;
+            border-width: 1px;
+            border-color: Look.text.with-alpha(0.45);
+            background: Forms.colors[i];
+            TouchArea { mouse-cursor: MouseCursor.pointer; clicked => { Forms.pick-color(i); } }
+        }
+        Label { text: name; }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        GlassButton { text: @tr("Save"); kind: Kind.accent; pad: 18px; clicked => { Forms.save(); } }
+        GlassButton { text: @tr("Cancel"); clicked => { Forms.close(); } }
+    }
+}
+
+export component Main inherits Window {
+    in property <string> caption;
+    title: caption;
+    min-width: 1000px;
+    min-height: 540px;
+    preferred-width: 1240px;
+    preferred-height: 800px;
+    default-font-family: "Segoe UI";
+    default-font-size: 12px;
+    background: Look.window;
+    init => { Kit.room = self.height; }
+    changed height => { Kit.room = self.height; }
+
+    /// Забирає клавіатуру з поля, у якому друкували.
+    public function drop-focus() { ground.focus(); }
+
+    // Клік по порожньому місцю теж завершує введення в полі.
+    ground := FocusScope { }
+
+    // Закрилося меню чи питання: стрілки знову ходять списком акаунтів.
+    property <bool> covered: Live.menu-open || Ask.open || Forms.open != Form.none;
+    changed covered => { if (!self.covered) { left.take-focus(); } }
+
+    VerticalLayout {
+        padding: 10px;
+        padding-top: 5px;
+        spacing: 5px;
+        Header { }
+        HorizontalLayout {
+            spacing: 9px;
+            left := Left { width: 402px; }
+            Right { horizontal-stretch: 1; }
+        }
+    }
+
+    if Forms.open == Form.edit: EditForm { width: 100%; height: 100%; }
+    if Forms.open == Form.account: AccountForm { width: 100%; height: 100%; }
+    if Forms.open == Form.compare: CompareForm { width: 100%; height: 100%; }
+    if Forms.open == Form.theme: ThemeForm { width: 100%; height: 100%; }
+    if Live.menu-open: MenuLayer { width: 100%; height: 100%; }
+    if Ask.open && !Ask.odd: AskLayer { width: 100%; height: 100%; }
+    if Ask.open && Ask.odd: AskLayer { width: 100%; height: 100%; }
+}
+
+/// Макроси окремо, поверх гри.
+export component MacroWindow inherits Window {
+    title: @tr("Macros");
+    preferred-width: 420px;
+    preferred-height: 300px;
+    min-width: 330px;
+    min-height: 200px;
+    always-on-top: true;
+    default-font-family: "Segoe UI";
+    default-font-size: 12px;
+    background: Look.window;
+    init => { Kit.room = self.height; }
+    changed height => { Kit.room = self.height; }
+    VerticalLayout {
+        padding: 10px;
+        MacrosPage { small: true; }
+    }
+}

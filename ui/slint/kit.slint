@@ -1,0 +1,1178 @@
+// Деталі, з яких складено вікно: скло, кнопки, поля, списки, меню.
+// Кольори задає програма через Look, тому тема змінюється одразу всюди.
+
+export global Look {
+    in property <color> back: #0A0A0B;
+    in property <color> field: #161618;
+    in property <color> button: #4C4C52;
+    in property <color> text: #F4F4F5;
+    in property <color> accent: #F4F4F5;
+    in property <color> on-accent: #141418;
+    in property <bool> light;
+    /// Рівний фон, без відблиску.
+    in property <bool> plain;
+    in property <string> version;
+
+    out property <color> muted: text.mix(back, 0.60);
+    out property <color> section: accent.mix(text, 0.75);
+    out property <color> good: light ? #18783E : #8CE0A8;
+    out property <color> warn: light ? #965400 : #EEC480;
+    out property <color> danger: light ? #B42332 : #FF8E8E;
+    out property <color> header: back.darker(0.14);
+    out property <color> rim: text.with-alpha(light ? 0.22 : 0.18);
+    out property <color> soft-rim: text.with-alpha(0.10);
+
+    // Аркуш поверх вікна: крізь нього видно той самий відблиск, але спокійніший, щоб текст легко читався.
+    out property <color> sheet: light ? #ffffff70 : back.mix(text, 0.87).with-alpha(0.50);
+    out property <color> card: light ? #ffffff70 : text.with-alpha(0.055);
+    // Те, що відкривається поверх усього: меню та вікна з питаннями.
+    out property <color> top: light ? field.mix(back, 0.8) : field.mix(text, 0.96);
+
+    /// Кольори ліній на графіках: їх розрізняють і люди, які погано бачать червоне чи зелене.
+    pure public function series(slot: int) -> color {
+        return slot == 0 ? (light ? #257de0 : #338ced) : slot == 1 ? (light ? #f47230 : #e76624)
+            : slot == 2 ? (light ? #00b894 : #00a888) : slot == 3 ? (light ? #f2a600 : #d28e05)
+            : slot == 4 ? (light ? #ee7fac : #e24d8b) : slot == 5 ? (light ? #008a17 : #0aac23)
+            : slot == 6 ? (light ? #6a4ce2 : #9887ef) : slot == 7 ? (light ? #ec4647 : #eb6263) : muted;
+    }
+
+    pure function sheen(strength: float) -> color {
+        return text.mix(back, light ? strength * 0.5 : strength);
+    }
+    out property <brush> window: plain ? back : @linear-gradient(126deg, sheen(0.15) 0%, sheen(0.05) 16%, sheen(0.13) 30%, sheen(0.04) 34%, sheen(0) 56%, sheen(0.09) 78%, sheen(0.02) 100%);
+}
+
+/// Те, що простіше порахувати в програмі, ніж в інтерфейсі.
+export global Kit {
+    /// Висота вікна: списки біля нижнього краю відкриваються вгору.
+    in-out property <length> room: 100000px;
+    /// Чим відділяють десяті: 1.5 англійською, 1,5 рештою мов.
+    out property <string> point: @tr("decimal separator" => ".");
+    /// Надруковане число. Якщо це не число, повертає те, що було.
+    pure callback number(text: string, before: float) -> float;
+    number(text, before) => { return text.is-float() ? text.to-float() : before; }
+}
+
+export enum Kind { plain, accent, danger, tab, tab-on }
+
+// ---------- Написи ----------
+
+export component Label inherits Text {
+    color: Look.text;
+    vertical-alignment: center;
+}
+
+export component Title inherits Text {
+    color: Look.text;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+export component Section inherits VerticalLayout {
+    in property <string> text;
+    padding-top: 14px;
+    padding-bottom: 2px;
+    Text {
+        text: root.text;
+        color: Look.section;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+export component Hint inherits Text {
+    color: Look.muted;
+    wrap: word-wrap;
+}
+
+// ---------- Кнопки ----------
+
+export component GlassButton inherits Rectangle {
+    in property <string> text;
+    in property <Kind> kind;
+    in property <bool> enabled: true;
+    in property <length> pad: 12px;
+    callback clicked();
+
+    property <bool> tab: kind == Kind.tab || kind == Kind.tab-on;
+    property <bool> down: touch.pressed || keys.held;
+    property <float> alpha: !enabled ? 0.16 : tab ? (kind == Kind.tab-on ? 0.47 : touch.has-hover ? 0.24 : 0) : down ? 0.67 : touch.has-hover ? 0.59 : 0.38;
+
+    min-width: label.preferred-width + 2 * pad;
+    preferred-width: self.min-width;
+    height: 30px;
+    horizontal-stretch: 0;
+    border-radius: 8px;
+    border-width: tab && kind != Kind.tab-on ? 0px : 1px;
+    border-color: keys.has-focus && keys.by-keyboard ? Look.text : Look.rim;
+    background: kind != Kind.accent ? Look.button.with-alpha(alpha)
+        : !enabled ? Look.accent.with-alpha(0.35)
+        : Look.accent.mix(Look.back, down ? 0.75 : touch.has-hover ? 0.88 : 1);
+
+    label := Text {
+        width: 100%;
+        text: root.text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        overflow: elide;
+        color: !root.enabled || (root.tab && root.kind != Kind.tab-on && !touch.has-hover) ? Look.muted
+            : root.kind == Kind.accent ? Look.on-accent : root.kind == Kind.danger ? Look.danger : Look.text;
+    }
+
+    keys := FocusScope {
+        property <bool> held;
+        property <bool> by-keyboard;
+        enabled: root.enabled;
+        focus-on-click: false;
+        focus-gained(reason) => { self.by-keyboard = reason == FocusReason.tab-navigation; }
+        focus-lost(reason) => { self.held = false; }
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                self.held = true;
+                self.by-keyboard = true;
+                return accept;
+            }
+            reject
+        }
+        key-released(event) => {
+            if (self.held && (event.text == " " || event.text == Key.Return)) {
+                self.held = false;
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        pointer-event(event) => { if (event.kind == PointerEventKind.down) { keys.focus(); } }
+        clicked => { root.clicked(); }
+    }
+}
+
+// ---------- Галочки ----------
+
+/// Показує, де зараз клавіатура.
+component Ring inherits Rectangle {
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: Look.text.with-alpha(0.55);
+}
+
+component Tick inherits Path {
+    viewbox-width: 16;
+    viewbox-height: 16;
+    stroke: Look.on-accent;
+    stroke-width: 2px;
+    fill: transparent;
+    MoveTo { x: 4; y: 8.3; }
+    LineTo { x: 7; y: 11.2; }
+    LineTo { x: 12; y: 5.2; }
+}
+
+export component CheckBox inherits Rectangle {
+    in property <string> text;
+    in-out property <bool> checked;
+    /// Частина вибраного має галочку, частина ні.
+    in-out property <bool> partial;
+    in property <bool> enabled: true;
+    callback toggled();
+
+    function toggle() {
+        checked = partial || !checked;
+        partial = false;
+        toggled();
+    }
+
+    min-width: 24px + label.preferred-width + 4px;
+    preferred-width: self.min-width;
+    height: 28px;
+    horizontal-stretch: 0;
+
+    box := Rectangle {
+        x: 0px;
+        y: (parent.height - self.height) / 2;
+        width: 17px;
+        height: 17px;
+        border-radius: 5px;
+        border-width: 1px;
+        border-color: root.checked || root.partial ? Look.accent : touch.has-hover ? Look.text : Look.muted;
+        background: root.checked && !root.partial ? Look.accent : Look.back.with-alpha(0.25);
+        if root.checked && !root.partial: Tick { width: 16px; height: 16px; }
+        if root.partial: Rectangle { x: 4px; y: 7px; width: 9px; height: 3px; border-radius: 1px; background: Look.accent; }
+    }
+
+    label := Text {
+        x: 24px;
+        width: parent.width - 24px;
+        height: 100%;
+        text: root.text;
+        color: root.enabled ? Look.text : Look.muted;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    if keys.has-focus && keys.by-keyboard: Ring { x: -4px; width: parent.width + 6px; }
+
+    keys := FocusScope {
+        property <bool> by-keyboard;
+        enabled: root.enabled;
+        focus-on-click: false;
+        focus-gained(reason) => { self.by-keyboard = reason == FocusReason.tab-navigation; }
+        key-pressed(event) => {
+            if (event.text == " ") {
+                root.toggle();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        pointer-event(event) => { if (event.kind == PointerEventKind.down) { keys.focus(); } }
+        clicked => { root.toggle(); }
+    }
+}
+
+export component Radio inherits Rectangle {
+    in property <string> text;
+    in property <bool> checked;
+    callback clicked();
+
+    min-width: 24px + label.preferred-width + 4px;
+    preferred-width: self.min-width;
+    height: 26px;
+    horizontal-stretch: 0;
+
+    Rectangle {
+        x: 0px;
+        y: (parent.height - self.height) / 2;
+        width: 17px;
+        height: 17px;
+        border-radius: 8.5px;
+        border-width: 1px;
+        border-color: root.checked ? Look.accent : touch.has-hover ? Look.text : Look.muted;
+        background: Look.back.with-alpha(0.25);
+        if root.checked: Rectangle { width: 9px; height: 9px; border-radius: 4.5px; background: Look.accent; }
+    }
+
+    label := Text {
+        x: 24px;
+        height: 100%;
+        text: root.text;
+        color: Look.text;
+        vertical-alignment: center;
+    }
+    if keys.has-focus && keys.by-keyboard: Ring { x: -4px; width: parent.width + 6px; }
+
+    keys := FocusScope {
+        property <bool> by-keyboard;
+        focus-on-click: false;
+        focus-gained(reason) => { self.by-keyboard = reason == FocusReason.tab-navigation; }
+        key-pressed(event) => {
+            if (event.text == " ") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        pointer-event(event) => { if (event.kind == PointerEventKind.down) { keys.focus(); } }
+        clicked => { root.clicked(); }
+    }
+}
+
+// ---------- Меню ----------
+
+export struct MenuItem {
+    text: string,
+    enabled: bool,
+    /// Лінія між пунктами.
+    line: bool,
+    /// Відкриває ще одне меню збоку.
+    more: bool,
+    danger: bool,
+}
+
+export component MenuPanel inherits Rectangle {
+    in property <[MenuItem]> items;
+    in property <int> current: -1;
+    callback chosen(int);
+    callback entered(int, length);
+
+    width: list.preferred-width;
+    height: list.preferred-height;
+    background: Look.top;
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: Look.rim;
+
+    // Меню не має закриватися від кліку повз пункт.
+    TouchArea { }
+
+    list := VerticalLayout {
+        padding: 5px;
+        for item[i] in root.items: Rectangle {
+            height: item.line ? 9px : 28px;
+            border-radius: 6px;
+            background: !item.line && item.enabled && (touch.has-hover || root.current == i) ? Look.text.with-alpha(0.14) : transparent;
+            if item.line: Rectangle { x: 6px; y: 4px; width: parent.width - 12px; height: 1px; background: Look.soft-rim; }
+            // Без «if»: інакше ширина меню не врахувала б тексту.
+            HorizontalLayout {
+                visible: !item.line;
+                padding-left: 12px;
+                padding-right: 12px;
+                spacing: 18px;
+                Text {
+                    text: item.text;
+                    color: !item.enabled ? Look.muted.with-alpha(0.6) : item.danger ? Look.danger : Look.text;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                if item.more: Text { text: "›"; color: Look.text; vertical-alignment: center; }
+            }
+            touch := TouchArea {
+                enabled: !item.line && item.enabled;
+                clicked => { root.chosen(i); }
+                changed has-hover => {
+                    if (self.has-hover) { root.entered(i, parent.y); }
+                }
+            }
+        }
+    }
+}
+
+// ---------- Поля ----------
+
+export component TextField inherits Rectangle {
+    in-out property <string> text <=> input.text;
+    in property <string> placeholder;
+    in property <bool> secret;
+    in property <bool> enabled: true;
+    in property <bool> multi-line;
+    out property <bool> focused: input.has-focus;
+    property <length> menu-x;
+    property <length> menu-y;
+    callback edited(string);
+    callback accepted();
+    callback left();
+
+    public function take-focus() {
+        input.focus();
+        input.select-all();
+    }
+
+    preferred-width: 220px;
+    min-width: 60px;
+    height: 28px;
+    horizontal-stretch: 0;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: input.has-focus ? Look.text.with-alpha(0.55) : Look.rim;
+    background: Look.field.with-alpha(root.enabled ? 1 : 0.5);
+    clip: true;
+    forward-focus: input;
+
+    if root.text == "" && input.preedit-text == "": Text {
+        x: 8px;
+        y: root.multi-line ? 5px : 0px;
+        width: parent.width - 16px;
+        height: root.multi-line ? self.preferred-height : parent.height;
+        text: root.placeholder;
+        color: Look.muted.with-alpha(0.85);
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    // Права кнопка відкриває меню, а ліва дістається самому полю.
+    TouchArea {
+        mouse-cursor: MouseCursor.text;
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                input.focus();
+                if (event.button == PointerEventButton.right) {
+                    root.menu-x = self.mouse-x;
+                    root.menu-y = self.mouse-y;
+                    menu.show();
+                }
+            }
+        }
+        area := Rectangle {
+            x: 8px;
+            width: parent.width - 16px;
+            clip: true;
+            input := TextInput {
+                property <length> shift;
+                x: root.multi-line ? 0px : min(0px, max(parent.width - self.width - self.text-cursor-width, self.shift));
+                y: root.multi-line ? 5px : 0px;
+                width: root.multi-line ? parent.width : max(parent.width - self.text-cursor-width, self.preferred-width);
+                height: root.multi-line ? parent.height - 10px : parent.height;
+                enabled: root.enabled;
+                single-line: !root.multi-line;
+                wrap: root.multi-line ? word-wrap : no-wrap;
+                vertical-alignment: root.multi-line ? top : center;
+                color: Look.text;
+                selection-background-color: Look.accent.with-alpha(0.85);
+                selection-foreground-color: Look.on-accent;
+                input-type: root.secret ? InputType.password : InputType.text;
+                cursor-position-changed(at) => {
+                    if (at.x + self.shift < 0px) {
+                        self.shift = -at.x;
+                    } else if (at.x + self.shift > parent.width - self.text-cursor-width) {
+                        self.shift = parent.width - at.x - self.text-cursor-width;
+                    }
+                }
+                edited => { root.edited(self.text); }
+                accepted => { root.accepted(); }
+                changed has-focus => {
+                    if (!self.has-focus) { root.left(); }
+                }
+            }
+        }
+    }
+
+    menu := PopupWindow {
+        x: root.menu-x;
+        y: root.menu-y;
+        width: panel.width;
+        height: panel.height;
+        panel := MenuPanel {
+            items: [
+                { text: @tr("Cut"), enabled: !root.secret && input.has-selection },
+                { text: @tr("Copy"), enabled: !root.secret && input.has-selection },
+                { text: @tr("Paste"), enabled: root.enabled },
+                { text: @tr("Select all"), enabled: root.text != "" },
+            ];
+            chosen(i) => {
+                if (i == 0) { input.cut(); }
+                if (i == 1) { input.copy(); }
+                if (i == 2) { input.paste(); }
+                if (i == 3) { input.select-all(); }
+                menu.close();
+            }
+        }
+    }
+}
+
+component Arrow inherits TouchArea {
+    in property <bool> up;
+    width: 17px;
+    height: 12px;
+    Path {
+        x: 4.5px;
+        y: 4px;
+        width: 8px;
+        height: 4px;
+        viewbox-width: 8;
+        viewbox-height: 4;
+        fill: transparent;
+        stroke: root.has-hover ? Look.text : Look.muted;
+        stroke-width: 1.4px;
+        MoveTo { x: 0.5; y: root.up ? 3.5 : 0.5; }
+        LineTo { x: 4; y: root.up ? 0.5 : 3.5; }
+        LineTo { x: 7.5; y: root.up ? 3.5 : 0.5; }
+    }
+}
+
+export component NumberBox inherits Rectangle {
+    in-out property <int> value;
+    in property <int> minimum;
+    in property <int> maximum: 100;
+    in property <int> step: 1;
+    /// 10: число показане з одним знаком після коми, а зберігається помножене на десять.
+    in property <int> scale: 1;
+    callback edited();
+
+    pure function shown(v: int) -> string {
+        return scale == 1 ? "\{v}" : "\{floor(v / scale)}\{Kit.point}\{mod(v, scale)}";
+    }
+    property <string> look: shown(value);
+    function set-to(v: int) {
+        if (max(minimum, min(maximum, v)) != value) {
+            value = max(minimum, min(maximum, v));
+            edited();
+        }
+        input.text = shown(value);
+    }
+    function finish() {
+        set-to(round(Kit.number(input.text, value / scale) * scale));
+    }
+
+    width: 72px;
+    height: 28px;
+    horizontal-stretch: 0;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: input.has-focus ? Look.text.with-alpha(0.55) : Look.rim;
+    background: Look.field;
+    forward-focus: input;
+
+    init => { input.text = shown(value); }
+    changed look => { if (!input.has-focus) { input.text = root.look; } }
+
+    TouchArea {
+        mouse-cursor: MouseCursor.text;
+        clicked => { input.focus(); }
+        // Прокручування сторінки не має змінювати числа, над якими проїхала мишка.
+        scroll-event(event) => {
+            if (input.has-focus && event.delta-y != 0) {
+                set-to(root.value + (event.delta-y > 0 ? root.step : -root.step));
+                return accept;
+            }
+            reject
+        }
+    }
+
+    input := TextInput {
+        x: 8px;
+        width: parent.width - 28px;
+        height: 100%;
+        vertical-alignment: center;
+        single-line: true;
+        input-type: root.scale == 1 ? InputType.decimal : InputType.text;
+        color: Look.text;
+        selection-background-color: Look.accent.with-alpha(0.85);
+        selection-foreground-color: Look.on-accent;
+        accepted => {
+            root.finish();
+            self.select-all();
+        }
+        changed has-focus => {
+            if (self.has-focus) { self.select-all(); } else { root.finish(); }
+        }
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow || event.text == Key.DownArrow) {
+                root.finish();
+                root.set-to(root.value + (event.text == Key.UpArrow ? root.step : -root.step));
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Arrow {
+        x: parent.width - 19px;
+        y: 2px;
+        up: true;
+        clicked => { root.finish(); root.set-to(root.value + root.step); }
+    }
+    Arrow {
+        x: parent.width - 19px;
+        y: 14px;
+        clicked => { root.finish(); root.set-to(root.value - root.step); }
+    }
+}
+
+// ---------- Прокручування ----------
+
+export component ScrollBar inherits Rectangle {
+    in property <length> maximum;
+    in property <length> page;
+    in-out property <length> value;
+
+    width: 10px;
+    visible: maximum > 0.5px;
+
+    handle := Rectangle {
+        x: 2px;
+        width: 6px;
+        height: max(28px, root.height * (root.page / max(1px, root.maximum + root.page)));
+        y: root.maximum <= 0px ? 0px : (root.height - self.height) * (-root.value / root.maximum);
+        border-radius: 3px;
+        background: Look.text.with-alpha(touch.pressed ? 0.60 : touch.has-hover ? 0.45 : 0.28);
+    }
+
+    touch := TouchArea {
+        property <length> grabbed;
+        property <length> from;
+        function go(to: length) { root.value = -max(0px, min(root.maximum, to)); }
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && event.button == PointerEventButton.left) {
+                // Клік повз повзунок одразу переносить його під мишку.
+                if (self.mouse-y < handle.y || self.mouse-y > handle.y + handle.height) {
+                    go((self.mouse-y - handle.height / 2) / max(1px, root.height - handle.height) * root.maximum);
+                }
+                self.grabbed = self.mouse-y;
+                self.from = -root.value;
+            }
+        }
+        moved => {
+            if (self.pressed) {
+                go(self.from + (self.mouse-y - self.grabbed) / max(1px, root.height - handle.height) * root.maximum);
+            }
+        }
+        scroll-event(event) => {
+            go(-root.value - event.delta-y);
+            accept
+        }
+    }
+}
+
+/// Довгий список: малює лише рядки, які видно.
+export component ListView inherits Rectangle {
+    in-out property <length> content-x <=> flick.content-x;
+    in-out property <length> content-y <=> flick.content-y;
+    in-out property <length> content-width <=> flick.content-width;
+    in-out property <length> content-height <=> flick.content-height;
+    out property <length> visible-width <=> flick.width;
+    out property <length> visible-height <=> flick.height;
+    out property <bool> overflows: flick.content-height > flick.height + 0.5px;
+
+    public function show-row(top: length, size: length) {
+        if (-flick.content-y > top) {
+            flick.content-y = -top;
+        } else if (-flick.content-y + flick.height < top + size) {
+            flick.content-y = flick.height - top - size;
+        }
+    }
+
+    clip: true;
+    flick := Flickable {
+        width: parent.width - (root.overflows ? 11px : 0px);
+        height: parent.height;
+        mouse-drag-pan-enabled: false;
+        @children
+    }
+    ScrollBar {
+        x: parent.width - self.width;
+        height: parent.height;
+        maximum: flick.content-height - flick.height;
+        page: flick.height;
+        value <=> flick.content-y;
+    }
+}
+
+/// Сторінка, яка прокручується, коли не вміщається.
+export component Scroll inherits Rectangle {
+    in property <length> gap: 6px;
+    clip: true;
+    vertical-stretch: 1;
+    horizontal-stretch: 1;
+    min-height: 40px;
+    flick := Flickable {
+        width: parent.width;
+        height: parent.height;
+        mouse-drag-pan-enabled: false;
+        content-width: self.width;
+        content-height: max(self.height, body.preferred-height);
+        body := VerticalLayout {
+            width: flick.width - 14px;
+            alignment: start;
+            spacing: root.gap;
+            @children
+        }
+    }
+    ScrollBar {
+        x: parent.width - self.width;
+        height: parent.height;
+        maximum: flick.content-height - flick.height;
+        page: flick.height;
+        value <=> flick.content-y;
+    }
+}
+
+/// Текст, який можна лише читати й копіювати. Нове з'являється знизу.
+export component TextBox inherits Rectangle {
+    in property <string> text;
+    in property <bool> follow;
+
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: Look.rim;
+    background: Look.field.with-alpha(0.92);
+    clip: true;
+
+    flick := Flickable {
+        x: 9px;
+        y: 5px;
+        width: parent.width - 24px;
+        height: parent.height - 10px;
+        mouse-drag-pan-enabled: false;
+        content-width: self.width;
+        content-height: max(self.height, input.preferred-height);
+        input := TextInput {
+            width: flick.width;
+            height: max(flick.height, self.preferred-height);
+            text: root.text;
+            read-only: true;
+            single-line: false;
+            wrap: word-wrap;
+            color: Look.text;
+            selection-background-color: Look.accent.with-alpha(0.85);
+            selection-foreground-color: Look.on-accent;
+        }
+    }
+    changed text => {
+        if (root.follow) { flick.content-y = min(0px, flick.height - flick.content-height); }
+    }
+    ScrollBar {
+        x: parent.width - self.width - 2px;
+        y: 4px;
+        height: parent.height - 8px;
+        maximum: flick.content-height - flick.height;
+        page: flick.height;
+        value <=> flick.content-y;
+    }
+}
+
+// ---------- Теми ----------
+
+export struct Swatch { title: string, back: color, field: color, text: color, accent: color, plain: bool }
+
+/// Квадратики в кольорах самих тем. Назву видно зверху: вибраної теми або тієї, на яку показує миша.
+export component Swatches inherits VerticalLayout {
+    in property <string> title;
+    in property <[Swatch]> items;
+    in-out property <int> index;
+    callback picked();
+    out property <string> name: over >= 0 ? items[over].title : items[index].title;
+
+    property <int> over: -1;
+    function pick(i: int) {
+        if (i >= 0 && i < items.length && i != index) {
+            index = i;
+            picked();
+        }
+    }
+
+    spacing: 5px;
+    Label {
+        text: root.title;
+        keys := FocusScope {
+            property <bool> by-keyboard;
+            focus-on-click: false;
+            focus-gained(reason) => { self.by-keyboard = reason == FocusReason.tab-navigation; }
+            key-pressed(event) => {
+                if (event.text == Key.LeftArrow || event.text == Key.UpArrow) { self.by-keyboard = true; root.pick(root.index - 1); return accept; }
+                if (event.text == Key.RightArrow || event.text == Key.DownArrow) { self.by-keyboard = true; root.pick(root.index + 1); return accept; }
+                reject
+            }
+        }
+    }
+    FlexboxLayout {
+        spacing: 4px;
+        cross-axis-alignment: center;
+        for item[i] in root.items: Rectangle {
+            property <bool> on: i == root.index;
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            border-width: on ? (keys.has-focus && keys.by-keyboard ? 3px : 2px) : 0px;
+            border-color: Look.text;
+            accessible-role: button;
+            accessible-label: item.title;
+            Rectangle {
+                x: 4px;
+                y: 4px;
+                width: 40px;
+                height: 40px;
+                border-radius: 7px;
+                border-width: 1px;
+                border-color: touch.has-hover ? Look.text.with-alpha(0.7) : Look.text.with-alpha(0.3);
+                background: item.plain ? item.back : @linear-gradient(126deg, item.text.mix(item.back, 0.24) 0%, item.text.mix(item.back, 0.06) 45%, item.text.mix(item.back, 0.2) 60%, item.back 62%);
+                Rectangle { x: 7px; y: 8px; width: 26px; height: 10px; border-radius: 3px; background: item.field; border-width: 1px; border-color: item.text.with-alpha(0.25); }
+                Rectangle { x: 7px; y: 23px; width: 13px; height: 9px; border-radius: 3px; background: item.accent; }
+                Rectangle { x: 23px; y: 26px; width: 10px; height: 3px; border-radius: 1px; background: item.text; }
+            }
+            touch := TouchArea {
+                mouse-cursor: MouseCursor.pointer;
+                changed has-hover => { root.over = self.has-hover ? i : root.over == i ? -1 : root.over; }
+                clicked => { keys.focus(); root.pick(i); }
+            }
+        }
+        @children
+    }
+}
+
+// ---------- Вибір зі списку ----------
+
+export component ComboBox inherits Rectangle {
+    in property <[string]> items;
+    in-out property <int> index;
+    in property <string> placeholder;
+    in property <bool> enabled: true;
+    callback picked();
+
+    property <length> tall: 27px;
+    property <length> drop: min(root.items.length, 12) * root.tall + 10px;
+    function pick(i: int) {
+        if (i >= 0 && i < items.length && i != index) {
+            index = i;
+            picked();
+        }
+    }
+
+    /// Найвужчий вигляд. Якщо пункти довші (мови різні), список стає ширшим сам.
+    in property <length> least: 60px;
+    preferred-width: max(root.least, min(420px, names.preferred-width + 38px));
+    min-width: min(root.least, 60px);
+    height: 28px;
+    horizontal-stretch: 0;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: keys.has-focus ? Look.text.with-alpha(0.55) : touch.has-hover ? Look.text.with-alpha(0.32) : Look.rim;
+    background: Look.field;
+
+    // Невидимі пункти: за ними видно, скільки місця треба найдовшому.
+    names := VerticalLayout {
+        visible: false;
+        height: 0px;
+        for item in root.items: Text { text: item; }
+    }
+
+    Text {
+        x: 9px;
+        width: parent.width - 34px;
+        height: 100%;
+        text: root.index >= 0 && root.index < root.items.length ? root.items[root.index] : root.placeholder;
+        color: Look.text;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    Path {
+        x: parent.width - 19px;
+        y: 12px;
+        width: 9px;
+        height: 5px;
+        viewbox-width: 9;
+        viewbox-height: 5;
+        fill: transparent;
+        stroke: Look.muted;
+        stroke-width: 1.5px;
+        MoveTo { x: 0.7; y: 0.7; }
+        LineTo { x: 4.5; y: 4.3; }
+        LineTo { x: 8.3; y: 0.7; }
+    }
+
+    keys := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) { root.pick(root.index - 1); return accept; }
+            if (event.text == Key.DownArrow) { root.pick(root.index + 1); return accept; }
+            if (event.text == " " || event.text == Key.Return) { list.show(); return accept; }
+            reject
+        }
+    }
+    touch := TouchArea {
+        enabled: root.enabled;
+        clicked => {
+            keys.focus();
+            list.show();
+        }
+    }
+
+    list := PopupWindow {
+        x: 0px;
+        y: root.absolute-position.y + root.height + 3px + root.drop > Kit.room && root.absolute-position.y > root.drop + 3px
+            ? -root.drop - 3px : root.height + 3px;
+        width: max(root.width, 90px);
+        height: root.drop;
+        // Поки список відкритий, клавіатура належить йому.
+        choice := FocusScope {
+            property <int> at: root.index;
+            function go(to: int) {
+                self.at = max(0, min(root.items.length - 1, to));
+                rows.show-row(self.at * root.tall, root.tall);
+            }
+            init => { self.focus(); }
+            key-pressed(event) => {
+                if (event.text == Key.UpArrow) { go(self.at - 1); return accept; }
+                if (event.text == Key.DownArrow) { go(self.at + 1); return accept; }
+                if (event.text == Key.Home) { go(0); return accept; }
+                if (event.text == Key.End) { go(root.items.length - 1); return accept; }
+                if (event.text == " " || event.text == Key.Return) {
+                    root.pick(self.at);
+                    list.close();
+                    return accept;
+                }
+                reject
+            }
+            Rectangle {
+                background: Look.top;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Look.rim;
+                rows := ListView {
+                    x: 5px;
+                    y: 5px;
+                    width: parent.width - 10px;
+                    height: parent.height - 10px;
+                    init => { self.show-row(max(0, root.index - 5) * root.tall, 11 * root.tall); }
+                    for item[i] in root.items: Rectangle {
+                        height: root.tall;
+                        border-radius: 5px;
+                        background: over.has-hover || i == choice.at ? Look.text.with-alpha(0.16) : i == root.index ? Look.text.with-alpha(0.08) : transparent;
+                        Text {
+                            x: 8px;
+                            width: parent.width - 12px;
+                            height: 100%;
+                            text: item;
+                            color: Look.text;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                        over := TouchArea {
+                            changed has-hover => { if (self.has-hover) { choice.at = i; } }
+                            clicked => {
+                                root.pick(i);
+                                list.close();
+                            }
+                        }
+                    }
+                }
+        }
+        }
+    }
+}
+
+// ---------- Таблиці ----------
+
+export struct TableRow {
+    a: string,
+    b: string,
+    c: string,
+    d: string,
+    e: string,
+    f: string,
+    on: bool,
+}
+
+export struct Column {
+    title: string,
+    width: length,
+}
+
+export component Table inherits Rectangle {
+    in property <[Column]> columns;
+    in property <[TableRow]> rows;
+    in property <string> empty;
+    callback pressed(row: int, control: bool, shift: bool);
+    callback opened(row: int);
+    /// Стрілки: повертає рядок, який треба показати, або -1.
+    callback moved(step: int) -> int;
+
+    pure function cell(row: TableRow, i: int) -> string {
+        return i == 0 ? row.a : i == 1 ? row.b : i == 2 ? row.c : i == 3 ? row.d : i == 4 ? row.e : row.f;
+    }
+
+    min-height: 90px;
+    min-width: 200px;
+    vertical-stretch: 1;
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: keys.has-focus ? Look.text.with-alpha(0.35) : Look.rim;
+    background: Look.field.with-alpha(0.92);
+    clip: true;
+
+    Rectangle {
+        x: 1px;
+        y: 1px;
+        width: parent.width - 2px;
+        height: 27px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        background: Look.header;
+        HorizontalLayout {
+            padding-left: 4px;
+            padding-right: 12px;
+            for column[i] in root.columns: Rectangle {
+                min-width: column.width;
+                max-width: i == root.columns.length - 1 ? 9999px : column.width;
+                Text {
+                    x: 7px;
+                    width: parent.width - 10px;
+                    height: 100%;
+                    text: column.title;
+                    color: Look.muted;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+            }
+        }
+    }
+
+    keys := FocusScope {
+        y: 28px;
+        height: parent.height - 29px;
+        focus-on-click: true;
+        function show(row: int) {
+            if (row >= 0) { list.show-row(row * 26px, 26px); }
+        }
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) { show(root.moved(-1)); return accept; }
+            if (event.text == Key.DownArrow) { show(root.moved(1)); return accept; }
+            if (event.text == "a" && event.modifiers.control) { root.moved(0); return accept; }
+            reject
+        }
+
+        list := ListView {
+            x: 4px;
+            width: parent.width - 6px;
+            height: 100%;
+            for row[r] in root.rows: Rectangle {
+                height: 26px;
+                border-radius: 5px;
+                background: row.on ? Look.accent.with-alpha(Look.light ? 0.16 : 0.24) : touch.has-hover ? Look.text.with-alpha(0.07) : transparent;
+                HorizontalLayout {
+                    for column[i] in root.columns: Rectangle {
+                        min-width: column.width;
+                        max-width: i == root.columns.length - 1 ? 9999px : column.width;
+                        Text {
+                            x: 7px;
+                            width: parent.width - 10px;
+                            height: 100%;
+                            text: root.cell(row, i);
+                            color: Look.text;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                }
+                touch := TouchArea {
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            keys.focus();
+                            root.pressed(r, event.modifiers.control, event.modifiers.shift);
+                        }
+                    }
+                    double-clicked => { root.opened(r); }
+                }
+            }
+        }
+        if root.rows.length == 0 && root.empty != "": Text {
+            width: parent.width - 40px;
+            text: root.empty;
+            color: Look.muted;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            wrap: word-wrap;
+        }
+    }
+}
+
+export struct Tile {
+    title: string,
+    note: string,
+    picture: image,
+    on: bool,
+}
+
+/// Плитка з картинками.
+export component Tiles inherits Rectangle {
+    in property <[Tile]> tiles;
+    in property <string> empty;
+    callback pressed(int);
+    callback opened(int);
+
+    property <length> cell: 150px;
+    property <length> tall: 176px;
+    property <int> across: max(1, floor((flick.width) / cell));
+    property <length> wide: flick.width / across;
+
+    min-height: 120px;
+    min-width: 200px;
+    vertical-stretch: 1;
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: Look.rim;
+    background: Look.field.with-alpha(0.92);
+    clip: true;
+
+    flick := Flickable {
+        x: 6px;
+        y: 1px;
+        width: parent.width - 18px;
+        height: parent.height - 2px;
+        mouse-drag-pan-enabled: false;
+        content-width: self.width;
+        content-height: ceil(root.tiles.length / root.across) * root.tall + 10px;
+        for tile[i] in root.tiles: Rectangle {
+            x: mod(i, root.across) * root.wide + 3px;
+            y: floor(i / root.across) * root.tall + 6px;
+            width: root.wide - 6px;
+            height: root.tall - 6px;
+            border-radius: 9px;
+            background: tile.on ? Look.accent.with-alpha(Look.light ? 0.16 : 0.24) : touch.has-hover ? Look.text.with-alpha(0.07) : transparent;
+            Rectangle {
+                y: 7px;
+                width: 118px;
+                height: 118px;
+                border-radius: 8px;
+                background: Look.text.with-alpha(0.06);
+                clip: true;
+                Image { width: 100%; height: 100%; source: tile.picture; image-fit: cover; }
+            }
+            Text {
+                x: 5px;
+                y: 129px;
+                width: parent.width - 10px;
+                text: tile.title;
+                color: Look.text;
+                horizontal-alignment: center;
+                overflow: elide;
+            }
+            Text {
+                x: 5px;
+                y: 146px;
+                width: parent.width - 10px;
+                text: tile.note;
+                color: Look.muted;
+                horizontal-alignment: center;
+                overflow: elide;
+            }
+            touch := TouchArea {
+                clicked => { root.pressed(i); }
+                double-clicked => { root.opened(i); }
+            }
+        }
+    }
+    ScrollBar {
+        x: parent.width - self.width - 2px;
+        y: 4px;
+        height: parent.height - 8px;
+        maximum: flick.content-height - flick.height;
+        page: flick.height;
+        value <=> flick.content-y;
+    }
+    if root.tiles.length == 0 && root.empty != "": Text {
+        width: parent.width - 40px;
+        text: root.empty;
+        color: Look.muted;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        wrap: word-wrap;
+    }
+}
+
+// ---------- Розташування ----------
+
+/// Рядок, який переноситься, коли не вміщається.
+export component Line inherits FlexboxLayout {
+    spacing: 7px;
+    cross-axis-alignment: center;
+}
+
+/// Рядок налаштування з поясненням під ним.
+export component Setting inherits VerticalLayout {
+    in property <string> hint;
+    spacing: 3px;
+    Line { @children }
+    if root.hint != "": Hint { text: root.hint; }
+}
+
+export component Sheet inherits Rectangle {
+    background: Look.sheet;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Look.soft-rim;
+}
+
+export component Card inherits Rectangle {
+    background: Look.card;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Look.rim;
+}
