@@ -38,6 +38,6 @@ jobs:
           (cd out && zip -9 ../Altmate.zip *)
           sha256sum Altmate.zip > Altmate.zip.sha256
       - name: Publish
-        run: gh release create "v$VERSION" Altmate.zip Altmate.zip.sha256 --target "$GITHUB_SHA" --title "Altmate $VERSION" --notes-file notes.md
+        run: gh release create "v$VERSION" "Altmate.zip#Altmate.zip (Windows 10 and 11)" "Altmate.zip.sha256#Altmate.zip.sha256 (checksum, optional)" --target "$GITHUB_SHA" --title "Altmate $VERSION" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

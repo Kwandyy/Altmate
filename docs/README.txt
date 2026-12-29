@@ -1,4 +1,4 @@
-Altmate, a Roblox account manager for Windows 10 and 11
+Altmate, a Roblox account manager and multi-launcher for Windows 10 and 11
 Made by Kwandy
 
 1. Unpack all files to any folder and run Altmate.exe. There is nothing to install.

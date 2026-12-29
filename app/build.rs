@@ -29,7 +29,7 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "Kwandy"
-      VALUE "FileDescription", "Altmate, a Roblox account manager"
+      VALUE "FileDescription", "Altmate, a Roblox account manager and multi-launcher"
       VALUE "FileVersion", "{version}"
       VALUE "InternalName", "Altmate"
       VALUE "LegalCopyright", "© 2026 Kwandy"

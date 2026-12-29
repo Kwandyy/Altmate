@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-First public release.
+First public release, for Windows 10 and 11. Download `Altmate.zip`, unpack it and run `Altmate.exe`.
 
 - The app speaks English, Spanish, Portuguese, Russian and Ukrainian. English is on by default, the language changes in Settings at once.
 - 9 color themes, from plain black, white and gray to glass, and your own colors.
