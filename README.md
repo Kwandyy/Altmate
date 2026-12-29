@@ -58,7 +58,9 @@ The first account joins, Altmate finds out its server, and the rest follow. Priv
 
 Pick a grid and see it before you apply it. Pin windows to their places, use hotkeys, make Roblox windows as small as 200 × 150.
 
-![The Layout page](docs/layout.png)
+![Nine accounts in one game, their windows arranged in a 3 by 3 grid](docs/layout.png)
+
+<sub>Taken with demo accounts and test windows. Real Roblox uses more CPU than shown here.</sub>
 
 ### Look the way you like
 
