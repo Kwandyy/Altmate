@@ -4,7 +4,7 @@
     <img src="docs/logo-light.png" alt="Altmate" width="330">
   </picture>
 
-  <h1>Altmate: Roblox Account Manager</h1>
+  <h1>Altmate: Roblox Account Manager and Multi-Launcher</h1>
 
   <p><b>All your Roblox accounts in one window. One button, and they are on the same server.</b></p>
 
@@ -18,7 +18,7 @@
 
 ![The home page of Altmate](docs/home.png)
 
-Altmate is a free Roblox account manager with open code for Windows 10 and 11, made by **Kwandy**. It was born from a simple need: testing your own game takes several players, and signing in and out four times is no fun.
+Altmate is a free Roblox account manager and multi-launcher with open code for Windows 10 and 11, made by **Kwandy**. It was born from a simple need: testing your own game takes several players, and signing in and out four times is no fun.
 
 > [!IMPORTANT]
 > Altmate is an unofficial app. It is not affiliated with, endorsed or supported by Roblox Corporation. Roblox does not officially support several clients at the same time, so use it at your own risk and preferably not with your main account.
