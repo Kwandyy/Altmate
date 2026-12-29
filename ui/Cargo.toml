@@ -3,7 +3,7 @@ name = "rbx-ui"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
-license.workspace = true
+license-file.workspace = true
 description = "The Altmate window, described in Slint"
 
 # Окремо від решти програми: згенерований код великий, і збирати його щоразу довго.

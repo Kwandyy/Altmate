@@ -16,7 +16,7 @@
 
 ![The home page of Altmate](docs/home.png)
 
-Altmate is a free, open-source Roblox account manager for Windows 10 and 11, made by **Kwandy**. It was born from a simple need: testing your own game takes several players, and signing in and out four times is no fun.
+Altmate is a free Roblox account manager with open code for Windows 10 and 11, made by **Kwandy**. It was born from a simple need: testing your own game takes several players, and signing in and out four times is no fun.
 
 > [!IMPORTANT]
 > Altmate is an unofficial app. It is not affiliated with, endorsed or supported by Roblox Corporation. Roblox does not officially support several clients at the same time, so use it at your own risk and preferably not with your main account.
@@ -124,4 +124,6 @@ To publish a version, set it in `Cargo.toml`, describe it in `CHANGELOG.md` and 
 
 ## License
 
-[MIT](LICENSE) © 2026 Kwandy. Licenses of the libraries inside are in [LICENSES.txt](LICENSES.txt).
+© 2026 Kwandy. [MIT with the Commons Clause](LICENSE): use, change and share Altmate for free, but do not sell it.
+
+Licenses of the libraries inside are in [docs/LICENSES.txt](docs/LICENSES.txt).

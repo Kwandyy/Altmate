@@ -34,7 +34,7 @@ jobs:
       - name: Pack
         run: |
           mkdir out
-          cp target/x86_64-pc-windows-gnu/release/Altmate.exe docs/README.txt LICENSE LICENSES.txt out/
+          cp target/x86_64-pc-windows-gnu/release/Altmate.exe docs/README.txt LICENSE docs/LICENSES.txt out/
           (cd out && zip -9 ../Altmate.zip *)
           sha256sum Altmate.zip > Altmate.zip.sha256
       - name: Publish
