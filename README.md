@@ -4,6 +4,8 @@
     <img src="docs/logo-light.png" alt="Altmate" width="330">
   </picture>
 
+  <h1>Altmate: Roblox Account Manager</h1>
+
   <p><b>All your Roblox accounts in one window. One button, and they are on the same server.</b></p>
 
   <p>
