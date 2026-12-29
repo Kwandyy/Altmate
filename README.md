@@ -60,7 +60,7 @@ Pick a grid and see it before you apply it. Pin windows to their places, use hot
 
 ![Nine accounts in one game, their windows arranged in a 3 by 3 grid](docs/layout.png)
 
-<sub>Taken with demo accounts and test windows. Real Roblox uses more CPU than shown here.</sub>
+<sub>Taken with demo accounts and test windows, so the CPU and memory numbers are only examples.</sub>
 
 ### Look the way you like
 
@@ -78,6 +78,11 @@ Nine themes, from plain black, white and gray to glass and color. Or choose your
 | **Presets** | Save who is running, where and with which settings, and bring it all back with one button. |
 | **Monitor** | CPU and memory of every client, graphs for the last hour, closing of frozen clients. |
 | **Macros** | Record the mouse and keyboard once, play it in one window or in all of them in turn. |
+| **Games and favorites** | Find a game by name inside the app and keep the ones you play at hand. |
+| **Groups and search** | Sort accounts into groups, give them aliases, find any of them in a second. |
+| **Outfits** | Look at the saved outfits of a player and put one on your account. |
+| **Hidden usernames** | “Account 1”, “Account 2” instead of real names, handy for recording videos. |
+| **Backup** | Move your accounts to another computer in one file protected by a password. |
 | **Alerts** | Discord messages when an account crashes, a window closes or restarting does not help. |
 | **Five languages** | English, Spanish, Portuguese, Russian and Ukrainian. Change it in **Settings**. |
 
