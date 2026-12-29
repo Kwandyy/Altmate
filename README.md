@@ -111,7 +111,7 @@ cargo build --release --target x86_64-pc-windows-gnu -p altmate
 | `app` | work with Windows and Roblox |
 | `lang` | translations |
 
-To publish a version, set it in `Cargo.toml`, describe it in `CHANGELOG.md` and push a tag such as `v1.0.0`. GitHub builds and publishes it.
+To publish a version, set it in `Cargo.toml`, describe it in `CHANGELOG.md` and press **Run workflow** in **Actions**, **Release**. GitHub builds and publishes it.
 
 **Translations** are plain files, `lang/<code>/LC_MESSAGES/rbx-ui.po`, which open in [Poedit](https://poedit.net) or any text editor. Corrections are welcome. For a new language copy an existing file, translate it and add one line to the list in `core/src/lang.rs`.
 

@@ -1,7 +1,9 @@
-# Push a tag such as v1.0.0: the program is built, packed and published by itself.
+# Actions, Release, Run workflow: the version from Cargo.toml is built, packed and published by itself.
+# Pushing a tag such as v1.0.0 does the same.
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -13,10 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Read the version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          test -n "$version"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag $GITHUB_REF_NAME does not match the version $version in Cargo.toml"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          # The part of CHANGELOG.md about this version becomes the release notes.
+          awk -v v="## $version" '/^## /{on=($0==v); next} on' CHANGELOG.md > notes.md
+          grep -q . notes.md
       - run: sudo apt-get update && sudo apt-get install -y mingw-w64
       - run: rustup target add x86_64-pc-windows-gnu
-      - name: The tag must match the version of the program
-        run: grep -q "^version = \"${GITHUB_REF_NAME#v}\"$" Cargo.toml
       - run: cargo test --locked -p rbx-core
       - run: cargo build --locked --release --target x86_64-pc-windows-gnu -p altmate
       - name: Pack
@@ -25,8 +37,7 @@ jobs:
           cp target/x86_64-pc-windows-gnu/release/Altmate.exe docs/README.txt LICENSE LICENSES.txt out/
           (cd out && zip -9 ../Altmate.zip *)
           sha256sum Altmate.zip > Altmate.zip.sha256
-          # The part of CHANGELOG.md about this version becomes the release notes.
-          awk -v v="## ${GITHUB_REF_NAME#v}" '/^## /{on=($0==v)} on && !/^## /' CHANGELOG.md > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" Altmate.zip Altmate.zip.sha256 --title "Altmate ${GITHUB_REF_NAME#v}" --notes-file notes.md
+      - name: Publish
+        run: gh release create "v$VERSION" Altmate.zip Altmate.zip.sha256 --target "$GITHUB_SHA" --title "Altmate $VERSION" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
