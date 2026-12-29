@@ -66,7 +66,7 @@ Pick a grid and see it before you apply it. Pin windows to their places, use hot
 
 Nine themes, from plain black, white and gray to glass and color. Or choose your own colors.
 
-![Four of the nine themes](docs/themes.png)
+![All nine themes](docs/themes.png)
 
 ### And also
 
